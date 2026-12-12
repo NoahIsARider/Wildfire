@@ -1906,4 +1906,3 @@ We have revised the archive twice: a place-name, then the terms of a family lett
 ### Back at the hotel
 
 Object: A flint-and-thread display. Recipe: Barley and leek soup. Hospitality note: Record provenance and uncredited work. Exact implemented effects appear in the atlas.
-

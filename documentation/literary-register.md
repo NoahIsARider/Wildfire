@@ -535,4 +535,3 @@ W. G. Sebald · 1995 · prose narrative; English translation 1998
 **Setting:** original thematic reading space; no claim that these people or incidents belong to the source’s historical record. Rights status is stated at the beginning of this register.
 
 [Reference 1](https://www.ndbooks.com/book/the-rings-of-saturn/)
-

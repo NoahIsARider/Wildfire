@@ -21,5 +21,5 @@ for(const r of allLiteraryRegions){
  manuscript+=`### Back at the hotel\n\nObject: ${r.souvenir||(r.id==='mountains'?'Mountain photograph':'Cedar rocking chair')}. Recipe: ${r.recipe||(r.id==='mountains'?'Mountain stew':'Forest stew')}. Hospitality note: ${r.practice}. Exact implemented effects appear in the atlas.\n\n`;
 }
 index+='\n[Reference register](documentation/literary-register.md) · [Complete original manuscript](documentation/literary-manuscript.md) · [QA record](documentation/qa-review.md)\n';
-await writeFile('LITERATURE.md',index);await writeFile('documentation/literary-register.md',register);await writeFile('documentation/literary-manuscript.md',manuscript);
+await writeFile('LITERATURE.md',index.trimEnd()+'\n');await writeFile('documentation/literary-register.md',register.trimEnd()+'\n');await writeFile('documentation/literary-manuscript.md',manuscript.trimEnd()+'\n');
 console.log(`Exported ${books.length} references and ${allLiteraryRegions.length} complete original English chapters (${manuscript.split(/\s+/).length} words including headings and task text).`);
