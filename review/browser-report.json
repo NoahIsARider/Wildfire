@@ -1,0 +1,3313 @@
+{
+  "passed": 27,
+  "checks": [
+    "Clock ticks preserve item nodes instead of flashing icons",
+    "Keyboard movement changes the independent player position",
+    "Explicit pause stops simulation time",
+    "Reading and management interfaces pause the day",
+    "Two travelers assigned different rooms through the real interface",
+    "Room repair spends resources and opens accommodation",
+    "Cooking from real UI consumes ingredients and creates portions",
+    "Meal service records a guest meal and income",
+    "A table moves independently on the tile map",
+    "Furniture coordinates survive a real browser reload",
+    "Bear care and following dog function independently",
+    "Theo conversation and resource repair open the railway route",
+    "An overnight guest departure delivers the mountain invitation",
+    "Atlas travel pays fare and transfers to a modular winter map",
+    "Agnes gives an original recipe, ingredients and a furniture photograph",
+    "Returning home preserves discoveries",
+    "The journey photograph becomes an independently placed hotel object",
+    "Returning Elias completes the full hospitality–journey–memory chapter",
+    "Repairing the railway bridge unlocks regional cooking and real cedar furniture",
+    "Repaired bridge actually changes world walkability",
+    "A railway reward can be brought home and furnished",
+    "Malformed save import preserves current progress",
+    "Validated save import preserves completed narrative progress",
+    "Game fits a 1280×720 desktop without page scrolling",
+    "After caching, the complete game reloads offline with progress intact",
+    "No missing image assets after full playthrough",
+    "Full browser playthrough produced no runtime or console errors"
+  ],
+  "state": {
+    "version": 1,
+    "day": 3,
+    "minutes": 624.9578200000001,
+    "money": 220,
+    "reputation": 3.39,
+    "place": "lobby",
+    "player": {
+      "x": 18,
+      "y": 13,
+      "direction": "south"
+    },
+    "inventory": {
+      "apple": 2,
+      "potato": 6,
+      "herbs": 3,
+      "flour": 5,
+      "milk": 8,
+      "timber": 2,
+      "soup": 2,
+      "pie": 2,
+      "alpine": 6,
+      "photo": 1,
+      "blanket": 1,
+      "mushroom": 3
+    },
+    "furnitureStock": {
+      "fern": 1,
+      "lamp": 1,
+      "braidedrug": 1,
+      "photo": 0,
+      "chair": 0
+    },
+    "rooms": [
+      {
+        "id": 0,
+        "number": 101,
+        "name": "The Maple Room",
+        "rate": 22,
+        "trait": "view",
+        "dirty": false,
+        "repair": false,
+        "guest": {
+          "id": "elias",
+          "name": "Elias Ward",
+          "nights": 1,
+          "rate": 22,
+          "satisfaction": 90
+        }
+      },
+      {
+        "id": 1,
+        "number": 102,
+        "name": "The Forest Room",
+        "rate": 22,
+        "trait": "view",
+        "dirty": false,
+        "repair": false,
+        "guest": null
+      },
+      {
+        "id": 2,
+        "number": 103,
+        "name": "The Reading Room",
+        "rate": 18,
+        "trait": "quiet",
+        "dirty": true,
+        "repair": false,
+        "guest": null
+      },
+      {
+        "id": 3,
+        "number": 104,
+        "name": "The Blue Room",
+        "rate": 12,
+        "trait": "quiet",
+        "dirty": false,
+        "repair": false,
+        "guest": null
+      },
+      {
+        "id": 4,
+        "number": 105,
+        "name": "The Garden Room",
+        "rate": 18,
+        "trait": "garden",
+        "dirty": false,
+        "repair": false,
+        "guest": null
+      },
+      {
+        "id": 5,
+        "number": 106,
+        "name": "The Attic Room",
+        "rate": 12,
+        "trait": "affordable",
+        "dirty": false,
+        "repair": false,
+        "guest": null
+      }
+    ],
+    "layouts": {
+      "lobby": [
+        {
+          "id": "hearth",
+          "type": "fireplace",
+          "x": 5.8,
+          "y": 9
+        },
+        {
+          "id": "rug1",
+          "type": "rug",
+          "x": 7,
+          "y": 13
+        },
+        {
+          "id": "reader",
+          "type": "armchair",
+          "x": 9.4,
+          "y": 10.7
+        },
+        {
+          "id": "sofa1",
+          "type": "sofa",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "id": "window1",
+          "type": "window",
+          "x": 8.5,
+          "y": 5.7
+        },
+        {
+          "id": "window2",
+          "type": "window",
+          "x": 13,
+          "y": 5.7
+        },
+        {
+          "id": "window3",
+          "type": "window",
+          "x": 19,
+          "y": 5.7
+        },
+        {
+          "id": "books1",
+          "type": "bookcase",
+          "x": 16.2,
+          "y": 6.3
+        },
+        {
+          "id": "books2",
+          "type": "bookcase",
+          "x": 25,
+          "y": 6.3
+        },
+        {
+          "id": "desk",
+          "type": "counter",
+          "x": 21.1,
+          "y": 9.1
+        },
+        {
+          "id": "plant1",
+          "type": "fern",
+          "x": 20,
+          "y": 7.1
+        },
+        {
+          "id": "plant2",
+          "type": "fern",
+          "x": 28,
+          "y": 10.3
+        },
+        {
+          "id": "table1",
+          "type": "diningtable",
+          "x": 7,
+          "y": 16.9
+        },
+        {
+          "id": "table2",
+          "type": "diningtable",
+          "x": 12,
+          "y": 17.2
+        },
+        {
+          "id": "readinglamp",
+          "type": "lamp",
+          "x": 11.7,
+          "y": 10.7
+        },
+        {
+          "id": "frontdoor",
+          "type": "door",
+          "x": 17,
+          "y": 19.5,
+          "fixed": true,
+          "action": "atlas"
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 28.2,
+          "y": 6.7,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "stairs",
+          "type": "stairs",
+          "x": 27.6,
+          "y": 15,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "plant3",
+          "type": "fern",
+          "x": 5.3,
+          "y": 17.5
+        },
+        {
+          "id": "lounge-rug",
+          "type": "rug",
+          "x": 12.2,
+          "y": 12.8
+        },
+        {
+          "id": "tea-table",
+          "type": "coffeetable",
+          "x": 14.2,
+          "y": 10.8
+        },
+        {
+          "id": "painting1",
+          "type": "painting",
+          "x": 11.1,
+          "y": 4.7
+        },
+        {
+          "id": "keys",
+          "type": "keyrack",
+          "x": 22.2,
+          "y": 6.4
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 27.1,
+          "y": 8.2
+        },
+        {
+          "id": "sconce1",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.9
+        },
+        {
+          "id": "sconce2",
+          "type": "sconce",
+          "x": 20,
+          "y": 5.5
+        },
+        {
+          "id": "luggage",
+          "type": "luggage",
+          "x": 25.4,
+          "y": 10.5
+        },
+        {
+          "id": "umbrellas",
+          "type": "umbrellas",
+          "x": 27.5,
+          "y": 17
+        },
+        {
+          "id": "side-table",
+          "type": "sidetable",
+          "x": 11.6,
+          "y": 11.5
+        },
+        {
+          "id": "flowers",
+          "type": "flowers",
+          "x": 16.8,
+          "y": 10.7
+        },
+        {
+          "id": "windowbench",
+          "type": "windowbench",
+          "x": 19.2,
+          "y": 7.5
+        },
+        {
+          "id": "placed-0c925830-be83-45a8-905c-5507719a19c6",
+          "type": "photo",
+          "x": 21.5,
+          "y": 6
+        },
+        {
+          "id": "placed-6f1c8086-e3d8-40ea-9473-7dfd8b3d6094",
+          "type": "chair",
+          "x": 25,
+          "y": 14.5
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "range",
+          "type": "stove",
+          "x": 6.6,
+          "y": 8.5,
+          "action": "recipes"
+        },
+        {
+          "id": "pantry1",
+          "type": "pantry",
+          "x": 11.2,
+          "y": 6.9,
+          "action": "shop"
+        },
+        {
+          "id": "pantry2",
+          "type": "pantry",
+          "x": 24,
+          "y": 6.9,
+          "action": "inventory"
+        },
+        {
+          "id": "kwindow",
+          "type": "window",
+          "x": 17,
+          "y": 5.8
+        },
+        {
+          "id": "worktable",
+          "type": "counter",
+          "x": 15,
+          "y": 11.4,
+          "action": "recipes"
+        },
+        {
+          "id": "mat",
+          "type": "braidedrug",
+          "x": 15,
+          "y": 14.6
+        },
+        {
+          "id": "dining",
+          "type": "diningtable",
+          "x": 24,
+          "y": 15.3,
+          "action": "serve"
+        },
+        {
+          "id": "kdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "action": "lobby",
+          "fixed": true
+        },
+        {
+          "id": "kfern",
+          "type": "fern",
+          "x": 27.5,
+          "y": 7
+        },
+        {
+          "id": "kstool1",
+          "type": "stool",
+          "x": 14.5,
+          "y": 13.5
+        },
+        {
+          "id": "kstool2",
+          "type": "stool",
+          "x": 18,
+          "y": 13.5
+        },
+        {
+          "id": "kclock",
+          "type": "clock",
+          "x": 27,
+          "y": 8
+        },
+        {
+          "id": "kflowers",
+          "type": "flowers",
+          "x": 20.2,
+          "y": 7
+        }
+      ],
+      "dining": [
+        {
+          "id": "dwindow1",
+          "type": "window",
+          "x": 9,
+          "y": 5.8
+        },
+        {
+          "id": "dwindow2",
+          "type": "window",
+          "x": 16,
+          "y": 5.8
+        },
+        {
+          "id": "dwindow3",
+          "type": "window",
+          "x": 23,
+          "y": 5.8
+        },
+        {
+          "id": "dhearth",
+          "type": "fireplace",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "id": "dtable1",
+          "type": "diningtable",
+          "x": 20,
+          "y": 12.5,
+          "action": "serve"
+        },
+        {
+          "id": "dtable2",
+          "type": "diningtable",
+          "x": 17,
+          "y": 11,
+          "action": "serve"
+        },
+        {
+          "id": "dtable3",
+          "type": "diningtable",
+          "x": 11,
+          "y": 16,
+          "action": "serve"
+        },
+        {
+          "id": "dtable4",
+          "type": "diningtable",
+          "x": 17,
+          "y": 16,
+          "action": "serve"
+        },
+        {
+          "id": "musicdesk",
+          "type": "desk",
+          "x": 24,
+          "y": 11
+        },
+        {
+          "id": "dplant",
+          "type": "fern",
+          "x": 27,
+          "y": 16
+        },
+        {
+          "id": "ddoor",
+          "type": "door",
+          "x": 20,
+          "y": 19.5,
+          "fixed": true,
+          "action": "lobby"
+        },
+        {
+          "id": "parlorpiano",
+          "type": "piano",
+          "x": 23,
+          "y": 14.6
+        },
+        {
+          "id": "dclock",
+          "type": "clock",
+          "x": 27,
+          "y": 8
+        },
+        {
+          "id": "dpainting",
+          "type": "painting",
+          "x": 19.5,
+          "y": 4.7
+        },
+        {
+          "id": "dflowers",
+          "type": "flowers",
+          "x": 17.4,
+          "y": 10.2
+        }
+      ],
+      "garden": [
+        {
+          "id": "bench",
+          "type": "bench",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "id": "herb1",
+          "type": "herbbed",
+          "x": 22,
+          "y": 10,
+          "action": "gatherHerbs"
+        },
+        {
+          "id": "herb2",
+          "type": "herbbed",
+          "x": 25,
+          "y": 10,
+          "action": "gatherHerbs"
+        },
+        {
+          "id": "herb3",
+          "type": "herbbed",
+          "x": 22,
+          "y": 14,
+          "action": "gatherHerbs"
+        },
+        {
+          "id": "bush1",
+          "type": "berries",
+          "x": 8,
+          "y": 13,
+          "action": "gatherBerries"
+        },
+        {
+          "id": "gdoor",
+          "type": "arch",
+          "x": 17,
+          "y": 5,
+          "fixed": true,
+          "action": "lobby"
+        },
+        {
+          "id": "bench2",
+          "type": "bench",
+          "x": 16,
+          "y": 16
+        }
+      ],
+      "mountains": [
+        {
+          "id": "lodge",
+          "type": "lodge",
+          "x": 7,
+          "y": 8.5,
+          "fixed": true,
+          "action": "agnes"
+        },
+        {
+          "id": "mountbench",
+          "type": "bench",
+          "x": 24.5,
+          "y": 13,
+          "action": "summit"
+        },
+        {
+          "id": "mountrock",
+          "type": "boulder",
+          "x": 26,
+          "y": 9
+        },
+        {
+          "id": "mountplant",
+          "type": "alpineherbs",
+          "x": 18.5,
+          "y": 10.8,
+          "action": "gatherAlpine"
+        },
+        {
+          "id": "mountbridge",
+          "type": "bridge",
+          "x": 20.6,
+          "y": 16,
+          "fixed": true,
+          "action": "summit"
+        },
+        {
+          "id": "mountsign",
+          "type": "signal",
+          "x": 28,
+          "y": 7,
+          "fixed": true,
+          "action": "return"
+        },
+        {
+          "id": "mountrock2",
+          "type": "boulder",
+          "x": 7,
+          "y": 14
+        },
+        {
+          "id": "mountpine1",
+          "type": "snowpine",
+          "x": 14,
+          "y": 10.6
+        },
+        {
+          "id": "mountpine2",
+          "type": "snowpine",
+          "x": 17,
+          "y": 7.3
+        },
+        {
+          "id": "mountpine3",
+          "type": "snowpine",
+          "x": 8.3,
+          "y": 17
+        },
+        {
+          "id": "mountpine4",
+          "type": "snowpine",
+          "x": 24,
+          "y": 18.8
+        }
+      ],
+      "railway": [
+        {
+          "id": "station",
+          "type": "station",
+          "x": 6,
+          "y": 8.5,
+          "fixed": true,
+          "action": "ben"
+        },
+        {
+          "id": "railbridge",
+          "type": "bridge",
+          "x": 22,
+          "y": 13,
+          "fixed": true,
+          "action": "bridge",
+          "passable": true
+        },
+        {
+          "id": "railsignal",
+          "type": "signal",
+          "x": 15.8,
+          "y": 8
+        },
+        {
+          "id": "mushrooms",
+          "type": "mushrooms",
+          "x": 11,
+          "y": 15,
+          "action": "gatherMushrooms"
+        },
+        {
+          "id": "railberries",
+          "type": "berries",
+          "x": 25,
+          "y": 9,
+          "action": "gatherBerries"
+        },
+        {
+          "id": "railbench",
+          "type": "bench",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "id": "railrock",
+          "type": "boulder",
+          "x": 26,
+          "y": 16
+        },
+        {
+          "id": "railreturn",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return"
+        }
+      ],
+      "room0": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "room1": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "room2": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "room3": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "room4": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "room5": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15
+        },
+        {
+          "id": "roomlamp",
+          "type": "lamp",
+          "x": 11.5,
+          "y": 9.5
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms"
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7
+        }
+      ],
+      "vienna": [
+        {
+          "id": "regional-building",
+          "type": "facade_vienna",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Austrian Quarter"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 13,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Apricot preserves"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_vienna",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Bentwood chair"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "maine": [
+        {
+          "id": "regional-building",
+          "type": "facade_maine",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Maine Coast"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Clams"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_maine",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Driftwood rocking chair"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "writers": [
+        {
+          "id": "regional-building",
+          "type": "facade_writers",
+          "x": 7,
+          "y": 8.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Writer’s Town"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 13,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Cinnamon"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_writers",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Typewriter"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "cider": [
+        {
+          "id": "regional-building",
+          "type": "facade_cider",
+          "x": 9,
+          "y": 8.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Cider Valley"
+        },
+        {
+          "id": "regional-work",
+          "type": "diningtable",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Orchard honey"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_cider",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Cider barrel"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "bells": [
+        {
+          "id": "regional-building",
+          "type": "facade_bells",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Small Town of Bells"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Molasses"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_bells",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A small brass bell"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "west": [
+        {
+          "id": "regional-building",
+          "type": "facade_west",
+          "x": 6.5,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Long Road West"
+        },
+        {
+          "id": "regional-work",
+          "type": "diningtable",
+          "x": 22,
+          "y": 13,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Cornmeal"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_west",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Patchwork quilt"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "eden": [
+        {
+          "id": "regional-building",
+          "type": "facade_eden",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Garden Valley"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Peaches"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_eden",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Rose-covered garden bench"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "ranch": [
+        {
+          "id": "regional-building",
+          "type": "facade_ranch",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The River Ranch"
+        },
+        {
+          "id": "regional-work",
+          "type": "counter",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "White beans"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_ranch",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Carved wooden rabbit"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "harbor": [
+        {
+          "id": "regional-building",
+          "type": "facade_harbor",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "Cannery Harbor"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Sardines"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_harbor",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Small marine aquarium"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "estate": [
+        {
+          "id": "regional-building",
+          "type": "facade_estate",
+          "x": 8,
+          "y": 8.8,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Green Light Estate"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Lemons"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_estate",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Green Art Deco lamp"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "motor": [
+        {
+          "id": "regional-building",
+          "type": "facade_motor",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The American Motor Road"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Cherries"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_motor",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Portable radio"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "desert": [
+        {
+          "id": "regional-building",
+          "type": "facade_desert",
+          "x": 8,
+          "y": 8.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Last Town Before the Desert"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Ground cumin"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_desert",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Amber café lantern"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "concrete": [
+        {
+          "id": "regional-building",
+          "type": "facade_concrete",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Concrete Coast"
+        },
+        {
+          "id": "regional-work",
+          "type": "counter",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Mature cheddar"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_concrete",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Mechanical clock"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "openroad": [
+        {
+          "id": "regional-building",
+          "type": "facade_openroad",
+          "x": 9,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Road Without an End"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Maple syrup"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_openroad",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Tabletop jukebox"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "university": [
+        {
+          "id": "regional-building",
+          "type": "facade_university",
+          "x": 7,
+          "y": 8.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Old University"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Rolled oats"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_university",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A plain reading desk"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "wilderness": [
+        {
+          "id": "regional-building",
+          "type": "facade_wilderness",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Western Wilderness"
+        },
+        {
+          "id": "regional-work",
+          "type": "counter",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Dried beans"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_wilderness",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "An empty camping flask"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "milltown": [
+        {
+          "id": "regional-building",
+          "type": "facade_milltown",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Southern Mill Town"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Okra"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_milltown",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Shared writing table"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "paris": [
+        {
+          "id": "regional-building",
+          "type": "facade_paris",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "A Paris Neighborhood"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Onions"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_paris",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Blue Paris writing desk"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "country": [
+        {
+          "id": "regional-building",
+          "type": "facade_country",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The English Countryside"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Garden peas"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_country",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Two matching garden chairs"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "manor": [
+        {
+          "id": "regional-building",
+          "type": "facade_manor",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The English Manor"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Caraway seed"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_manor",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Linen gloves in a box"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "sanatorium": [
+        {
+          "id": "regional-building",
+          "type": "facade_sanatorium",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Alpine Sanatorium"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Chestnuts"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_sanatorium",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "Reclining terrace chair"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "venice": [
+        {
+          "id": "regional-building",
+          "type": "facade_venice",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Venetian District"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Polenta"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_venice",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A glass notice case"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "island": [
+        {
+          "id": "regional-building",
+          "type": "facade_island",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Scottish Island"
+        },
+        {
+          "id": "regional-work",
+          "type": "bench",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Island oats"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_island",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "An unfinished lighthouse painting"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "caribbean": [
+        {
+          "id": "regional-building",
+          "type": "facade_caribbean",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Caribbean Fishing Village"
+        },
+        {
+          "id": "regional-work",
+          "type": "bench",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Sea rice"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_caribbean",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A coil of fishing rope"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "festival": [
+        {
+          "id": "regional-building",
+          "type": "facade_festival",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Spanish Festival Town"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Sweet peppers"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_festival",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A small café guitar"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "manhattan": [
+        {
+          "id": "regional-building",
+          "type": "facade_manhattan",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "Wintertime Manhattan"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Sourdough loaf"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_manhattan",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A pair of winter mittens"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "newfoundland": [
+        {
+          "id": "regional-building",
+          "type": "facade_newfoundland",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Newfoundland Harbor"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Salt cod"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_newfoundland",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A small printing press"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "wyoming": [
+        {
+          "id": "regional-building",
+          "type": "facade_wyoming",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Wyoming Pastures"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Buttermilk"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_wyoming",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A locked letterbox"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "ashenroad": [
+        {
+          "id": "regional-building",
+          "type": "facade_ashenroad",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Ashen Road"
+        },
+        {
+          "id": "regional-work",
+          "type": "diningtable",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Lentils"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_ashenroad",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A portable ember stove"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "prague": [
+        {
+          "id": "regional-building",
+          "type": "facade_prague",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Central European City"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Rye flour"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_prague",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A photograph and sealed letter"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "lisbon": [
+        {
+          "id": "regional-building",
+          "type": "facade_lisbon",
+          "x": 7,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The Lisbon Streets"
+        },
+        {
+          "id": "regional-work",
+          "type": "desk",
+          "x": 23,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Roasted coffee"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_lisbon",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A desk of loose pages"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ],
+      "suffolk": [
+        {
+          "id": "regional-building",
+          "type": "facade_suffolk",
+          "x": 8,
+          "y": 9,
+          "fixed": true,
+          "action": "literary",
+          "label": "The English Coastal Trail"
+        },
+        {
+          "id": "regional-work",
+          "type": "bench",
+          "x": 22,
+          "y": 14,
+          "fixed": true,
+          "action": "literary-work",
+          "label": "Field notes and work"
+        },
+        {
+          "id": "regional-bench",
+          "type": "bench",
+          "x": 7,
+          "y": 14,
+          "fixed": true
+        },
+        {
+          "id": "regional-ingredient",
+          "type": "herbbed",
+          "x": 13,
+          "y": 15,
+          "fixed": true,
+          "action": "literary-gather",
+          "label": "Pearl barley"
+        },
+        {
+          "id": "regional-keepsake",
+          "type": "lit_suffolk",
+          "x": 24,
+          "y": 9.5,
+          "fixed": true,
+          "action": "literary",
+          "label": "A flint-and-thread display"
+        },
+        {
+          "id": "regional-return",
+          "type": "arch",
+          "x": 17,
+          "y": 19.2,
+          "fixed": true,
+          "action": "return",
+          "label": "Return to the hotel"
+        },
+        {
+          "id": "regional-plant",
+          "type": "fern",
+          "x": 27,
+          "y": 16.6,
+          "fixed": true
+        }
+      ]
+    },
+    "flags": {
+      "eliasHosted": true,
+      "metTheo": true,
+      "railwayOpen": true,
+      "invitation": true,
+      "mountainRecipe": true,
+      "photo": true,
+      "agnesGift": true,
+      "photoDisplayed": true,
+      "returnDay": 3,
+      "eliasReturned": true,
+      "forestRecipe": true,
+      "benGift": true,
+      "bridge": true
+    },
+    "relationships": {
+      "clara": 0,
+      "arthur": 0,
+      "mabel": 0,
+      "elias": 2,
+      "ruth": 1,
+      "theo": 1,
+      "june": 0,
+      "ben": 1,
+      "agnes": 1,
+      "leo": 0,
+      "nora": 0,
+      "amos": 0,
+      "reader_vienna": 0,
+      "reader_maine": 0,
+      "reader_writers": 0,
+      "reader_cider": 0,
+      "reader_bells": 0,
+      "reader_west": 0,
+      "reader_eden": 0,
+      "reader_ranch": 0,
+      "reader_harbor": 0,
+      "reader_estate": 0,
+      "reader_motor": 0,
+      "reader_desert": 0,
+      "reader_concrete": 0,
+      "reader_openroad": 0,
+      "reader_university": 0,
+      "reader_wilderness": 0,
+      "reader_milltown": 0,
+      "reader_paris": 0,
+      "reader_country": 0,
+      "reader_manor": 0,
+      "reader_sanatorium": 0,
+      "reader_venice": 0,
+      "reader_island": 0,
+      "reader_caribbean": 0,
+      "reader_festival": 0,
+      "reader_manhattan": 0,
+      "reader_newfoundland": 0,
+      "reader_wyoming": 0,
+      "reader_ashenroad": 0,
+      "reader_prague": 0,
+      "reader_lisbon": 0,
+      "reader_suffolk": 0
+    },
+    "memories": {
+      "elias": [
+        "You found a room that felt right.",
+        "You brought Agnes’s photograph home."
+      ],
+      "ruth": [
+        "You found a room that felt right."
+      ],
+      "mabel": [
+        "You cooked garden soup.",
+        "You cooked apple crumble."
+      ],
+      "theo": [
+        "You took the time to listen."
+      ],
+      "agnes": [
+        "You took the time to listen."
+      ],
+      "ben": [
+        "You took the time to listen."
+      ]
+    },
+    "inbox": [
+      "welcome",
+      "invitation"
+    ],
+    "readLetters": [
+      "invitation"
+    ],
+    "journal": [
+      {
+        "day": 3,
+        "text": "The bridge is mended. Ben made a rocking chair from the timber we saved. It is coming home with me."
+      },
+      {
+        "day": 3,
+        "text": "Ben shared a woodland recipe and four lengths of cedar. The bridge might carry footsteps again."
+      },
+      {
+        "day": 3,
+        "text": "Took the forestry railway to The Forgotten Railway. Clara is looking after the hotel."
+      },
+      {
+        "day": 3,
+        "text": "Elias Ward checked into room 101. A little of what they were looking for."
+      },
+      {
+        "day": 3,
+        "text": "Elias stopped beneath the photograph. “She kept the kettle,” he said. “Of course she did.”"
+      },
+      {
+        "day": 3,
+        "text": "A new morning. Ruth Bennett left quietly. The dairy left two bottles by the back door."
+      },
+      {
+        "day": 2,
+        "text": "Hung Agnes’s photograph where Elias will see it. Some objects are invitations."
+      },
+      {
+        "day": 2,
+        "text": "Agnes gave me a recipe, a wool blanket, and a photograph of two friends in younger weather."
+      },
+      {
+        "day": 2,
+        "text": "Took the mountain railway to The White Mountains. Clara is looking after the hotel."
+      },
+      {
+        "day": 2,
+        "text": "A new morning. Elias Ward left quietly. The dairy left two bottles by the back door."
+      },
+      {
+        "day": 1,
+        "text": "With Theo’s help, the old railway platform is safe again. A small journey is possible."
+      },
+      {
+        "day": 1,
+        "text": "Theo mentioned an old railway platform. Two sound boards and a little patience might be enough."
+      },
+      {
+        "day": 1,
+        "text": "Walked with Sorrow. He knew which way home was before I did."
+      },
+      {
+        "day": 1,
+        "text": "Repaired room 104. Someone else can stay tonight."
+      },
+      {
+        "day": 1,
+        "text": "Ruth Bennett checked into room 103. A little of what they were looking for."
+      },
+      {
+        "day": 1,
+        "text": "Elias Ward checked into room 101. A little of what they were looking for."
+      },
+      {
+        "day": 1,
+        "text": "The key feels familiar, though I have never held it before. The hotel is mine to look after now."
+      }
+    ],
+    "daily": {
+      "checked": 1,
+      "cooked": 0,
+      "served": 0,
+      "dog": false,
+      "bear": false,
+      "repair": false,
+      "talked": [
+        "ben"
+      ],
+      "gathered": []
+    },
+    "history": [
+      {
+        "day": 1,
+        "type": "checkin",
+        "guest": "elias",
+        "room": 0
+      },
+      {
+        "day": 1,
+        "type": "checkin",
+        "guest": "ruth",
+        "room": 2
+      },
+      {
+        "day": 1,
+        "type": "meal",
+        "recipe": "soup"
+      },
+      {
+        "day": 3,
+        "type": "checkin",
+        "guest": "elias",
+        "room": 0
+      }
+    ],
+    "totalGuests": 3,
+    "totalMeals": 1,
+    "travel": {
+      "delegated": true,
+      "coat": true,
+      "cold": 100
+    },
+    "dogFollowing": true,
+    "weather": "Overcast",
+    "season": "Autumn",
+    "lastReport": {
+      "day": 2,
+      "income": 18,
+      "expenses": 6,
+      "assistance": 0,
+      "departures": [
+        "Ruth Bennett"
+      ]
+    },
+    "chapterComplete": true,
+    "settings": {
+      "sound": false,
+      "motion": true,
+      "volume": 0.35
+    },
+    "literary": {
+      "language": "en",
+      "studied": {},
+      "progress": {},
+      "policies": {}
+    }
+  },
+  "errors": []
+}

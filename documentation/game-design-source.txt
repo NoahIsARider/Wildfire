@@ -1,0 +1,1864 @@
+GAME DESIGN DOCUMENT
+A Hotel for Strangers
+Some people come to stay. Some come to leave. Some never quite leave at all.
+
+Version: 1.0 — Initial Production Design
+Genre: Hotel Management Simulation / Literary Adventure / Life Simulation
+Platform: PC, Steam
+Presentation: Top-down 2D pixel art
+Game Mode: Single-player
+Language: English
+Business Model: Premium independent game
+Primary Inspiration: John Irving's The Hotel New Hampshire
+
+1. Executive Summary
+A Hotel for Strangers is a literary hotel management and exploration game set in a fictional New England town during the second half of the twentieth century.
+
+The player inherits an aging family hotel surrounded by forests, mountains, railways, small towns, and winding country roads. Through everyday hospitality, cooking, renovation, exploration, and relationships, the player gradually transforms the hotel into a place where strangers can find temporary belonging.
+
+The game combines the accessibility of Stardew Valley with the emotional depth of twentieth-century American and European literature.
+
+Beyond the hotel, players can discover a collection of handcrafted exploration maps inspired by individual literary works. Each destination introduces its own landscapes, inhabitants, stories, ingredients, recipes, furniture, collectibles, and environmental mechanics.
+
+Everything discovered outside the hotel can contribute to its development.
+
+The game should feel like living inside a warm, quietly melancholic novel.
+
+It is not a satire, a horror game, a conventional farming simulator, or a business optimization game disguised as a literary experience.
+1.1 Design Pillars
+
+
+
+
+
+
+
+
+
+
+A Place to Belong
+
+The hotel is a home before it is a business. Hospitality, companionship, and human connection are central to the experience.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Literature as Geography
+
+Literary works become explorable places with distinctive environments, stories, and gameplay systems.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Meaningful Everyday Life
+
+Cooking breakfast, repairing furniture, walking the dog, and preparing a room should be satisfying activities in themselves.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Quiet Emotional Depth
+
+Sadness and loss exist alongside warmth, humor, friendship, and hope. The game must never treat human suffering as a spectacle.
+
+
+
+
+2. Literary Foundation
+2.1 John Irving and the Emotional Identity of the Game
+John Irving's The Hotel New Hampshire is the principal literary inspiration.
+
+Its family, successive hotels, unusual animals, complicated relationships, losses, and determination to continue living establish the emotional foundation of the game.
+
+The following elements should be reflected throughout the experience:
+- The hotel as a physical expression of a family's hopes.
+- Animals as companions, sources of comfort, and carriers of memory.
+- The coexistence of ordinary domestic life and extraordinary circumstances.
+- The persistence of affection despite personal tragedy.
+- The possibility of beginning again after losing something important.
+- Hospitality as an act of care rather than merely a commercial transaction.
+The novel's real performing bear, State o' Maine, and Susie, a woman who wears a bear costume, offer two different images of vulnerability and protection. These motifs should inspire original characters and relationships rather than direct reproductions.
+
+The game should also draw upon the novel's recurring injunction:
+
+Keep passing the open windows.
+
+This idea should inform the narrative philosophy without turning every chapter into a tragedy.
+2.2 Literary Adaptation Policy
+Literary inspiration must be integrated at three levels.
+Level	Implementation
+Emotional	Themes, atmosphere, relationships, and philosophical questions
+Environmental	Landscapes, architecture, climate, and historical settings
+Mechanical	Exploration activities, crafting, hospitality, relationships, and progression
+
+A literary destination must be more than a visual reference. It must introduce something meaningful that changes how the player experiences or operates the hotel.
+
+All locations, characters, dialogue, quests, and collectible descriptions should be original unless the relevant material is confirmed to be in the public domain or appropriately licensed.
+
+The proposed destinations below are creative adaptations, not claims that the original novels contain every location, recipe, or gameplay event described.
+
+3. World Structure
+The game world consists of one permanent home region and a network of unlockable literary destinations.
+Conceptual world structure. The hotel remains the permanent home base while literary regions expand the playable world.
+The world must not function as a collection of disconnected minigames. Characters, objects, recipes, and discoveries should travel between destinations and the hotel.
+
+A traveler encountered in the mountains might later become a hotel guest. A recipe discovered in California might become the hotel's signature breakfast. A carpenter met near an abandoned railway might eventually help renovate the library.
+3.1 The Home Region: Maplewood
+The fictional town of Maplewood is the permanent starting region.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The home region includes:
+Location	Function
+The Hotel	Main management and narrative hub
+Maplewood Town	Shops, local residents, services
+Railway Station	Long-distance travel
+General Store	Ingredients, tools, everyday supplies
+Bookshop	Literary discoveries and travel clues
+Forest Trail	Foraging and animal encounters
+Riverside	Fishing, walking, seasonal events
+Family Cemetery	Optional remembrance and family history
+Post Office	Letters, parcels, invitations
+Country Bus Stop	Regional travel
+Workshop	Furniture crafting and repairs
+Community Hall	Festivals and public gatherings
+
+The player should be able to walk between these locations using interconnected tile-based maps.
+
+4. Literary Exploration Maps
+Each literary destination must have a distinct identity, a meaningful unlock condition, a unique exploration mechanic, and permanent rewards that can be brought back to the hotel.
+
+The full game is designed around 16 literary destinations, including two additional regions inspired by The Hotel New Hampshire itself.
+
+These destinations are handcrafted rather than procedurally generated. They should reward curiosity, observation, and relationships instead of repetitive combat or resource grinding.
+4.1 Destination I — The Austrian Quarter
+
+
+
+
+
+
+
+
+gog.com
+
+
+Attribute	Design
+Literary source	The Hotel New Hampshire — John Irving
+Environment	Vienna-inspired European neighborhood
+Atmosphere	Intimate, nostalgic, unfamiliar
+Transportation	International railway journey
+Unlock	Restore the hotel library and discover a family letter from Austria
+
+The novel's Vienna period inspires a neighborhood of old apartments, cafés, bookstores, theaters, and small independent hotels.
+
+The player explores cobblestone streets, meets expatriates and artists, collects family correspondence, and learns European hospitality traditions.
+
+Exploration activities: Café visits, antique shopping, book collecting, attending small musical performances, and helping an aging hotelkeeper.
+Reward category	Discoveries
+Recipes	Apple strudel, Wiener schnitzel, Viennese coffee, apricot cake
+Furniture	Bentwood chair, European writing desk, brass chandelier
+Collectibles	Theater ticket, antique postcard, porcelain bear
+Ingredients	Apricot preserves, imported chocolate, vanilla
+Permanent unlock	European café service
+New relationship	A traveling pianist who can visit the hotel
+
+
+4.2 Destination II — The Maine Coast
+
+
+
+
+
+
+
+
+fr.pinterest.com
+
+
+Attribute	Design
+Literary source	The Hotel New Hampshire — John Irving
+Environment	Coastal village, old summer hotel, rocky beaches
+Atmosphere	Healing, remembrance, quiet hope
+Transportation	Coastal bus
+Unlock	Complete the first major family storyline
+
+Inspired by the novel's return to Maine, this region represents the possibility of rebuilding a life after loss.
+
+The player restores a small coastal guesthouse, explores tidal pools, helps local fishermen, and discovers letters left behind by former visitors.
+Reward category	Discoveries
+Recipes	Clam chowder, blueberry pie, lobster roll
+Furniture	Driftwood bench, nautical lamp, coastal rocking chair
+Collectibles	Sea glass, lighthouse photograph, handwritten letter
+Ingredients	Clams, wild blueberries, sea salt
+Permanent unlock	Seaside guest excursions and extended-stay accommodation
+
+
+4.3 Destination III — The Writer's Town
+
+
+
+
+
+
+
+
+neoseeker.com
+
+
+Attribute	Design
+Literary source	The World According to Garp — John Irving
+Environment	University town, bookshops, residential streets
+Atmosphere	Reflective, creative, domestic
+Transportation	Regional bus
+Unlock	Host a writer for seven nights
+
+This destination explores writing, family life, vulnerability, and the relationship between imagination and lived experience.
+
+Players meet aspiring writers, deliver manuscripts, collect books, and help organize a small literary festival.
+Reward category	Discoveries
+Recipes	Cinnamon rolls, tomato soup, butter cookies
+Furniture	Typewriter, writing desk, tall bookshelf
+Collectibles	Manuscript pages, fountain pen, signed book
+Permanent unlock	Resident Writer Program
+New activity	Publishing original stories about the hotel
+
+
+4.4 Destination IV — The Cider Valley
+
+
+
+
+
+
+
+
+theweek.com
+
+
+Attribute	Design
+Literary source	The Cider House Rules — John Irving
+Environment	Apple orchards, cider mill, rural community
+Atmosphere	Compassionate, earthy, seasonal
+Transportation	Farm delivery truck
+Unlock	Upgrade the hotel kitchen and establish a relationship with the orchard owner
+
+The novel's Maine orchards and questions of personal autonomy, responsibility, and care inspire this agricultural region.
+
+The player participates in apple harvesting, learns preservation techniques, and helps residents through ordinary personal difficulties.
+Reward category	Discoveries
+Recipes	Apple cider, apple crumble, cider doughnuts, baked apples
+Furniture	Fruit crate, farmhouse table, cider barrel
+Ingredients	Several apple varieties, cinnamon, orchard honey
+Permanent unlock	Cider brewing and fruit preservation
+Seasonal event	Autumn Harvest Festival
+
+
+4.5 Destination V — The Small Town of Bells
+
+
+
+
+
+
+
+
+gamingbible.com
+
+
+Attribute	Design
+Literary source	A Prayer for Owen Meany — John Irving
+Environment	Historic town, church, school, frozen river
+Atmosphere	Introspective, spiritual, wintry
+Transportation	Winter railway service
+Unlock	Receive three letters from a childhood friend
+
+The region explores friendship, faith, memory, and the ways in which seemingly insignificant events acquire meaning over time.
+
+Players restore old photographs, help prepare a community performance, and discover objects connected to the town's history.
+Reward category	Discoveries
+Recipes	Gingerbread, hot chocolate, winter pudding
+Furniture	Antique clock, wooden pew, candle holder
+Collectibles	Choir book, school photograph, miniature bell
+Permanent unlock	Winter community gatherings and remembrance ceremonies
+
+
+4.6 Destination VI — The Long Road West
+
+
+
+
+
+
+
+
+promeai.pro
+
+
+Attribute	Design
+Literary source	The Grapes of Wrath — John Steinbeck
+Environment	Agricultural settlements, dusty highways, migrant camps
+Atmosphere	Restrained, difficult, compassionate
+Transportation	Long-distance bus
+Unlock	Provide affordable accommodation to three traveling families
+
+This region focuses on displacement, economic hardship, solidarity, and the dignity of ordinary people.
+
+The player repairs community facilities, delivers supplies, helps travelers find accommodation, and establishes cooperative relationships with agricultural producers.
+Reward category	Discoveries
+Recipes	Cornbread, bean stew, vegetable soup
+Furniture	Handmade stool, patchwork quilt, enamel cookware
+Ingredients	Beans, cornmeal, potatoes
+Permanent unlock	Community kitchen and cooperative supply network
+New guest type	Seasonal workers and traveling families
+
+Poverty must not be treated as a collectible aesthetic. The region's stories should emphasize agency, mutual assistance, and human dignity.
+
+4.7 Destination VII — The Garden Valley
+
+
+
+
+
+
+
+
+gamersky.com
+
+
+Attribute	Design
+Literary source	East of Eden — John Steinbeck
+Environment	Salinas Valley-inspired farms and gardens
+Atmosphere	Expansive, familial, contemplative
+Transportation	Western railway route
+Unlock	Complete the first family reconciliation storyline
+
+The destination explores inherited family conflicts and the possibility of choosing a different future.
+
+Players assist neighboring households, cultivate a community garden, and participate in stories that develop over multiple visits.
+Reward category	Discoveries
+Recipes	Roast chicken, peach cobbler, garden salad
+Furniture	Garden bench, family dining table, wooden cradle
+Ingredients	Peaches, grapes, lettuce, garden herbs
+Permanent unlock	Hotel vegetable garden and family suites
+New mechanic	Multi-generational relationships
+
+
+4.8 Destination VIII — The River Ranch
+
+
+
+
+
+
+
+
+store.playstation.com
+
+
+Attribute	Design
+Literary source	Of Mice and Men — John Steinbeck
+Environment	Riverside ranch, bunkhouses, fields
+Atmosphere	Gentle, lonely, hopeful
+Transportation	Regional railway
+Unlock	Befriend two traveling laborers
+
+The literary foundation is companionship, precarious work, and the longing for a place of one's own.
+
+Players care for animals, help maintain the ranch, and support original characters pursuing modest personal dreams.
+Reward category	Discoveries
+Recipes	Skillet breakfast, baked beans, biscuits
+Furniture	Rustic bed, wooden fence, farmhouse cupboard
+Collectibles	Horseshoe, carved wooden rabbit
+Permanent unlock	Animal shelter and hotel grounds expansion
+
+
+4.9 Destination IX — Cannery Harbor
+
+
+
+
+
+
+
+
+cozygamingpanda.com
+
+
+Attribute	Design
+Literary source	Cannery Row — John Steinbeck
+Environment	Fishing harbor, workshops, marine laboratory
+Atmosphere	Communal, modest, lively
+Transportation	Coastal railway
+Unlock	Complete ten fishing-related activities
+
+This destination celebrates the relationships and informal networks that sustain a community.
+
+Players fish, collect marine specimens, help repair boats, and organize a neighborhood supper.
+Reward category	Discoveries
+Recipes	Sardine toast, seafood stew, grilled fish
+Furniture	Marine specimen cabinet, harbor lantern, aquarium
+Ingredients	Sardines, anchovies, seaweed
+Permanent unlock	Hotel aquarium and seafood menu
+
+
+4.10 Destination X — The Green Light Estate
+
+
+
+
+
+
+
+
+teenvogue.com
+
+
+Attribute	Design
+Literary source	The Great Gatsby — F. Scott Fitzgerald
+Environment	Waterfront estates, gardens, jazz pavilion
+Atmosphere	Beautiful, distant, bittersweet
+Transportation	Private invitation and railway ticket
+Unlock	Successfully organize three formal hotel dinners
+
+The region draws upon Fitzgerald's exploration of longing, class, self-invention, and the distance between dreams and reality.
+
+Players attend garden parties, help prepare events, meet musicians, explore the waterfront, and discover personal stories behind beautiful surroundings.
+
+The region should not mock its inhabitants or glorify wealth as the ultimate objective.
+Reward category	Discoveries
+Recipes	Lemon cake, Waldorf salad, champagne cocktail
+Furniture	Art Deco lamp, velvet armchair, grand piano
+Collectibles	Green lantern, jazz record, invitation card
+Ingredients	Lemons, fine tea, specialty grapes
+Permanent unlock	Ballroom renovation and formal evening events
+
+
+4.11 Destination XI — The American Motor Road
+
+
+
+
+
+
+
+
+es.fiverr.com
+
+
+Attribute	Design
+Literary source	Lolita — Vladimir Nabokov
+Environment	Roadside motels, diners, service stations
+Atmosphere	Sun-faded, restless, quietly unsettling
+Transportation	Intercity bus
+Unlock	Restore the hotel's guest registration archive
+
+The adaptation focuses on unreliable narration, the American roadside landscape, and the contrast between appearances and concealed realities.
+
+The player encounters contradictory travel records and helps vulnerable travelers access safe accommodation.
+
+The novel's abuse and coercion must never become romantic or erotic gameplay. The design must distinguish a narrator's self-justification from the harm inflicted on others.
+Reward category	Discoveries
+Recipes	Cherry pie, vanilla milkshake, grilled cheese
+Furniture	Retro motel sign, portable radio, roadside booth
+Collectibles	Road atlas, motel postcards, travel photographs
+Permanent unlock	Guest safeguarding procedures and roadside travel network
+
+
+4.12 Destination XII — The Forgotten Railway
+
+
+
+
+
+
+
+
+musesai.io
+
+
+Attribute	Design
+Literary source	Train Dreams — Denis Johnson
+Environment	Pacific Northwest forests, abandoned railways, logging settlements
+Atmosphere	Solitary, vast, meditative
+Transportation	Forestry railway
+Unlock	Repair the old railway platform in Maplewood
+
+The destination explores industrial change, wilderness, isolation, grief, and the passage of an ordinary human life.
+
+Players follow disused railway tracks, repair bridges, restore a cabin, and document the gradual disappearance of an old settlement.
+Reward category	Discoveries
+Recipes	Campfire stew, smoked trout, blackberry preserves
+Furniture	Cedar chest, timber bench, iron stove
+Collectibles	Railway lantern, pocket watch, forestry photograph
+Ingredients	Wild berries, mushrooms, freshwater fish
+Permanent unlock	Advanced woodworking and wilderness cabins
+New mechanic	Landscape changes across seasons and years
+
+
+4.13 Destination XIII — The Last Town Before the Desert
+
+
+
+
+
+
+
+
+x.com
+
+
+Attribute	Design
+Literary source	Last Evenings on Earth — Roberto Bolaño
+Environment	Latin American coastal and desert settlements
+Atmosphere	Restless, intimate, dreamlike
+Transportation	Long-distance coach journey
+Unlock	Receive a postcard from a former resident writer
+
+Bolaño's collection inspires stories of poets, exile, uncertain journeys, literary friendship, and people who disappear from one another's lives.
+
+The destination contains secondhand bookshops, inexpensive guesthouses, cafés, and quiet nighttime streets.
+
+Players follow literary correspondence, meet independent writers, and organize readings in small public spaces.
+Reward category	Discoveries
+Recipes	Empanadas, cinnamon coffee, sopaipillas
+Furniture	Woven rug, bookstall, colored glass lamp
+Collectibles	Poetry chapbook, handwritten postcard, travel notebook
+Permanent unlock	International literary festival and independent publishing
+New mechanic	Correspondence with travelers after their departure
+
+
+4.14 Destination XIV — The Concrete Coast
+
+
+
+
+
+
+
+
+metalocus.es
+
+
+Attribute	Design
+Literary source	Crash — J. G. Ballard
+Environment	British motorways, garages, modernist architecture
+Atmosphere	Alienated, industrial, contemplative
+Transportation	International travel
+Unlock	Establish a vehicle maintenance workshop
+
+This destination explores technological alienation, the psychological relationship between people and machines, and the impersonal landscapes of modern civilization.
+
+It should provide a deliberate visual contrast to the wooden warmth of the hotel.
+
+Players restore abandoned vehicles, document changing architecture, and help travelers stranded by mechanical failures.
+Reward category	Discoveries
+Recipes	English breakfast, garage café sandwich, strong black tea
+Furniture	Modernist chair, chrome lamp, mechanical clock
+Collectibles	Vintage automobile brochure, film camera, dashboard ornament
+Permanent unlock	Vehicle restoration and hotel shuttle service
+
+The adaptation must not reward dangerous driving, deliberate collisions, or the eroticization of injuries.
+
+4.15 Destination XV — The White Mountains
+Attribute	Design
+Literary source	The Black Ball / La bola negra — provisional reference
+Environment	Snow-covered mountains, isolated lodge, alpine village
+Atmosphere	Silent, tender, mysterious
+Transportation	Mountain railway and cable car
+Unlock	Complete a winter clothing quest and receive an invitation from a mountain resident
+
+This destination is based on the requested snow-mountain interpretation of The Black Ball.
+
+The central themes are exclusion, belonging, personal freedom, and the possibility of finding acceptance beyond restrictive social environments.
+
+The mountain should feel like a place where the outside world temporarily becomes quiet.
+Exploration mechanics
+- Follow footprints through snowy paths.
+- Discover abandoned mountain shelters.
+- Help travelers reach safe accommodation.
+- Learn winter survival and cooking techniques.
+- Explore an old lodge and its surrounding village.
+- Collect correspondence and personal objects.
+- Unlock a summit viewpoint during clear weather.
+Exclusive rewards
+Category	Discoveries
+Recipes	Mountain stew, mulled wine, hot chocolate, almond pastries
+Furniture	Alpine fireplace, wool blanket, snow-covered window frame
+Clothing	Winter coat, knitted scarf, snow boots
+Collectibles	Black marble, old ski photograph, silver pendant
+Ingredients	Alpine herbs, chestnuts, mountain honey
+Permanent unlock	Winter lodge renovation theme
+New mechanic	Cold-weather exploration and mountain excursions
+
+Literary verification note: The exact intended edition or adaptation of The Black Ball remains unconfirmed. Federico García Lorca's unfinished La bola negra and its later screen adaptation are plausible references; the snowy mountain sequence is documented in the latter. This map preserves the requested snow-mountain setting without attributing that sequence directly to Lorca's surviving manuscript. 
+Wikipedia
+
+4.16 Destination XVI — The Road Without an End
+Attribute	Design
+Literary source	On the Road — Jack Kerouac
+Environment	Open highways, small towns, jazz clubs, roadside cafés
+Atmosphere	Free, youthful, nostalgic
+Transportation	Restored hotel vehicle
+Unlock	Complete the vehicle restoration storyline
+
+The destination explores freedom, movement, friendship, and the tension between traveling and belonging somewhere.
+
+Players follow a flexible road-trip itinerary, encounter musicians and travelers, and discover small businesses that may become future hotel partners.
+Reward category	Discoveries
+Recipes	Roadside pancakes, diner coffee, barbecue sandwiches
+Furniture	Jukebox, leather suitcase, vintage road sign
+Collectibles	Jazz records, highway maps, travel journals
+Permanent unlock	Road trips and live music performances
+New mechanic	Traveling merchants and spontaneous guest arrivals
+
+
+5. Exploration and Travel System
+5.1 The Literary Atlas
+The player possesses a physical travel atlas that gradually fills with destinations.
+
+Unlike a conventional world map, the atlas contains handwritten annotations, railway tickets, postcards, photographs, pressed flowers, and illustrations.
+
+A destination is unlocked through meaningful interactions rather than experience points alone.
+
+Receive a clue
+A letter, conversation, book, photograph, or invitation.
+
+
+
+Discover a destination
+A new entry appears in the Literary Atlas.
+
+
+
+Prepare for departure
+Arrange hotel coverage, purchase tickets, and pack supplies.
+
+
+
+Travel and explore
+Meet residents, discover objects, learn recipes, and complete local stories.
+
+
+
+Return to the hotel
+Introduce new services, display souvenirs, and welcome new visitors.
+
+
+5.2 Transportation
+Transportation	Gameplay function
+Walking	Local forests, rivers, town streets
+Bicycle	Nearby villages and countryside
+Bus	Regional destinations
+Train	Distant towns and railway regions
+Automobile	Flexible road-trip exploration
+Ferry	Coastal destinations
+International travel	European and overseas regions
+Cable car	Mountain exploration
+
+Travel should use short animated transitions rather than requiring players to manually navigate enormous distances.
+
+International journeys may advance the calendar by several days, with a simplified report of hotel operations during the player's absence.
+5.3 Hotel Operations During Exploration
+The player must appoint a family member or employee to manage the hotel while traveling.
+
+Delegated management should be reliable enough that exploration remains enjoyable.
+
+Before departure, the player can set room prices, available meals, spending limits, staffing assignments, and expected return dates.
+
+Upon returning, the player receives a short report covering guest arrivals, expenses, incidents, and letters.
+
+The hotel must not collapse simply because the player chooses to explore.
+5.4 Exploration Activities
+Each destination should combine shared exploration mechanics with at least one distinctive local activity.
+Activity	Purpose
+Foraging	Discover regional ingredients
+Fishing	Obtain food and aquatic collectibles
+Photography	Document landscapes and personal memories
+Reading	Discover stories and travel clues
+Cooking lessons	Learn regional recipes
+Trading	Obtain local furniture and materials
+Environmental puzzles	Discover hidden paths and abandoned places
+Conversation	Develop relationships and unlock stories
+Restoration	Repair buildings, bridges, cabins, or vehicles
+Observation	Discover animals, weather events, and scenic locations
+
+There is no mandatory combat system. Environmental difficulties are resolved through preparation, exploration, tools, and cooperation.
+
+6. Core Gameplay Loop
+
+The hotel and exploration systems must reinforce one another continuously.
+
+Exploration provides new content for hotel management. Hotel management provides the relationships, resources, and opportunities necessary for further exploration.
+6.1 Daily Schedule
+Time	Typical activities
+6:00 AM – 9:00 AM	Prepare breakfast, feed animals, review departures
+9:00 AM – 12:00 PM	Clean rooms, purchase supplies, receive guests
+12:00 PM – 3:00 PM	Explore, cook, renovate, complete errands
+3:00 PM – 6:00 PM	Check-ins, afternoon tea, guest conversations
+6:00 PM – 9:00 PM	Dinner service, music, social events
+9:00 PM – 12:00 AM	Read letters, walk outside, personal conversations
+After midnight	Rest and advance to the next day
+
+A complete in-game day should initially last approximately 20–25 real-world minutes. This is a provisional balancing target.
+
+Players should be able to pause time when reading important dialogue, decorating rooms, or using management interfaces.
+
+7. Hotel Management Systems
+7.1 Guest Accommodation
+Guests arrive with different budgets, preferences, personalities, and reasons for traveling.
+
+Guest preferences may include:
+- Quiet rooms.
+- Views of the garden.
+- Proximity to the dining room.
+- Affordable accommodation.
+- Accessible facilities.
+- Private bathrooms.
+- Long-term accommodation.
+- Pet-friendly rooms.
+- Social opportunities.
+- Personal privacy.
+Room assignments should influence satisfaction and opportunities for interpersonal interaction.
+7.2 Room Customization
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Players can furnish rooms using objects discovered during exploration.
+
+Available furniture categories include beds, wardrobes, desks, chairs, sofas, lamps, carpets, paintings, plants, curtains, clocks, radios, bookshelves, and decorative objects.
+
+Each object has functional properties in addition to its appearance.
+Property	Effect
+Comfort	Improves rest and guest satisfaction
+Warmth	Improves cold-weather accommodation
+Functionality	Enables activities such as writing or reading
+Style	Contributes to room identity
+Personal history	Connects an object to a character or event
+Condition	Determines maintenance requirements
+
+Furniture must not be reduced to a single numerical quality score.
+
+A simple wooden chair received from a friend may be more meaningful than an expensive luxury chair.
+7.3 Hotel Identity
+The hotel gradually develops a reputation based on actual player behavior.
+
+Possible identities include:
+Identity	Characteristics
+Family Hotel	Domestic warmth and long-term relationships
+Literary Retreat	Writers, readers, artists, and cultural events
+Travelers' Refuge	Affordable accommodation and practical support
+Country Inn	Local ingredients, nature, and traditional hospitality
+Grand Hotel	Formal service, elegant rooms, and special occasions
+Community House	Shared meals and strong local relationships
+International Guesthouse	Cultural exchange and regional discoveries
+Mountain Lodge	Winter tourism and outdoor exploration
+
+These identities are not mutually exclusive. Players can develop hybrid hotels.
+
+8. Cooking and Restaurant Management
+The cooking system is a major progression mechanic connecting literary exploration to everyday hotel life.
+8.1 Recipe Acquisition
+Recipes can be acquired through:
+- Cooking lessons with regional residents.
+- Handwritten recipe cards.
+- Old family cookbooks.
+- Guest requests.
+- Restaurant visits.
+- Seasonal festivals.
+- Letters from former guests.
+- Experimentation with compatible ingredients.
+8.2 Example Recipe Collection
+Recipe	Origin	Ingredients
+Apple Strudel	Austrian Quarter	Apple, flour, butter, cinnamon
+Blueberry Pie	Maine Coast	Blueberries, flour, sugar
+Cider Doughnuts	Cider Valley	Cider, flour, sugar
+Cornbread	Long Road West	Cornmeal, milk, butter
+Peach Cobbler	Garden Valley	Peach, flour, sugar
+Seafood Stew	Cannery Harbor	Fish, vegetables, herbs
+Lemon Cake	Green Light Estate	Lemon, flour, eggs
+Cherry Pie	American Motor Road	Cherries, flour, butter
+Smoked Trout	Forgotten Railway	Trout, salt, hardwood
+Empanadas	Last Town Before the Desert	Flour, vegetables or meat
+English Breakfast	Concrete Coast	Eggs, beans, bread, mushrooms
+Mountain Stew	White Mountains	Potatoes, vegetables, herbs
+Roadside Pancakes	Road Without an End	Flour, eggs, milk
+
+8.3 Cooking Mechanics
+Cooking should be accessible rather than mechanically exhausting.
+
+The player selects ingredients, uses the appropriate kitchen station, and completes a short preparation sequence.
+
+Experienced players can delegate familiar recipes to kitchen employees.
+
+New recipes can attract specific guests, unlock conversations, improve relationships, and enable themed dinners.
+8.4 The Shared Table
+The hotel may organize communal dinners where strangers sit together.
+
+The player chooses the menu, seating arrangement, lighting, and music.
+
+Guests develop relationships naturally during these events. Some conversations may continue for several days or lead to new journeys.
+
+The shared table should become one of the game's most emotionally significant mechanics.
+
+9. Animals and Companions
+9.1 The Bear
+The bear is a central visual and emotional symbol of the game.
+
+An elderly rescued brown bear lives in a protected woodland enclosure adjoining the hotel. Selected supervised story scenes may show the bear resting near the family, preserving the unusual domestic imagery of the approved concept.
+
+The bear should not behave like a conventional magical pet or combat companion.
+
+Its gameplay functions include companionship, seasonal routines, feeding, environmental enrichment, wildlife-related storylines, and occasional guided woodland activities.
+
+The bear has its own personality and habits. It may sleep for extended periods, seek solitude, become curious about new objects, or prefer certain locations.
+
+Its presence should feel natural, affectionate, and slightly extraordinary.
+9.2 The Dog
+The family dog is a recurring companion inspired by the importance of Sorrow in Irving's novel.
+
+The dog can accompany the player during local exploration, discover hidden objects, greet arriving guests, and participate in quiet domestic scenes.
+
+Players can also encounter cats, rabbits, birds, and other animals throughout the world.
+
+Animals must never be treated as disposable production resources.
+
+10. Character and Narrative Systems
+10.1 Character Categories
+Category	Role
+Family members	Permanent relationships and central narrative
+Hotel employees	Operational assistance and personal stories
+Local residents	Community development
+Temporary guests	Short narrative encounters
+Returning guests	Long-term relationship development
+Literary travelers	Unlock exploration destinations
+Regional residents	Destination-specific stories
+Companions	Emotional continuity and exploration support
+
+10.2 Character Simulation
+Every major character should possess a defined personality, daily schedule, occupation, personal preferences, relationships, memories, and individual story progression.
+
+Characters should remember meaningful events.
+
+A guest may remember that the player offered dinner during a difficult evening. A former employee may return years later with a family. A traveler may send a postcard after discovering something that reminds them of the hotel.
+
+The player should never feel that characters exist solely to distribute quests.
+10.3 Letters and Correspondence
+Letters are a fundamental narrative mechanism.
+
+They can contain travel invitations, recipes, photographs, personal updates, gifts, requests, or news about former guests.
+
+Some letters require no response and provide no material reward.
+
+Their purpose is simply to remind the player that people continue living beyond the hotel.
+10.4 Narrative Tone
+All writing must follow these principles:
+- Warm rather than cynical.
+- Melancholic rather than relentlessly tragic.
+- Intimate rather than melodramatic.
+- Compassionate rather than judgmental.
+- Literary without becoming pretentious.
+- Occasionally unusual without becoming absurdist satire.
+The game may address grief, loneliness, family conflict, queer identity, displacement, aging, and difficult memories. These subjects must be handled with care and respect.
+10.5 Relationships and Romance
+The player may develop friendships, familial relationships, mentorships, and optional romantic relationships with adult characters.
+
+Romance should be inclusive, character-driven, and independent of the player's gender.
+
+Relationships develop through shared experiences, meaningful conversations, correspondence, and time spent together rather than repetitive gift-giving alone.
+
+11. Collections and Long-Term Progression
+The game contains several interconnected collections.
+Collection	Contents
+Literary Atlas	Discovered regions and travel memories
+Recipe Book	Regional and family recipes
+Hotel Archive	Guest records, letters, photographs
+Furniture Catalogue	Decorative and functional objects
+Record Collection	Jazz, folk, classical, and regional music
+Natural History Journal	Animals, plants, fish, and landscapes
+Personal Library	Original fictional books and licensed literary references
+Family Album	Important events and relationships
+Souvenir Cabinet	Meaningful objects from distant places
+
+Collected objects should be physically displayable inside the hotel whenever appropriate.
+
+The hotel itself becomes the player's collection: a building gradually filled with evidence of the places visited and people encountered.
+11.1 Progression Philosophy
+There should be no requirement to complete every collection.
+
+The player may specialize in cooking, interior design, literary exploration, relationships, community hospitality, or animal care.
+
+There is no mandatory ending after completing the main storyline. Players may continue operating the hotel indefinitely.
+
+12. Art Direction — Mandatory Production Requirements
+Visual quality is a non-negotiable production requirement. It must be treated as a core feature of the game, not as a decorative layer added after implementation.
+
+The previously approved pixel-art hotel interface is the primary visual reference. All subsequent environments, characters, assets, and interfaces must maintain its artistic identity.
+
+The game must look like a professionally developed independent game, not a browser-based prototype, an administrative dashboard, or a collection of unrelated AI-generated images.
+12.1 Visual Identity
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The visual direction combines:
+- The accessible top-down perspective of Stardew Valley.
+- The environmental storytelling of carefully crafted narrative games.
+- The architectural warmth of traditional New England buildings.
+- The color sensitivity of vintage European and American illustrations.
+- The atmospheric richness of autumn forests, rainy evenings, snowy mountains, and quiet interiors.
+The game must establish its own visual identity rather than copying another game's sprites, characters, interface, or tilesets.
+12.2 Color Direction
+The Hotel — Autumn
+
+
+
+
+
+
+
+The White Mountains — Winter
+
+
+
+
+
+
+
+The Green Light Estate — Evening
+
+
+
+
+
+
+
+The Forgotten Railway — Forest
+
+
+
+
+
+
+
+The Concrete Coast — Rain
+
+
+
+
+
+
+
+
+Every region should possess a distinctive palette while maintaining consistent pixel density, perspective, shading conventions, and asset proportions.
+12.3 Pixel Art Specifications
+Asset	Proposed production standard
+Base tile	32 × 32 pixels
+Human character	32 × 48 pixels
+Character animation	Four directions, 4–6 walking frames per direction
+Small animal	16 × 16 to 32 × 32 pixels
+Dog	Approximately 32 × 32 pixels
+Bear	Approximately 96 × 64 pixels
+Inventory icon	32 × 32 pixels
+Dialogue portrait	128 × 128 pixels
+Standard logical viewport	640 × 360 pixels
+Primary display resolution	1920 × 1080
+Scaling	Nearest-neighbor integer scaling where possible
+Perspective	Consistent top-down 2D with visible front-facing surfaces
+Transparency	Clean alpha-channel PNG assets
+Animation format	Sprite sheets and frame-based animation
+
+These dimensions are initial technical targets. They should be validated through an actual sprite and environment prototype before producing the complete asset library.
+12.4 Asset Production Rules
+AI-generated concept images must not simply be inserted into the game as static screenshots.
+
+Every playable environment must be reconstructed using modular, independently controllable assets.
+
+
+
+
+
+
+
+
+
+
+Ground tiles
+
+
+
+
+
+
+
+
+
+
+Architecture
+
+
+
+
+
+
+
+
+
+
+Furniture
+
+
+
+
+
+
+
+
+
+
+Characters
+
+
+
+
+
+
+
+
+
+
+Animals
+
+
+
+
+
+
+
+
+
+
+Objects
+
+Illustrative asset categories. These are references for production planning, not an approved or licensed asset library.
+The asset pipeline must support:
+- Tile-based environments.
+- Independent furniture placement.
+- Character movement and collision.
+- Animated doors.
+- Interactive objects.
+- Foreground and background layering.
+- Weather overlays.
+- Lighting changes.
+- Seasonal tile variations.
+- Reusable sprite sheets.
+AI-generated assets must undergo manual inspection, cleanup, palette normalization, and alignment before integration.
+
+Assets with inconsistent perspective, blurred pixels, malformed silhouettes, incorrect shadows, unwanted text, or inconsistent proportions must be rejected.
+12.5 Prohibited Visual Practices
+The following practices are explicitly prohibited:
+- Generic modern dashboard layouts.
+- Oversized rectangular information panels.
+- Glassmorphism, corporate gradients, and SaaS-style cards.
+- Random combinations of unrelated artistic styles.
+- Mixing smooth vector illustrations with pixel-art environments.
+- Using emoji as inventory items or game icons.
+- Using programmatically drawn SVG graphics as substitutes for final game art.
+- Generating entire gameplay screenshots and presenting them as functional environments.
+- Uncontrolled AI-generated assets with inconsistent scale or perspective.
+- Excessive UI clutter.
+- Default browser buttons and form controls in the visible game interface.
+- Large empty spaces created by unfinished layouts.
+- Placeholder artwork in release builds.
+No feature should be considered visually complete merely because it functions correctly.
+
+13. User Interface and Screen Design
+13.1 Main Hotel Interface
+The approved interface establishes the following layout:
+Screen region	Function
+Central viewport	Walkable hotel environment
+Upper-left	Hotel identity and navigation
+Upper-right	Date, time, weather, available money
+Lower-left	Inventory and equipped objects
+Lower-right	Optional daily task journal
+Contextual overlays	Conversations and object interactions
+
+The left navigation and task journal should be collapsible so that the player can enjoy an unobstructed environment.
+
+The interface should use wooden frames, parchment textures, engraved brass details, and carefully designed pixel-art icons.
+
+The player must be able to walk around the hotel directly. Navigation buttons may provide shortcuts between previously discovered rooms but should not replace environmental interaction.
+13.2 Required Game Screens
+Screen	Visual concept	Interaction
+Hotel Reception	Warm lobby, fireplace, guest counter	Check-ins, room assignments
+Guest Rooms	Walkable bedroom interiors	Cleaning, furnishing, conversations
+Kitchen	Wooden counters, stove, ingredients	Cooking and recipe management
+Dining Hall	Tables, guests, ambient lighting	Meal service and social events
+Garden	Seasonal plants and outdoor seating	Gardening and animal care
+Hotel Grounds	Woodland paths and bear enclosure	Exploration and companionship
+Literary Atlas	Illustrated travel journal	Destination selection
+Exploration Maps	Full-screen regional environments	Movement and discovery
+Dialogue	Portrait and parchment dialogue box	Conversation choices
+Recipe Book	Illustrated cookbook	Recipe browsing and preparation
+Inventory	Compartmentalized travel bag	Object management
+Hotel Ledger	Traditional accounting book	Finances and staff assignments
+Furniture Mode	Actual room with placement grid	Decoration
+Family Album	Physical scrapbook	Memories and story history
+Main Menu	Animated exterior of the hotel	Continue, new game, settings
+
+13.3 Exploration Interface
+Exploration should occupy almost the entire screen.
+
+Only essential information remains visible: time, weather, inventory, destination-specific conditions, and contextual interaction prompts.
+
+The snowy mountain region, for example, should feature a large walkable environment with clearly readable terrain, a warm lodge, frozen paths, snow-covered pine trees, and distant mountain scenery.
+
+The mountain landscape should communicate solitude and beauty without requiring complex animation or expensive rendering.
+13.4 Interaction Design
+Input	Action
+WASD / Arrow keys	Move
+E	Interact
+Space	Use equipped item
+Tab	Open inventory
+M	Open Literary Atlas
+J	Open journal
+R	Open recipe book
+1–8	Select inventory slot
+Escape	Pause or close interface
+Mouse	Select objects, menus, and furniture
+
+Controller support should be included before the full release.
+
+Interaction prompts should appear only when the player approaches a relevant object. The environment must remain visually clean during ordinary movement.
+13.5 Visual Acceptance Criteria
+Every implemented screen must pass a visual review before it is accepted.
+Review dimension	Acceptance requirement
+Artistic consistency	Matches the approved hotel concept
+Pixel consistency	No mixed pixel resolutions or blurred sprites
+Composition	Balanced, readable, visually intentional
+Typography	Consistent hierarchy and legible English text
+Environmental immersion	The scene feels like a physical place
+Interface integration	Controls belong to the game's visual world
+Animation	No visible jitter, clipping, or inconsistent frames
+Asset quality	No malformed or unfinished AI-generated objects
+Usability	Important interactions are discoverable
+Performance	Stable rendering during normal gameplay
+
+The development team must review actual in-game screenshots rather than relying exclusively on concept art.
+
+If an implemented screen is significantly less attractive than the approved concept, it must be redesigned before additional features are built upon it.
+
+14. Animation and Environmental Atmosphere
+Animation should be economical, reusable, and emotionally expressive.
+
+The game does not require cinematic character animation. Its atmosphere should emerge from many small environmental movements.
+Animation	Implementation
+Character walking	Four-direction sprite sheets
+Character breathing	Two- or three-frame idle loops
+Bear sleeping	Subtle breathing loop
+Dog movement	Walking, sitting, sleeping, tail movement
+Fireplace	Four- to six-frame flame loop
+Candlelight	Small animated flame sprites
+Rain	Reusable weather particles
+Snow	Layered falling snow particles
+Falling leaves	Seasonal particle animation
+Water	Animated water tiles
+Curtains	Short looping sprite animation
+Chimney smoke	Reusable transparent sprite sequence
+Train arrival	Sprite movement along a predefined path
+Cable car	Linear movement along a predefined route
+Doors	Two- or three-state animation
+Cooking	Steam and ingredient animation
+Day-night transition	Gradual lighting and palette adjustment
+
+The same animation systems should be reused across all regions.
+
+The objective is to create a world that feels alive without requiring hundreds of unique cinematic sequences.
+
+15. Seasons, Weather, and Festivals
+The game follows four seasons, each containing approximately 28 in-game days.
+
+Seasonal changes affect hotel demand, ingredients, recipes, available destinations, animal behavior, clothing, and environmental appearance.
+
+
+
+
+
+
+
+
+
+
+Spring
+
+Renewal, flowers, garden restoration, returning travelers.
+
+
+
+
+
+
+
+
+
+
+
+Summer
+
+Tourism, coastal journeys, outdoor dinners, long evenings.
+
+
+
+
+
+
+
+
+
+
+
+Autumn
+
+Apple harvesting, literary festivals, falling leaves, warm kitchens.
+
+
+
+
+
+
+
+
+
+
+
+Winter
+
+Mountain exploration, fireplaces, family gatherings, quiet nights.
+
+
+15.1 Annual Festivals
+Festival	Season	Main activities
+The First Blossoms	Spring	Gardening, flower arrangements
+The Longest Evening	Summer	Outdoor dinner, music, lanterns
+The Harvest Table	Autumn	Apple recipes, community cooking
+The Maplewood Book Fair	Autumn	Writers, books, literary guests
+The Night of Snow	Winter	Mountain traditions, winter meals
+The Open House	Winter	Free communal supper and family gatherings
+
+Festivals should provide unique interactions and decorations rather than becoming repetitive reward-grinding events.
+
+16. Economy and Resource Management
+The economy must support meaningful decisions without overwhelming the player.
+16.1 Income Sources
+Hotel accommodation, restaurant meals, special events, guided excursions, crafted goods, preserved food, vehicle services, and optional cultural programs.
+16.2 Expenses
+Ingredients, employee wages, building maintenance, furniture, utilities, transportation, renovation materials, and animal care.
+16.3 Economic Design Principles
+The game should allow financial difficulties, but it must avoid excessive punishment.
+
+Players who experience financial problems may temporarily close rooms, simplify their menu, negotiate with suppliers, accept community assistance, or postpone renovations.
+
+There should be no irreversible bankruptcy caused by a single mistake.
+16.4 Example Starting Economy
+Item	Initial value
+Starting funds	$250
+Standard room per night	$12
+Premium room per night	$22
+Breakfast	$2
+Dinner	$5
+Basic furniture	$15–40
+Regional railway ticket	$20–60
+Major renovation	$300–1,500
+
+These are fictional balancing values, not verified historical prices.
+
+17. Hotel Expansion
+The hotel begins as a modest building with six guest rooms.
+
+Players gradually restore existing spaces and construct additional facilities.
+Functional expansion plan, not a final visual asset.
+Expansion	Unlock requirement	New functionality
+Additional Guest Wing	Stable accommodation income	More rooms
+Library	Writer storyline	Literary events
+Restaurant	Kitchen renovation	Expanded menu
+Ballroom	Green Light Estate exploration	Formal events
+European Café	Austrian Quarter exploration	Coffee and pastries
+Animal Shelter	River Ranch exploration	Animal care
+Workshop	Railway exploration	Advanced furniture crafting
+Mountain Annex	White Mountains exploration	Winter accommodation
+Community Kitchen	Long Road West exploration	Shared meals
+Recording Room	Musician relationships	Live performances and records
+Garden Suites	Garden Valley exploration	Long-term family guests
+Vehicle Garage	Concrete Coast exploration	Shuttle and road trips
+
+Expansions must visibly transform the playable environment. They cannot exist only as menu upgrades.
+
+18. Audio and Music Direction
+Music should contribute to the game's literary and emotional identity.
+
+The soundtrack should favor intimate instrumental arrangements over repetitive upbeat simulation-game music.
+Region	Musical identity
+The Hotel	Piano, acoustic guitar, clarinet
+Austrian Quarter	Chamber music, accordion, café piano
+Maine Coast	Acoustic folk, soft strings
+Cider Valley	Americana, fiddle, acoustic guitar
+Green Light Estate	Jazz piano, trumpet, double bass
+Forgotten Railway	Sparse guitar, harmonica, ambient strings
+Last Town Before the Desert	Nylon-string guitar, restrained percussion
+Concrete Coast	Analog synthesizers, distant mechanical textures
+White Mountains	Minimal piano, cello, soft atmospheric sounds
+Road Without an End	Jazz, folk, roadside radio music
+
+All music must be original, appropriately licensed, or verified as usable under the applicable rights conditions.
+
+Environmental sound is equally important: footsteps on wooden floors, distant trains, rain against windows, turning pages, kitchen utensils, wind through trees, and the quiet breathing of sleeping animals.
+
+Some locations should contain no background music at all.
+
+Silence should be treated as an intentional artistic choice.
+
+19. Example Playable Narrative
+Chapter: A Letter from the Mountains
+Literary destination: The White Mountains
+
+Estimated duration: Two to three in-game days.
+Day One — The Arrival
+A quiet traveler arrives at the hotel during a rainy autumn afternoon.
+
+He carries a small suitcase and an old black marble. He requests a room overlooking the forest.
+
+During dinner, he mentions a mountain lodge where he once spent a winter. He has not returned for many years.
+
+The player may invite him to sit beside the fireplace or allow him to spend the evening alone.
+
+Neither choice is inherently wrong.
+Day Two — The Invitation
+The traveler leaves early in the morning.
+
+Several days later, the player receives a letter containing a mountain railway ticket and the address of an old lodge.
+
+A new destination appears in the Literary Atlas.
+Day Three — The Journey
+The player prepares winter clothing, packs food, appoints someone to manage the hotel, and takes the mountain railway.
+
+Upon arrival, the player discovers a small village beneath snow-covered peaks.
+
+The local lodgekeeper explains that the traveler used to visit every winter.
+
+The player can explore the surrounding paths, learn a mountain stew recipe, collect alpine herbs, repair a damaged footbridge, and discover an old photograph.
+The Summit
+After the weather clears, the summit trail becomes accessible.
+
+There is no boss encounter or treasure chest.
+
+The player reaches a viewpoint overlooking the mountains.
+
+A short scene plays. The wind becomes audible. The dog sits beside the player.
+
+The player may take a photograph, write a journal entry, or simply leave.
+Returning Home
+The player brings back:
+- A mountain stew recipe.
+- Alpine herbs.
+- A wool blanket.
+- An old photograph.
+- A new fireplace design.
+- The lodgekeeper's contact information.
+Several weeks later, the original traveler returns.
+
+If the player displays the mountain photograph in the hotel, he recognizes it.
+
+A new conversation becomes available.
+
+The journey has permanently changed the hotel, but its most important reward is the continuation of a human relationship.
+
+20. Technical Architecture
+20.1 Recommended Engine
+Godot 4.x is the proposed primary engine.
+
+Its 2D rendering, tile-map support, animation systems, scene architecture, and lightweight distribution make it suitable for this project's production constraints.
+
+The game should prioritize native desktop performance and offline functionality.
+
+A web-based implementation remains possible, but it should not compromise the visual presentation or introduce a conventional website interface.
+20.2 System Architecture
+Presentation Layer
+Tile maps · Sprites · Animation · Lighting · UI · Audio
+
+World & Travel
+
+
+Hotel Management
+
+
+NPC & Relationships
+
+
+Inventory & Crafting
+
+
+Cooking & Recipes
+
+
+Narrative & Events
+
+
+Time & Weather
+
+
+Collections & Progression
+
+
+
+
+Data Layer
+Content definitions · Event conditions · Persistent world state · Save files
+
+20.3 Content-Driven Development
+Literary destinations, recipes, furniture, characters, and narrative events must be defined through structured content files rather than hardcoded independently.
+
+Adding a new literary region should not require rewriting the game's core systems.
+
+An example destination definition:
+{
+  "id": "white_mountains",
+  "name": "The White Mountains",
+  "literary_reference": {
+    "title": "La bola negra",
+    "verification_status": "provisional"
+  },
+  "environment": "alpine_winter",
+  "transport": "mountain_railway",
+  "unlock_conditions": [
+    "quest.mountain_invitation.completed",
+    "equipment.winter_clothing.owned"
+  ],
+  "maps": [
+    "mountain_station",
+    "alpine_village",
+    "winter_lodge",
+    "frozen_lake",
+    "summit_trail"
+  ],
+  "ingredients": [
+    "alpine_thyme",
+    "chestnut",
+    "mountain_honey"
+  ],
+  "recipes": [
+    "mountain_stew",
+    "almond_pastry",
+    "winter_hot_chocolate"
+  ],
+  "furniture": [
+    "alpine_fireplace",
+    "wool_blanket"
+  ],
+  "mechanics": [
+    "cold_weather",
+    "footprint_tracking",
+    "landscape_photography"
+  ],
+  "permanent_unlocks": [
+    "winter_lodge_theme",
+    "mountain_excursions"
+  ]
+}
+
+
+20.4 Project Structure
+hotel-for-strangers/
+├── assets/
+│   ├── tilesets/
+│   ├── characters/
+│   ├── animals/
+│   ├── furniture/
+│   ├── food/
+│   ├── collectibles/
+│   ├── portraits/
+│   ├── ui/
+│   ├── audio/
+│   └── fonts/
+├── scenes/
+│   ├── hotel/
+│   ├── maplewood/
+│   ├── destinations/
+│   └── interfaces/
+├── systems/
+│   ├── world/
+│   ├── travel/
+│   ├── hospitality/
+│   ├── cooking/
+│   ├── inventory/
+│   ├── relationships/
+│   ├── narrative/
+│   ├── economy/
+│   └── persistence/
+├── content/
+│   ├── characters/
+│   ├── destinations/
+│   ├── dialogue/
+│   ├── events/
+│   ├── recipes/
+│   └── items/
+├── tests/
+├── tools/
+└── documentation/
+    ├── game-design.md
+    ├── art-direction.md
+    ├── literary-references.md
+    └── asset-manifest.md
+
+
+20.5 AI Usage Policy
+Generative AI may assist with concept art, initial sprite generation, environmental asset development, content brainstorming, and development tooling.
+
+However, the released game should not depend on an external LLM service.
+
+Narrative content must be reviewed and edited. Generated dialogue must not replace deliberate literary writing.
+
+The game must remain playable offline, and all essential mechanics must operate deterministically.
+
+21. Content Scope
+The following figures are proposed production targets rather than commitments.
+Content category	Demo	Full game
+Home regions	1	1
+Literary destinations	2	16
+Individual playable maps	10	60–80
+Named characters	12	70–90
+Guest archetypes	6	25
+Recipes	20	120
+Ingredients	30	100
+Furniture and decorations	60	350
+Collectibles	20	150
+Narrative events	25	250
+Seasonal festivals	1	6
+Animal species	4	20
+Hotel expansions	3	12
+Estimated main progression	2–4 hours	30–50 hours
+
+The content scope should be reduced if necessary to preserve artistic consistency and narrative quality.
+
+A small, beautiful, complete world is preferable to a large, visually inconsistent one.
+
+22. Development Roadmap
+01
+
+Visual Foundation
+
+Establish the tileset, character proportions, color palette, interface components, lighting, and asset production pipeline.
+
+Deliverable: One beautiful, walkable hotel reception with animated characters, bear, dog, fireplace, and working interactions.
+
+
+
+02
+
+Core Hotel Simulation
+
+Implement guest registration, accommodation, room customization, cooking, inventory, daily schedules, and persistent saves.
+
+
+
+03
+
+Literary Exploration Prototype
+
+Implement the Literary Atlas, transportation, delegated hotel management, and the first two literary destinations: The White Mountains and The Forgotten Railway.
+
+
+
+04
+
+Narrative Integration
+
+Implement character memories, returning guests, correspondence, relationships, regional storylines, and family history.
+
+
+
+05
+
+Content Expansion
+
+Add the remaining literary regions, recipes, furniture, festivals, music, animals, and hotel expansion options.
+
+
+
+06
+
+Quality Assurance and Release
+
+Conduct functional testing, visual review, narrative editing, performance optimization, accessibility testing, and independent playtesting.
+
+
+
+22.1 Mandatory Vertical Slice
+Before developing all 16 literary destinations, the team must complete one polished vertical slice containing:
+- A fully playable hotel reception.
+- Six guest rooms.
+- One kitchen and dining room.
+- A functioning bear and dog.
+- Twelve named characters.
+- One complete literary journey.
+- Regional ingredients and recipes.
+- Furniture acquisition and placement.
+- A returning guest storyline.
+- Save and load functionality.
+- Consistent music, animation, and environmental lighting.
+The vertical slice must demonstrate the complete relationship between hospitality, exploration, discovery, and hotel development.
+
+23. Testing and Quality Assurance
+Every development milestone requires both functional and artistic verification.
+23.1 Functional Testing
+System	Required verification
+Movement	Collision, boundaries, pathfinding
+Inventory	Item acquisition, stacking, consumption
+Cooking	Ingredient validation, recipe unlocking
+Travel	Unlock conditions, departure, return
+Hotel	Reservations, room allocation, guest departures
+NPCs	Schedules, relationships, event conditions
+Furniture	Placement, collision, persistence
+Economy	Transactions, wages, delegated management
+Save system	Data integrity, recovery, compatibility
+Narrative	Branching consistency and event continuity
+
+23.2 Artistic Testing
+Every new environment must be compared with the approved visual reference.
+
+Reviewers must examine:
+- Sprite alignment and pixel density.
+- Environmental composition.
+- Color consistency.
+- Character proportions.
+- Animation quality.
+- Interface readability.
+- Lighting coherence.
+- Seasonal variations.
+- Asset originality and licensing.
+Where possible, independent reviewers or separate development agents should audit implementation quality before changes are accepted.
+
+Passing automated tests is necessary but insufficient. The game must also pass a human visual and experiential review.
+23.3 Literary Review
+Every literary region requires a documented reference record containing the original work, author, relevant themes, historical setting, adaptation decisions, and copyright status.
+
+The review must distinguish between:
+1. Facts established by the original literary work.
+2. Interpretations of its themes.
+3. Original gameplay content inspired by the work.
+The development team must never invent literary facts and present them as authentic source material.
+
+24. Literary Reference Register
+Author	Work	Associated region
+John Irving	The Hotel New Hampshire (1981)	Main Hotel, Austrian Quarter, Maine Coast
+John Irving	The World According to Garp (1978)	Writer's Town
+John Irving	The Cider House Rules (1985)	Cider Valley
+John Irving	A Prayer for Owen Meany (1989)	Small Town of Bells
+John Steinbeck	The Grapes of Wrath (1939)	Long Road West
+John Steinbeck	East of Eden (1952)	Garden Valley
+John Steinbeck	Of Mice and Men (1937)	River Ranch
+John Steinbeck	Cannery Row (1945)	Cannery Harbor
+F. Scott Fitzgerald	The Great Gatsby (1925)	Green Light Estate
+Vladimir Nabokov	Lolita (1955)	American Motor Road
+Denis Johnson	Train Dreams (2002; standalone edition 2011)	Forgotten Railway
+Roberto Bolaño	Last Evenings on Earth (English collection, 2006)	Last Town Before the Desert
+J. G. Ballard	Crash (1973)	Concrete Coast
+Federico García Lorca / adaptation	La bola negra — provisional attribution	White Mountains
+Jack Kerouac	On the Road (1957)	Road Without an End
+
+24.1 Potential Future Literary Expansions
+The architecture should support additional literary regions after the main game is complete.
+Literary work	Author	Potential destination
+Stoner	John Williams	An old university campus
+Butcher's Crossing	John Williams	Western wilderness
+The Heart Is a Lonely Hunter	Carson McCullers	Southern mill town
+Giovanni's Room	James Baldwin	A quiet Parisian neighborhood
+Maurice	E. M. Forster	English countryside estate
+The Remains of the Day	Kazuo Ishiguro	English manor house
+The Magic Mountain	Thomas Mann	Alpine sanatorium
+Death in Venice	Thomas Mann	Venetian coastal district
+To the Lighthouse	Virginia Woolf	Scottish island
+The Old Man and the Sea	Ernest Hemingway	Caribbean fishing village
+The Sun Also Rises	Ernest Hemingway	Spanish festival town
+The Catcher in the Rye	J. D. Salinger	Wintertime Manhattan
+The Shipping News	Annie Proulx	Newfoundland harbor
+Brokeback Mountain	Annie Proulx	Wyoming mountain pastures
+The Road	Cormac McCarthy	A restrained, abandoned landscape
+The Unbearable Lightness of Being	Milan Kundera	Central European city
+The Book of Disquiet	Fernando Pessoa	Lisbon streets and cafés
+The Rings of Saturn	W. G. Sebald	English coastal walking trails
+
+These expansions should only be considered after the core experience has achieved sufficient quality.
+
+25. Final Production Directive
+The Creative Contract
+The development team must preserve the following requirements throughout production.
+
+First: The game must be beautiful. Every screen, character, environment, object, and interface must belong to a coherent artistic world.
+
+Second: The game must be playable. Concept art must be translated into modular assets, interactive environments, and practical animation systems.
+
+Third: Literature must be meaningful. Each literary destination must contribute original gameplay, discoveries, relationships, and lasting changes to the hotel.
+
+Fourth: The hotel must feel like a home. Commercial success is only one possible measure of progress.
+
+Fifth: The narrative must remain compassionate. The game must not become cynical, satirical, exploitative, or unnecessarily cruel.
+
+Sixth: Quality takes precedence over quantity. No unfinished visual asset or poorly implemented feature should be accepted simply to increase the amount of content.
+
+Seventh: Every major implementation must undergo functional testing, artistic review, and narrative verification.
+
+25.1 Decisions Requiring Final Approval
+The working title, Godot engine, historical period, pixel dimensions, economic values, and production scope are proposed design decisions.
+
+The approved hotel interface remains the principal visual anchor. Other visual references and the mountain concept are supplementary design materials, not finished production assets.
+
+The precise literary identity of The Black Ball requires confirmation before its final narrative is written. The remaining literary references should also undergo primary-source review and copyright clearance during pre-production.
+
+No engine prototype, animation pipeline, or gameplay balance test has yet been completed as part of this design document.
+
+26. Closing Vision
+The ultimate ambition of A Hotel for Strangers is not to create the largest hotel, accumulate the greatest fortune, or collect every available object.
+
+It is to create a place that gradually becomes meaningful.
+
+A chair from Vienna stands beside a fireplace built with timber from an abandoned railway settlement. A mountain photograph hangs above the reception desk. A recipe learned from a stranger becomes a family tradition. A former guest returns after many years. The dog sleeps beneath the counter. Outside, the first snow begins to fall.
+
+The hotel becomes a physical record of everything the player has experienced.
+
+Every room contains something brought home from somewhere else.
+
+Every object has a history.
+
+Every visitor has a life beyond the hotel.
+
+And tomorrow, someone new will arrive.
+
+That is the game.

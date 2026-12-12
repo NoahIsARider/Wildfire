@@ -1,0 +1,314 @@
+{
+  "routes": 34,
+  "letters": 34,
+  "fixture": "Funded production-rule save imported through UI; all fieldwork and choices use visible controls.",
+  "checks": [
+    {
+      "id": "mountains",
+      "book": "blackball",
+      "choice": "charter",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "railway",
+      "book": "train",
+      "choice": "walk",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "vienna",
+      "book": "hotel",
+      "choice": "shared",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "maine",
+      "book": "hotel",
+      "choice": "cabinet",
+      "task": "schedule",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "writers",
+      "book": "garp",
+      "choice": "rewrite",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "cider",
+      "book": "cider",
+      "choice": "privacy",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "bells",
+      "book": "owen",
+      "choice": "voices",
+      "task": "sequence",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "west",
+      "book": "grapes",
+      "choice": "table",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "eden",
+      "book": "eden",
+      "choice": "ledger",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "ranch",
+      "book": "mice",
+      "choice": "savings",
+      "task": "pair",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "harbor",
+      "book": "cannery",
+      "choice": "ask",
+      "task": "pair",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "estate",
+      "book": "gatsby",
+      "choice": "agreement",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "motor",
+      "book": "lolita",
+      "choice": "private",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "desert",
+      "book": "evenings",
+      "choice": "edition",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "concrete",
+      "book": "crash",
+      "choice": "access",
+      "task": "repair",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "openroad",
+      "book": "onroad",
+      "choice": "return",
+      "task": "schedule",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "university",
+      "book": "stoner",
+      "choice": "hour",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "wilderness",
+      "book": "butcher",
+      "choice": "survey",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "milltown",
+      "book": "heart",
+      "choice": "learn",
+      "task": "pair",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "paris",
+      "book": "giovanni",
+      "choice": "witness",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "country",
+      "book": "maurice",
+      "choice": "ordinary",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "manor",
+      "book": "remains",
+      "choice": "account",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "sanatorium",
+      "book": "magic",
+      "choice": "time",
+      "task": "schedule",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "venice",
+      "book": "deathvenice",
+      "choice": "choice",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "island",
+      "book": "lighthouse",
+      "choice": "crossing",
+      "task": "pair",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "caribbean",
+      "book": "oldman",
+      "choice": "work",
+      "task": "schedule",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "festival",
+      "book": "sun",
+      "choice": "exit",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "manhattan",
+      "book": "catcher",
+      "choice": "meeting",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "newfoundland",
+      "book": "shipping",
+      "choice": "correction",
+      "task": "sequence",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "wyoming",
+      "book": "brokeback",
+      "choice": "handover",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "ashenroad",
+      "book": "road",
+      "choice": "supplies",
+      "task": "allocate",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "prague",
+      "book": "lightness",
+      "choice": "sealed",
+      "task": "compare",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "lisbon",
+      "book": "disquiet",
+      "choice": "fragments",
+      "task": "compose",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    },
+    {
+      "id": "suffolk",
+      "book": "saturn",
+      "choice": "open",
+      "task": "sequence",
+      "travel": true,
+      "completed": true,
+      "persisted": true
+    }
+  ],
+  "errors": []
+}

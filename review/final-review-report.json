@@ -1,0 +1,22 @@
+{
+  "passed": 10,
+  "checks": [
+    "Latest save validator accepts a complete 34-route campaign",
+    "Hospitality practice activates through archive controls",
+    "Bibliographic facts and critical reading notes display in English",
+    "A literary returning guest can check in through the actual front desk",
+    "Returning guest opens the correct persisted story instead of the old ending",
+    "Regional furniture can be placed through UI with persistent literary provenance",
+    "900×600 narrative retains at least 15px effective text without horizontal overflow",
+    "English book module, all story progress and artwork reload offline",
+    "Offline reload preserves all 34 completed records",
+    "Final review has no browser runtime or console errors"
+  ],
+  "metrics": {
+    "font": 16,
+    "scale": 1,
+    "dialog": 868
+  },
+  "fixture": "Complete funded campaign assembled with production rules; final UI controls and offline checks are exercised in browser.",
+  "errors": []
+}

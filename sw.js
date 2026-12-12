@@ -1,0 +1,4 @@
+const CACHE='hotel-strangers-v5';
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['/','/index.html','/styles.css','/ui-refresh.css','/literary.css','/src/app.mjs','/src/engine.mjs','/src/maps.mjs','/src/content.mjs','/src/books.mjs','/src/literary-world.mjs','/src/literary-stories.mjs','/src/literary-ui.mjs'])));self.skipWaiting();});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(fetch(event.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(cache=>cache.put(event.request,c));}return r;}).catch(()=>caches.match(event.request)));});

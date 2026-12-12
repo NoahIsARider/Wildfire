@@ -1,0 +1,434 @@
+import {characters,recipes,itemDefs,furnitureDefs,guestPool,destinations,letters,stock} from './content.mjs';
+import {baseLayouts,objectDef,canStand,walkableTerrain,blockedByObject} from './maps.mjs';
+import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
+import {literaryStories} from './literary-stories.mjs';
+export const SAVE_VERSION=1;
+export const clone=value=>structuredClone(value);
+export function safePlayer(place,layouts,preferred={x:18,y:15.5}){
+ if(canStand(place,layouts,preferred.x,preferred.y))return {...preferred,direction:'north'};
+ const candidates=[];
+ for(let y=6;y<=17.5;y+=.5)for(let x=6;x<=28.5;x+=.5)if(canStand(place,layouts,x,y))candidates.push({x,y});
+ candidates.sort((a,b)=>Math.hypot(a.x-preferred.x,a.y-preferred.y)-Math.hypot(b.x-preferred.x,b.y-preferred.y));
+ if(!candidates.length)throw new Error('Map has no safe entry point');
+ return {...candidates[0],direction:'north'};
+}
+const fail=message=>({ok:false,message});
+const ok=(message,extra={})=>({ok:true,message,...extra});
+export function newGame(){
+ return {
+  version:SAVE_VERSION,day:1,minutes:980,money:250,reputation:3,place:'lobby',player:{x:18,y:13,direction:'south'},
+  inventory:{apple:5,potato:8,herbs:4,flour:6,milk:4,timber:6},furnitureStock:{fern:1,lamp:1,braidedrug:1},
+  rooms:Array.from({length:6},(_,i)=>({id:i,number:101+i,name:['The Maple Room','The Forest Room','The Reading Room','The Blue Room','The Garden Room','The Attic Room'][i],rate:[22,22,18,12,18,12][i],trait:['view','view','quiet','quiet','garden','affordable'][i],dirty:i===5,repair:i===3,guest:null})),
+  layouts:clone(baseLayouts),flags:{},relationships:Object.fromEntries(characters.map(c=>[c.id,0])),memories:{},
+  inbox:['welcome'],readLetters:[],journal:[{day:1,text:'The key feels familiar, though I have never held it before. The hotel is mine to look after now.'}],
+  daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[]},
+  history:[],totalGuests:0,totalMeals:0,travel:{delegated:true,coat:false,cold:100},dogFollowing:false,weather:'Clear',season:'Autumn',
+  lastReport:null,chapterComplete:false,settings:{sound:false,motion:true,volume:.35},literary:{language:'en',studied:{},progress:{},policies:{}}
+ };
+}
+export function addItem(s,id,n=1){if(!itemDefs[id]||!Number.isInteger(n)||n<1)throw new Error('Invalid item');s.inventory[id]=(s.inventory[id]||0)+n;}
+export function consume(s,items){
+ if(Object.entries(items).some(([id,n])=>!Number.isInteger(n)||n<0||(s.inventory[id]||0)<n))return false;
+ for(const [id,n]of Object.entries(items)){s.inventory[id]-=n;if(!s.inventory[id])delete s.inventory[id];}return true;
+}
+export function remember(s,id,text){
+ s.memories[id]??=[];if(!s.memories[id].includes(text))s.memories[id].push(text);
+}
+export function log(s,text){s.journal.unshift({day:s.day,text});if(s.journal.length>120)s.journal.length=120;}
+export function roomProperties(s,id){
+ const props={comfort:0,warmth:0,writing:false,reading:false};
+ for(const obj of s.layouts['room'+id]||[]){const d=objectDef(obj.type);props.comfort+=d?.comfort||0;props.warmth+=d?.warmth||0;if(d?.function==='writing')props.writing=true;if(d?.function==='reading')props.reading=true;}
+ return props;
+}
+export function todaysGuests(s){
+ let ids=s.day===1?['elias','ruth']:Array.from({length:2},(_,i)=>guestPool[(s.day*2+i)%6].id);
+ if(s.flags.photoDisplayed&&s.day>=s.flags.returnDay&&!s.flags.eliasReturned)ids=['elias',ids.find(x=>x!=='elias')||'iris'];
+ const returning=allLiteraryRegions.filter(r=>{const p=s.literary?.progress[r.id];return p?.stage==='complete'&&!p.hosted&&p.returnDay<=s.day&&!s.rooms.some(room=>room.guest?.id===r.characterId)&&!s.history.some(h=>h.day===s.day&&h.type==='checkin'&&h.guest===r.characterId);});
+ if(returning.length){const priority=ids[0]==='elias'&&!s.flags.eliasReturned;ids=priority?[ids[0],returning[0].characterId]:[returning[0].characterId,returning[1]?.characterId||ids[0]];}
+ return ids.map(id=>guestPool.find(g=>g.id===id)).filter(g=>!s.rooms.some(r=>r.guest?.id===g.id)&&!s.history.some(h=>h.day===s.day&&h.type==='checkin'&&h.guest===g.id));
+}
+export function advance(s,minutes){
+ if(!Number.isFinite(minutes)||minutes<0)return;
+ s.minutes+=minutes;
+ if(s.place==='mountains'){
+  s.travel.cold=Math.max(0,s.travel.cold-minutes*(s.travel.coat?.07:.25));
+  if(s.travel.cold===0){settleLiteraryHome(s,'mountains');s.place='lobby';s.player=safePlayer('lobby',s.layouts);log(s,'Agnes saw the weather turning and sent me home with a flask. I will prepare more carefully next time.');}
+ }
+ if(s.minutes>=1440)nextDay(s);
+}
+export function nextDay(s){
+ const returningFrom=s.place;
+ const income=s.rooms.reduce((n,r)=>n+(r.guest?r.guest.rate:0),0);
+ const expenses=6+(s.flags.library?2:0);
+ const names=[];
+ for(const r of s.rooms){
+  if(!r.guest)continue;
+  r.guest.nights--;
+  if(r.guest.nights<=0){names.push(r.guest.name);if(r.guest.id==='elias'&&!s.flags.invitation){s.flags.invitation=true;if(!s.inbox.includes('invitation'))s.inbox.push('invitation');}r.guest=null;r.dirty=true;}
+ }
+ s.money+=income-expenses;
+ let assistance=0;
+ if(s.money<10){assistance=30;s.money+=assistance;log(s,'Clara arranged a small community advance. Every house needs a little looking after, too.');}
+ s.lastReport={day:s.day,income,expenses,assistance,departures:names};
+ s.day++;s.minutes=420;s.place='lobby';s.player={x:18,y:13,direction:'south'};
+ if(isJourney(returningFrom))settleLiteraryHome(s,returningFrom);
+ s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[]};
+ s.weather=['Clear','Light rain','Clear','Overcast'][s.day%4];
+ addItem(s,'milk',2);
+ if(s.flags.bridge&&!s.inbox.includes('railway'))s.inbox.push('railway');
+ if(s.flags.eliasReturned&&!s.inbox.includes('ending'))s.inbox.push('ending');
+ for(const r of allLiteraryRegions){const p=s.literary?.progress[r.id];if(p?.stage==='complete'&&p.mailDay<=s.day&&!s.inbox.includes(`literary_letter_${r.id}`))s.inbox.push(`literary_letter_${r.id}`);}
+ log(s,`A new morning. ${names.length?names.join(' and ')+' left quietly. ':''}The dairy left two bottles by the back door.`);
+ return s.lastReport;
+}
+export function checkIn(s,guestId,roomId){
+ const alreadyComplete=s.chapterComplete;
+ if(s.place!=='lobby')return fail('Return to the front desk to welcome a guest.');
+ const g=todaysGuests(s).find(g=>g.id===guestId),r=s.rooms[roomId];
+ if(!g)return fail('This traveler has already been welcomed today.');
+ if(!r||r.guest||r.dirty||r.repair)return fail('Choose a clean, repaired, unoccupied room.');
+ const props=roomProperties(s,roomId),match=r.trait===g.preference||(g.preference==='writing'&&props.writing)||(g.preference==='warm'&&props.warmth>=4);
+ const rate=Math.min(r.rate,g.budget);
+ r.guest={id:g.id,name:g.name,nights:g.nights,rate,satisfaction:match?90:65};
+ const policies=Object.entries(s.literary?.policies||{}).filter(([,p])=>p.enabled).map(([id])=>id);
+ if(policies.some(id=>['motor','paris','country','wyoming','prague'].includes(id))){r.guest.private=true;remember(s,g.id,'The desk respects the guest’s chosen name, correspondence and sharing permissions.');}
+ if(policies.some(id=>['vienna','maine','sanatorium','festival'].includes(id))){r.guest.quietHours=true;r.guest.satisfaction=Math.min(100,r.guest.satisfaction+4);}
+ s.daily.checked++;s.totalGuests++;s.reputation=Math.min(5,s.reputation+(match?.12:.04));
+ s.history.push({day:s.day,type:'checkin',guest:g.id,room:roomId});
+ s.relationships[g.id]=(s.relationships[g.id]||0)+1;
+ remember(s,g.id,match?'You found a room that felt right.':'You offered a place to stay.');
+ if(g.id==='elias'){
+  s.flags.eliasHosted=true;
+  if(s.flags.photoDisplayed&&!s.flags.eliasReturned){s.flags.eliasReturned=true;s.chapterComplete=true;log(s,'Elias stopped beneath the photograph. “She kept the kettle,” he said. “Of course she did.”');remember(s,'elias','You brought Agnes’s photograph home.');}
+ }
+ log(s,`${g.name} checked into room ${r.number}. ${match?'A little of what they were looking for.':'A quiet place to begin again.'}`);
+ advance(s,15);
+ const regional=allLiteraryRegions.find(region=>region.characterId===g.id&&s.literary?.progress[region.id]?.stage==='complete'&&!s.literary.progress[region.id].hosted);
+ if(regional){s.literary.progress[regional.id].hosted=true;remember(s,g.id,`${regional.zh} visit: ${regional.practice}`);log(s,`${g.name} returned and recognized the object from “${literaryStories[regional.id].title}”.`);}
+ return ok(`${g.name} feels ${match?'right at home':'welcome'}. Room ${r.number}, $${rate} per night.`,{match,ending:!alreadyComplete&&s.chapterComplete,literaryReturn:regional?.id});
+}
+export function cleanRoom(s,id){
+ const r=s.rooms[id];if(!r||r.guest)return fail('Let your guest enjoy their privacy.');
+ if(r.repair)return fail('The window latch needs a repair first.');
+ if(!r.dirty)return fail('The room is already ready for someone.');
+ r.dirty=false;advance(s,20);return ok(`Room ${r.number}: fresh linen, an open window, a new beginning.`);
+}
+export function repairRoom(s,id){
+ const r=s.rooms[id];if(!r?.repair)return fail('Nothing here needs repairing.');
+ if(s.money<12||(s.inventory.timber||0)<2)return fail('You need $12 and 2 cedar timber. Supplies are available from the pantry.');
+ s.money-=12;consume(s,{timber:2});r.repair=false;r.dirty=false;s.daily.repair=true;advance(s,30);log(s,`Repaired room ${r.number}. Someone else can stay tonight.`);return ok(`Room ${r.number} is ready. The window finally closes properly.`);
+}
+export function cook(s,id){
+ if(s.place!=='kitchen')return fail('Use the range in the kitchen to cook.');
+ const r=recipes.find(r=>r.id===id);if(!r||r.unlock&&!s.flags[r.unlock])return fail('You haven’t learned this recipe yet.');
+ if(!consume(s,r.ingredients))return fail('A few ingredients are missing. Visit the pantry or gather them outside.');
+ addItem(s,id,r.portions);s.daily.cooked++;advance(s,r.minutes);remember(s,'mabel',`You cooked ${r.name.toLowerCase()}.`);return ok(`${r.portions} portions of ${r.name.toLowerCase()}. The kitchen feels warmer.`);
+}
+export function serve(s,id){
+ if(!['dining','lobby'].includes(s.place))return fail('Serve meals in the dining hall or at the front desk.');
+ const r=recipes.find(r=>r.id===id);if(!r||(s.inventory[id]||0)<1)return fail('Cook a meal first.');
+ const diners=s.rooms.filter(r=>r.guest).length;
+ if(!diners)return fail('Welcome a guest before setting the table.');
+ const already=s.history.filter(h=>h.day===s.day&&h.type==='meal').length;
+ if(already>=diners*2)return fail('Everyone has eaten well today. Save the rest for tomorrow.');
+ consume(s,{[id]:1});s.money+=r.price;s.daily.served++;s.totalMeals++;
+ s.history.push({day:s.day,type:'meal',recipe:id});
+ for(const room of s.rooms)if(room.guest)room.guest.satisfaction=Math.min(100,room.guest.satisfaction+4);
+ s.reputation=Math.min(5,s.reputation+.03);advance(s,10);return ok(`Served ${r.name.toLowerCase()}. +$${r.price}. Someone asks for the recipe.`);
+}
+export function buySupply(s,id){
+ const def=stock.find(x=>x.id===id);if(!def)return fail('This item is not for sale.');
+ const cooperation=['west','cider','wilderness','ashenroad'].some(id=>s.literary?.policies[id]?.enabled),price=Math.max(1,def.price-(cooperation?1:0));
+ if(s.money<price)return fail('There is not enough in the till.');
+ s.money-=price;addItem(s,id,def.amount);return ok(`${def.amount} ${itemDefs[id].name.toLowerCase()} added to the pantry.${cooperation?' Cooperative order: $1 saved.':''}`);
+}
+export function buyFurniture(s,id){
+ const d=furnitureDefs[id];if(!d||d.unique||d.wall||id==='counter'||id==='fireplace'||d.unlock&&!s.flags[d.unlock])return fail('That piece is not available yet.');
+ if(s.money<d.price)return fail('There is not enough in the till.');
+ s.money-=d.price;s.furnitureStock[id]=(s.furnitureStock[id]||0)+1;return ok(`${d.name} is ready to place. Open Arrange furniture to make it yours.`);
+}
+export function talk(s,id,choice=0){
+ const c=characters.find(c=>c.id===id);if(!c)return fail('Nobody is here just now.');
+ if(s.daily.talked.includes(id))return ok(s.memories[id]?.length?`“I remember.” ${c.name.split(' ')[0]} smiles. ${s.memories[id].at(-1)}`:c.quote);
+ s.daily.talked.push(id);s.relationships[id]=(s.relationships[id]||0)+1;
+ remember(s,id,choice===0?'You took the time to listen.':'You made room for a little quiet.');
+ if(id==='theo'){s.flags.metTheo=true;log(s,'Theo mentioned an old railway platform. Two sound boards and a little patience might be enough.');}
+ if(id==='agnes'){
+  s.flags.mountainRecipe=true;s.flags.photo=true;
+  if(!s.flags.agnesGift){addItem(s,'alpine',3);addItem(s,'photo');addItem(s,'blanket');s.furnitureStock.photo=1;s.flags.agnesGift=true;log(s,'Agnes gave me a recipe, a wool blanket, and a photograph of two friends in younger weather.');}
+  return ok('Agnes opens a drawer. “If you see Elias, show him this.” You learned Mountain stew and received a photograph, alpine thyme and a wool blanket.');
+ }
+ if(id==='ben'){
+  s.flags.forestRecipe=true;
+  if(!s.flags.benGift){addItem(s,'mushroom',3);addItem(s,'timber',4);s.flags.benGift=true;log(s,'Ben shared a woodland recipe and four lengths of cedar. The bridge might carry footsteps again.');}
+  return ok('Ben shares his woodland recipes, mushrooms and 4 cedar timber. “There’s enough here to mend the bridge.”');
+ }
+ if(id==='elias'&&s.flags.photoDisplayed){s.flags.eliasReturned=true;s.chapterComplete=true;log(s,'Elias recognized the photograph. The silence that followed was a comfortable one.');return ok('“She kept the kettle,” Elias says. “Of course she did.” For a while, neither of you says anything. There is still tea to make.');}
+ advance(s,8);return ok(choice===0?c.quote:'You sit together without filling every silence. That seems to be enough.');
+}
+export function pet(s,animal){
+ if(animal==='dog'){
+  s.dogFollowing=!s.dogFollowing;
+  if(!s.daily.dog){s.daily.dog=true;advance(s,10);log(s,'Walked with Sorrow. He knew which way home was before I did.');}
+  return ok(s.dogFollowing?'Sorrow is coming with you. Every road is better with company.':'Sorrow settles down near the hearth.');
+ }
+ if(s.daily.bear)return ok('Bram is comfortable. A low, contented breath.');
+ if(!consume(s,{apple:1}))return fail('Bram would appreciate an apple. There are some in the pantry.');
+ s.daily.bear=true;advance(s,5);return ok('Bram takes the apple very gently. A small kindness, returned.');
+}
+export function repairPlatform(s){
+ if(!s.flags.metTheo)return fail('Ask Theo in the garden about the old railway first.');
+ if(s.flags.railwayOpen)return fail('The platform is already repaired.');
+ if(s.money<12||(s.inventory.timber||0)<2)return fail('You need $12 and 2 timber.');
+ s.money-=12;consume(s,{timber:2});s.flags.railwayOpen=true;advance(s,45);log(s,'With Theo’s help, the old railway platform is safe again. A small journey is possible.');return ok('The platform is ready. The Forgotten Railway is now in your atlas.');
+}
+export function travel(s,id){
+ const d=destinations.find(d=>d.id===id);
+ if(!d||!s.flags[d.unlock])return fail(d?.hint||'This route is not available.');
+ if(s.place===id)return fail('You are already here.');
+ if(isJourney(s.place))return fail('Return home and hand over this journey before planning another.');
+ const cost=d.fare+(s.travel.delegated?5:0);
+ if(!s.travel.delegated)return fail('Ask Clara to look after the hotel before you leave.');
+ if(s.money<cost)return fail(`The fare and Clara’s help cost $${cost}.`);
+ if(s.minutes>1200)return fail('The last train has gone. Start again in the morning.');
+ s.money-=cost;advance(s,60);s.place=id;s.player={x:18,y:16,direction:'north'};s.travel.cold=100;
+ log(s,`Took the ${d.transport.toLowerCase()} to ${d.name}. Clara is looking after the hotel.`);
+ return ok(`Welcome to ${d.name}. Explore, meet someone, and bring a little of this place home.`);
+}
+export function returnHome(s){
+ if(!isJourney(s.place))return fail('You are already at home.');
+ const origin=s.place;advance(s,60);s.place='lobby';s.player={x:18,y:13,direction:'south'};
+ const returned=settleLiteraryHome(s,origin);return ok(returned?'The journey is recorded. Place its objects in the hotel and cook its recipes in the kitchen.':'The lamps are lit. Clara puts the kettle on. Welcome home.',{literaryHome:returned?origin:null});
+}
+export function gather(s,id){
+ const defs={herbs:{place:'garden',item:'herbs',n:3},berry:{place:['garden','railway'],item:'berry',n:3},mushroom:{place:'railway',item:'mushroom',n:3},alpine:{place:'mountains',item:'alpine',n:3}};
+ const d=defs[id];if(!d||![d.place].flat().includes(s.place))return fail('You cannot gather that here.');
+ const key=s.place+':'+id;if(s.daily.gathered.includes(key))return fail('Leave a little to grow. Come back tomorrow.');
+ s.daily.gathered.push(key);addItem(s,d.item,d.n);advance(s,15);return ok(`Gathered ${d.n} ${itemDefs[d.item].name.toLowerCase()}.`);
+}
+export function repairBridge(s){
+ if(s.place!=='railway')return fail('Visit the old railway bridge.');
+ if(s.flags.bridge)return fail('The bridge is sound. Listen: a footstep on the other side.');
+ if(!consume(s,{timber:4}))return fail('You need 4 cedar timber. Ben may be able to help.');
+ s.flags.bridge=true;s.layouts.railway.find(o=>o.id==='railbridge').passable=true;s.furnitureStock.chair=(s.furnitureStock.chair||0)+1;advance(s,45);log(s,'The bridge is mended. Ben made a rocking chair from the timber we saved. It is coming home with me.');return ok('The bridge is safe again. You received a cedar rocking chair. New furniture is available.');
+}
+export function summit(s){
+ if(s.place!=='mountains')return fail('The overlook is in the White Mountains.');
+ if(s.flags.summit)return ok('The mountains are still here. You do not need to earn the view twice.');
+ s.flags.summit=true;addItem(s,'alpine',2);log(s,'At the overlook, the world was very large. Sorrow sat beside me. For once I had nothing I needed to say.');advance(s,20);return ok('The wind moves through the pines. You make a journal entry and collect a little alpine thyme for the journey home.');
+}
+export function setPlace(s,place){
+ if(!s.layouts[place]||isJourney(place))return fail('Use the atlas to plan this journey.');
+ if(isJourney(s.place))return fail('Take the train home before visiting another part of the hotel.');
+ s.place=place;s.player=safePlayer(place,s.layouts);return ok('');
+}
+export function canPlace(s,place,type,x,y,ignore){
+ const d=objectDef(type);if(!d)return fail('Unknown furniture.');
+ if(!Number.isFinite(x)||!Number.isFinite(y)||x<6||x+d.w>29||y>17.6||y<(d.wall?3.5:7))return fail('Keep furniture inside the room and clear of the doorways.');
+ if(d.wall&&y>6.8)return fail('Pictures and windows belong against the back wall.');
+ if(d.depth){
+  const a={left:x+.15,right:x+d.w-.15,top:y-d.depth,bottom:y};
+  for(const o of s.layouts[place]||[]){
+   if(o.id===ignore)continue;const od=objectDef(o.type);if(!od?.depth)continue;
+   if(a.left<o.x+od.w-.15&&a.right>o.x+.15&&a.top<o.y&&a.bottom>o.y-od.depth)return fail('That space is occupied. Choose a clear spot.');
+  }
+  for(const p of [{x:18,y:15.5},{x:18,y:13},{x:s.player.x,y:s.player.y}]){
+   if(blockedByObject({type,x,y},p.x,p.y,.45))return fail('Leave a little room for people to walk.');
+  }
+ }
+ if(!walkableTerrain(place,x+.3,Math.min(y,17.5))&&!d.wall)return fail('Furniture needs solid ground.');
+ return ok('');
+}
+export function placeFurniture(s,type,x,y,movingId){
+ const place=s.place;if(isJourney(place)||place==='garden')return fail('Arrange furniture inside your hotel.');
+ x=Math.round(x*2)/2;y=Math.round(y*2)/2;
+ const existing=movingId?s.layouts[place].find(o=>o.id===movingId):null;
+ if(movingId&&(!existing||existing.fixed))return fail('That fixture needs to stay in place.');
+ if(existing&&existing.type!==type)return fail('Furniture does not match.');
+ if(!existing&&(s.furnitureStock[type]||0)<1)return fail('There are no more of those in storage.');
+ const valid=canPlace(s,place,type,x,y,movingId);if(!valid.ok)return valid;
+ if(existing){existing.x=x;existing.y=y;}
+ else{ s.furnitureStock[type]--;const obj={id:'placed-'+crypto.randomUUID(),type,x,y};const region=allLiteraryRegions.find(r=>r.furnitureId===type&&s.literary?.progress[r.id]?.choice);if(region){const p=s.literary.progress[region.id],ending=literaryStories[region.id].choices.find(c=>c.id===p.choice);obj.memory=`${furnitureDefs[type].story}\n\nDay ${p.completedDay||s.day} brought home. Your choice: ${ending.label}\n${ending.outcome}`;}s.layouts[place].push(obj); }
+ if(type==='photo'&&!s.flags.photoDisplayed){s.flags.photoDisplayed=true;s.flags.returnDay=s.day+1;log(s,'Hung Agnes’s photograph where Elias will see it. Some objects are invitations.');}
+ return ok(`${objectDef(type).name} placed. This corner is yours now.`);
+}
+export function storeFurniture(s,id){
+ const items=s.layouts[s.place],i=items.findIndex(o=>o.id===id);if(i<0||items[i].fixed)return fail('That fixture needs to stay in place.');
+ const o=items[i];if(!furnitureDefs[o.type])return fail('This is part of the landscape.');
+ s.furnitureStock[o.type]=(s.furnitureStock[o.type]||0)+1;items.splice(i,1);
+ if(o.type==='photo')s.flags.photoDisplayed=Object.values(s.layouts).flat().some(o=>o.type==='photo');
+ return ok('Put safely in storage. You can place it again whenever you like.');
+}
+export function renovate(s){
+ if(s.flags.library)return fail('The reading library is already open.');
+ if(s.money<60||(s.inventory.timber||0)<4)return fail('The library needs $60 and 4 timber.');
+ const additions=[{id:'library1',type:'bookcase',x:15,y:6.3},{id:'library2',type:'desk',x:17,y:9.5}];
+ // Reserve a separate reading room so player layouts are never overwritten.
+ s.money-=60;consume(s,{timber:4});s.flags.library=true;
+ s.layouts.library=[{id:'lwindow',type:'window',x:14,y:5.8},{id:'lbooks1',type:'bookcase',x:7,y:7},{id:'lbooks2',type:'bookcase',x:11,y:7},{id:'lbooks3',type:'bookcase',x:23,y:7},{id:'ldesk',type:'desk',x:16,y:10},{id:'lsofa',type:'sofa',x:9,y:14},{id:'lrug',type:'rug',x:15,y:15},{id:'lchair',type:'armchair',x:23,y:14},{id:'lexit',type:'door',x:18,y:19.5,fixed:true,action:'lobby'}];
+ advance(s,90);log(s,'Opened the old library. The house has another place to be quiet together.');return ok('The library is open. Visit it from the front desk.');
+}
+export function buyCoat(s){if(s.travel.coat)return fail('Your warm coat is already packed.');if(s.money<12)return fail('A warm coat costs $12.');s.money-=12;s.travel.coat=true;return ok('Warm coat packed. Mountain weather will be much easier now.');}
+export function validateSave(value){
+ if(!value||value.version!==SAVE_VERSION||!Number.isInteger(value.day)||value.day<1||!Number.isFinite(value.money)||value.money<0||!Number.isFinite(value.minutes)||value.minutes<0||value.minutes>=1440)throw new Error('Invalid save header');
+ if(!value.inventory||Object.entries(value.inventory).some(([id,n])=>!itemDefs[id]||!Number.isInteger(n)||n<0||n>99999))throw new Error('Invalid inventory');
+ if(!Array.isArray(value.rooms)||value.rooms.length!==6||value.rooms.some((r,i)=>r.id!==i||!Number.isFinite(r.rate)||r.rate<0||r.guest&&(!guestPool.some(g=>g.id===r.guest.id)||!Number.isInteger(r.guest.nights)||r.guest.nights<1||!Number.isFinite(r.guest.rate)||r.guest.rate<0)))throw new Error('Invalid rooms');
+ if(new Set(value.rooms.filter(r=>r.guest).map(r=>r.guest.id)).size!==value.rooms.filter(r=>r.guest).length)throw new Error('Duplicate guest');
+ if(!value.layouts||!baseLayouts[value.place]&&value.place!=='library'||!value.layouts[value.place])throw new Error('Invalid map');
+ for(const [place,objects]of Object.entries(value.layouts)){
+  if(!baseLayouts[place]&&place!=='library'||!Array.isArray(objects)||objects.length>180)throw new Error('Invalid layout');
+  const ids=new Set();
+  for(const obj of objects){if(!obj||!objectDef(obj.type)||typeof obj.id!=='string'||ids.has(obj.id)||!Number.isFinite(obj.x)||!Number.isFinite(obj.y)||obj.x<0||obj.x>32||obj.y<0||obj.y>22)throw new Error('Invalid furniture');ids.add(obj.id);}
+ }
+ if(!value.player||!Number.isFinite(value.player.x)||!Number.isFinite(value.player.y)||!value.flags||!value.daily||!Array.isArray(value.daily.talked)||!Array.isArray(value.daily.gathered)||!value.travel||!value.settings||!value.memories||!value.relationships||!Array.isArray(value.history)||!Array.isArray(value.journal)||!Array.isArray(value.inbox)||value.inbox.some(k=>!letters[k]))throw new Error('Invalid world state');
+ if(!value.furnitureStock||Object.entries(value.furnitureStock).some(([id,n])=>!furnitureDefs[id]||!Number.isInteger(n)||n<0||n>99999))throw new Error('Invalid furniture storage');
+ const bounded=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+ if(!bounded(value.reputation,0,5)||!Number.isInteger(value.totalGuests)||value.totalGuests<0||!Number.isInteger(value.totalMeals)||value.totalMeals<0)throw new Error('Invalid progression');
+ if(!['checked','cooked','served'].every(k=>Number.isInteger(value.daily[k])&&value.daily[k]>=0)||!value.daily.talked.every(id=>characters.some(c=>c.id===id))||!value.daily.gathered.every(k=>typeof k==='string'))throw new Error('Invalid daily activities');
+ if(!Array.isArray(value.readLetters)||value.readLetters.some(k=>!letters[k])||value.journal.length>150||value.journal.some(j=>!j||!Number.isInteger(j.day)||typeof j.text!=='string'||j.text.length>3000))throw new Error('Invalid journal');
+ if(Object.entries(value.memories).some(([id,m])=>!characters.some(c=>c.id===id)&&!guestPool.some(g=>g.id===id)||!Array.isArray(m)||m.some(text=>typeof text!=='string'||text.length>3000)))throw new Error('Invalid memories');
+ if(Object.values(value.relationships).some(n=>!Number.isInteger(n)||n<0)||!bounded(value.travel.cold,0,100)||typeof value.travel.delegated!=='boolean'||typeof value.travel.coat!=='boolean')throw new Error('Invalid relationships or travel');
+ if(!bounded(value.settings.volume,0,1)||typeof value.settings.motion!=='boolean'||typeof value.settings.sound!=='boolean')throw new Error('Invalid settings');
+ if(value.history.length>100000||value.history.some(h=>!h||!Number.isInteger(h.day)||!['checkin','meal'].includes(h.type)))throw new Error('Invalid history');
+ const fresh=newGame();
+ const s={...fresh,...clone(value),settings:{...fresh.settings,...value.settings},layouts:{...fresh.layouts,...clone(value.layouts)},literary:value.literary?clone(value.literary):fresh.literary};
+ migrateLiteraryLanguage(s);
+ validateLiteraryState(s.literary);
+ if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);
+ return s;
+}
+export function encodeSave(s){return JSON.stringify({format:'a-hotel-for-strangers',savedAt:new Date().toISOString(),state:s});}
+export function decodeSave(raw){const parsed=JSON.parse(raw);if(parsed.format!=='a-hotel-for-strangers')throw new Error('Not a hotel save');return validateSave(parsed.state);}
+
+export function literaryProgress(s,id){return s.literary?.progress[id]||null;}
+export function studyLiteraryRoute(s,id){
+ const r=regionById[id];if(!r)return fail('This reading route does not exist.');
+ if(!s.flags.library&&!['mountains','railway'].includes(id))return fail('Restore the library before using its notes to open these routes.');
+ s.literary??={studied:{},progress:{},policies:{}};
+ const fresh=!s.literary.studied[r.book];s.literary.studied[r.book]=true;
+ if(r.unlock)s.flags[r.unlock]=true;
+ if(fresh){log(s,`Reading record: “${r.reference.zh}” — facts, interpretation and original adaptation are recorded separately.`);advance(s,10);}
+ return ok(['mountains','railway'].includes(id)?'Notes recorded. This route still requires its invitation or platform repair.':`“${r.reference.zh}” notes recorded. ${r.zh} is available in the atlas.`);
+}
+export function beginLiteraryChapter(s,id){
+ const r=regionById[id];if(!r||s.place!==id)return fail('Travel to the region before beginning its encounter.');
+ if(s.literary.progress[id])return ok('This encounter has begun. Continue with the sources and fieldwork.');
+ s.literary.progress[id]={stage:'active',read:[],work:null,choice:null,visitedDay:s.day,hosted:false};
+ s.literary.studied[r.book]=true;log(s,`In ${r.zh}, I heard “${literaryStories[id].title}” begin.`);return ok('Encounter recorded. Read three sources before deciding how to participate.');
+}
+export function readLiteraryEvidence(s,id,index){
+ const r=regionById[id],p=literaryProgress(s,id),story=literaryStories[id];
+ if(!r||s.place!==id||!p||p.stage!=='active'||!Number.isInteger(index)||!story.evidence[index])return fail('This field source cannot be read here.');
+ if(!p.read.includes(index))p.read.push(index);return ok('');
+}
+function literaryWorkRecord(w,payload){
+ let valid=false,record;
+ if(w.kind==='allocate'){
+  valid=Array.isArray(payload)&&payload.length===w.buckets.length&&payload.every((n,i)=>Number.isInteger(n)&&n>=w.minimum[i]&&n<=w.units)&&payload.reduce((a,b)=>a+b,0)===w.units;
+  record=valid?payload.map((n,i)=>`${w.buckets[i]}: ${n}`).join('; '):null;
+ }else if(w.kind==='compose'){
+  valid=Array.isArray(payload)&&payload.length>=w.minimum&&payload.length<=w.maximum&&new Set(payload).size===payload.length&&payload.every(n=>Number.isInteger(n)&&w.fragments[n]!==undefined);
+  record=valid?payload.map(i=>w.fragments[i]).join('\n'):null;
+ }else if(w.kind==='sequence'){
+  valid=Array.isArray(payload)&&payload.length===w.cards.length&&new Set(payload).size===payload.length&&payload.every(n=>Number.isInteger(n)&&n>=0&&n<w.cards.length)&&(w.free||payload.every((n,i)=>n===w.answer[i]));
+  record=valid?payload.map(i=>w.cards[i]).join(' → '):null;
+ }else if(w.kind==='pair'){
+  valid=Array.isArray(payload)&&payload.length===w.lines.length&&payload.every((n,i)=>Number.isInteger(n)&&n===w.answer[i]);
+  record=valid?payload.map((n,i)=>`${w.lines[i]} —— ${w.speakers[n]}`).join('\n'):null;
+ }else{
+  valid=Number.isInteger(payload)&&payload===w.answer;record=valid?(w.options||w.windows)[payload]:null;
+ }
+ return valid?record:null;
+}
+export function solveLiteraryWork(s,id,payload){
+ const p=literaryProgress(s,id),story=literaryStories[id];
+ if(!story||s.place!==id||p?.stage!=='active')return fail('Begin this encounter in its region.');
+ if(p.work)return fail('Fieldwork is complete. Submitting again will not repeat rewards.');
+ if(p.read.length!==story.evidence.length)return fail('Read all three sources first; one account cannot stand for all evidence.');
+ const w=story.work,record=literaryWorkRecord(w,payload),valid=record!==null;
+ if(!valid)return fail(w.kind==='allocate'?'Check the total and minimum needs. All quantities must be whole numbers.':w.kind==='compose'?'Choose the required number of different fragments. Click order is preserved.':'This arrangement conflicts with the sources. Read them again before treating an unsupported claim as established.');
+ p.work={kind:w.kind,answer:clone(payload),record};advance(s,w.wait||25);log(s,`${regionById[id].zh} fieldwork: ${record}`);return ok('Fieldwork complete. Decide with the people involved what follows.');
+}
+export function chooseLiteraryEnding(s,id,choiceId){
+ const p=literaryProgress(s,id),r=regionById[id],story=literaryStories[id],choice=story?.choices.find(c=>c.id===choiceId);
+ if(!r||s.place!==id||p?.stage!=='active'||!p.work||!choice)return fail('Complete the sources and fieldwork before making this choice.');
+ if(id==='railway'&&!s.flags.bridge)return fail('Records do not replace repair. Mend the actual bridge before completing the handover.');
+ p.choice=choiceId;p.stage='resolved';p.resolvedDay=s.day;
+ if(r.ingredientId&&itemDefs[r.ingredientId])addItem(s,r.ingredientId,4);
+ if(id==='mountains'){
+  s.flags.mountainRecipe=true;s.flags.photo=true;if(!(s.inventory.photo||0))addItem(s,'photo');
+  if(!s.layouts.lobby.some(o=>o.type==='photo')&&!(s.furnitureStock.photo||0))s.furnitureStock.photo=1;
+ }else if(id==='railway')s.flags.forestRecipe=true;
+ else{s.flags[`recipe_${id}`]=true;s.furnitureStock[r.furnitureId]=(s.furnitureStock[r.furnitureId]||0)+1;}
+ remember(s,r.characterId,`In “${story.title}” you chose: ${choice.label}`);advance(s,15);
+ return ok('Choice and provenance saved. Return home to continue through letters and returning guests.');
+}
+function settleLiteraryHome(s,id){
+ const p=literaryProgress(s,id),r=regionById[id];if(!r||p?.stage!=='resolved')return false;
+ p.stage='complete';p.completedDay=s.day;p.mailDay=s.day+1;p.returnDay=s.day+1;s.flags[`completed_${id}`]=true;
+ log(s,`Brought home “${literaryStories[id].title}”: ${literaryStories[id].choices.find(c=>c.id===p.choice).outcome}`);return true;
+}
+export function gatherLiteraryIngredient(s){
+ const r=regionById[s.place];if(!r?.ground)return fail('This regional ingredient is not available here.');
+ const key='literary:'+r.id;if(s.daily.gathered.includes(key))return fail('You have gathered here today. Leave some for the next visitor.');
+ s.daily.gathered.push(key);addItem(s,r.ingredientId,3);advance(s,12);return ok(`Gathered 3 ${r.ingredient}. Return another day; the recipe can be used in the hotel kitchen.`);
+}
+export function letterFor(s,id){
+ const base=letters[id];if(!base)return null;if(!base.region)return base;
+ const p=literaryProgress(s,base.region),story=literaryStories[base.region],choice=story.choices.find(c=>c.id===p?.choice);
+ return {...base,text:choice?`${choice.letter}\n\n— Later correspondence about “${story.title}”`:'This letter has not yet been written.'};
+}
+export function activateLiteraryPractice(s,id){
+ const p=literaryProgress(s,id),r=regionById[id];if(!r||p?.stage!=='complete')return fail('Bring this journey home first.');
+ const enabled=!s.literary.policies[id]?.enabled;s.literary.policies[id]={enabled,choice:p.choice,day:s.day};
+ log(s,`${enabled?'Adopted ':'Paused '}hotel hospitality practice: ${r.practice}.`);return ok(enabled?'Practice active; its provenance and the choice are preserved together.':'Practice paused. The story and objects remain.');
+}
+export function hostLiteraryEvening(s){
+ if(!['lobby','dining','library'].includes(s.place))return fail('Arrange the gathering in a hotel common space.');
+ if(!['estate','openroad','university','lisbon'].some(id=>s.literary?.policies[id]?.enabled))return fail('Bring home and activate a reading or music practice first.');
+ if(s.daily.literaryEvening)return fail('One gathering has already been held today. Leave guests some quiet.');
+ const guests=s.rooms.filter(r=>r.guest);if(!guests.length)return fail('Welcome at least one guest before arranging a voluntary gathering.');
+ const meal=recipes.find(r=>(s.inventory[r.id]||0)>0);if(!meal)return fail('Prepare a portion of food for participants to share.');
+ consume(s,{[meal.id]:1});s.daily.literaryEvening=true;s.money+=Math.min(12,guests.length*4);s.reputation=Math.min(5,s.reputation+.08);
+ for(const room of guests)remember(s,room.guest.id,'The hotel offered a reading or music gathering that guests could leave early.');
+ advance(s,45);log(s,'A gathering in the common room did not require everyone to speak. Some left early and still kept a memory.');return ok('Gathering recorded. A food portion was consumed and guests kept a memory.');
+}
+function migrateLiteraryLanguage(s){
+ if(s.literary.language==='en')return;
+ if(s.literary.language!==undefined)throw new Error('Unsupported literary language');
+ const hasHan=text=>/\p{Script=Han}/u.test(String(text));
+ for(const [id,p]of Object.entries(s.literary.progress||{}))if(p?.work&&literaryStories[id]){
+  const record=literaryWorkRecord(literaryStories[id].work,p.work.answer);
+  if(record===null)throw new Error('Invalid legacy fieldwork');
+  p.work.record=record;
+ }
+ for(const [place,objects]of Object.entries(s.layouts))for(const obj of objects){
+  if(obj.label&&hasHan(obj.label))obj.label=baseLayouts[place]?.find(o=>o.id===obj.id)?.label||objectDef(obj.type)?.name||'Inspect';
+  if(obj.memory&&hasHan(obj.memory)){
+   const region=allLiteraryRegions.find(r=>r.furnitureId===obj.type),p=region&&s.literary.progress[region.id],ending=p&&literaryStories[region.id].choices.find(c=>c.id===p.choice);
+   if(ending)obj.memory=`${furnitureDefs[obj.type].story}\n\nBrought home on day ${p.completedDay||s.day}. Your choice: ${ending.label}\n${ending.outcome}`;
+  }
+ }
+ for(const [id,entries]of Object.entries(s.memories))s.memories[id]=entries.filter(text=>!hasHan(text));
+ s.journal=s.journal.filter(entry=>!hasHan(entry.text));
+ for(const [id,p]of Object.entries(s.literary.progress||{})){
+  const region=regionById[id],ending=region&&literaryStories[id].choices.find(c=>c.id===p.choice);
+  if(ending)remember(s,region.characterId,`In “${literaryStories[id].title}” you chose: ${ending.label}`);
+ }
+ for(const room of s.rooms)if(room.guest){const g=guestPool.find(g=>g.id===room.guest.id);if(g){room.guest.name=g.name;if(room.guest.label)room.guest.label=g.label;}}
+ s.literary.language='en';
+}
+function validateLiteraryState(value){
+ if(!value||typeof value!=='object'||[value.studied,value.progress,value.policies].some(v=>!v||typeof v!=='object'||Array.isArray(v)))throw new Error('Invalid literary state');
+ for(const [id,read]of Object.entries(value.studied))if(!allLiteraryRegions.some(r=>r.book===id)||typeof read!=='boolean')throw new Error('Invalid reading record');
+ for(const [id,p]of Object.entries(value.progress)){
+  const r=regionById[id],story=literaryStories[id];if(!r||!p||!['active','resolved','complete'].includes(p.stage)||!Array.isArray(p.read)||new Set(p.read).size!==p.read.length||p.read.some(n=>!Number.isInteger(n)||!story.evidence[n])||typeof p.hosted!=='boolean')throw new Error('Invalid literary progress');
+  if(p.choice!==null&&!story.choices.some(c=>c.id===p.choice))throw new Error('Invalid literary choice');
+  if(p.stage!=='active'&&(!p.choice||!p.work||p.read.length!==3))throw new Error('Incomplete literary resolution');
+  if(!Number.isInteger(p.visitedDay)||p.visitedDay<1)throw new Error('Invalid literary visit');
+  if(p.stage==='active'&&p.choice!==null)throw new Error('Invalid active choice');
+  if(p.stage==='complete'&&(!Number.isInteger(p.completedDay)||!Number.isInteger(p.mailDay)||!Number.isInteger(p.returnDay)))throw new Error('Invalid literary dates');
+  if(p.work&&(p.read.length!==3||p.work.kind!==story.work.kind||typeof p.work.record!=='string'||p.work.record!==literaryWorkRecord(story.work,p.work.answer)))throw new Error('Invalid literary work');
+ }
+ for(const [id,p]of Object.entries(value.policies))if(!regionById[id]||typeof p?.enabled!=='boolean'||value.progress[id]?.stage!=='complete')throw new Error('Invalid hotel practice');
+}

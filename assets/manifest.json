@@ -1,0 +1,2562 @@
+[
+  {
+    "path": "assets/tiles-edges/edge-snowleft.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-snowright.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-snowtop.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-snowbottom.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grassleft.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grassright.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grasstop.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grassbottom.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-snowpathv.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-snowpathh.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grasspathv.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-grasspathh.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-forestleft.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-forestright.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-windingpath.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles-edges/edge-forestfloor.png",
+    "source": "art-source/tiles-edges.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/details/coffeetable.png",
+    "source": "art-source/details.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      299,
+      299
+    ]
+  },
+  {
+    "path": "assets/details/stool.png",
+    "source": "art-source/details.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      305,
+      278
+    ]
+  },
+  {
+    "path": "assets/details/painting.png",
+    "source": "art-source/details.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      303,
+      297
+    ]
+  },
+  {
+    "path": "assets/details/clock.png",
+    "source": "art-source/details.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      275,
+      307
+    ]
+  },
+  {
+    "path": "assets/details/flowers.png",
+    "source": "art-source/details.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      287,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/luggage.png",
+    "source": "art-source/details.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      311,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/keyrack.png",
+    "source": "art-source/details.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/oillamp.png",
+    "source": "art-source/details.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      300,
+      307
+    ]
+  },
+  {
+    "path": "assets/details/breakfast.png",
+    "source": "art-source/details.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/sconce.png",
+    "source": "art-source/details.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/plantstand.png",
+    "source": "art-source/details.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/details/umbrellas.png",
+    "source": "art-source/details.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      298,
+      304
+    ]
+  },
+  {
+    "path": "assets/details/diningchair.png",
+    "source": "art-source/details.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      289,
+      314
+    ]
+  },
+  {
+    "path": "assets/details/piano.png",
+    "source": "art-source/details.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/details/sidetable.png",
+    "source": "art-source/details.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      312,
+      314
+    ]
+  },
+  {
+    "path": "assets/details/windowbench.png",
+    "source": "art-source/details.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/npcs/clara.png",
+    "source": "art-source/npcs.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      277
+    ]
+  },
+  {
+    "path": "assets/npcs/arthur.png",
+    "source": "art-source/npcs.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      305
+    ]
+  },
+  {
+    "path": "assets/npcs/mabel.png",
+    "source": "art-source/npcs.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      312,
+      298
+    ]
+  },
+  {
+    "path": "assets/npcs/elias.png",
+    "source": "art-source/npcs.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      298,
+      299
+    ]
+  },
+  {
+    "path": "assets/npcs/ruth.png",
+    "source": "art-source/npcs.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      305
+    ]
+  },
+  {
+    "path": "assets/npcs/theo.png",
+    "source": "art-source/npcs.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/june.png",
+    "source": "art-source/npcs.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/ben.png",
+    "source": "art-source/npcs.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      311,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/agnes.png",
+    "source": "art-source/npcs.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      312
+    ]
+  },
+  {
+    "path": "assets/npcs/leo.png",
+    "source": "art-source/npcs.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/nora.png",
+    "source": "art-source/npcs.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/amos.png",
+    "source": "art-source/npcs.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      306,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/guest0.png",
+    "source": "art-source/npcs.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/npcs/guest1.png",
+    "source": "art-source/npcs.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/npcs/guest2.png",
+    "source": "art-source/npcs.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/npcs/guest3.png",
+    "source": "art-source/npcs.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      300,
+      300
+    ]
+  },
+  {
+    "path": "assets/tiles/oak.png",
+    "source": "art-source/tiles.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/walnut.png",
+    "source": "art-source/tiles.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/stonefloor.png",
+    "source": "art-source/tiles.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/carpet.png",
+    "source": "art-source/tiles.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/sagewall.png",
+    "source": "art-source/tiles.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/creamwall.png",
+    "source": "art-source/tiles.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/stonewall.png",
+    "source": "art-source/tiles.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/woodwall.png",
+    "source": "art-source/tiles.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/grass.png",
+    "source": "art-source/tiles.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/gravel.png",
+    "source": "art-source/tiles.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/snow.png",
+    "source": "art-source/tiles.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/water.png",
+    "source": "art-source/tiles.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/tiles/forest.png",
+    "source": "art-source/tiles.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/brick.png",
+    "source": "art-source/tiles.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/deck.png",
+    "source": "art-source/tiles.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/tiles/rail.png",
+    "source": "art-source/tiles.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/furniture/counter.png",
+    "source": "art-source/furniture.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      309,
+      255
+    ]
+  },
+  {
+    "path": "assets/furniture/fireplace.png",
+    "source": "art-source/furniture.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      282,
+      308
+    ]
+  },
+  {
+    "path": "assets/furniture/window.png",
+    "source": "art-source/furniture.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      270,
+      284
+    ]
+  },
+  {
+    "path": "assets/furniture/bookcase.png",
+    "source": "art-source/furniture.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      260,
+      301
+    ]
+  },
+  {
+    "path": "assets/furniture/sofa.png",
+    "source": "art-source/furniture.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      307,
+      273
+    ]
+  },
+  {
+    "path": "assets/furniture/armchair.png",
+    "source": "art-source/furniture.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      260,
+      288
+    ]
+  },
+  {
+    "path": "assets/furniture/bed.png",
+    "source": "art-source/furniture.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      302,
+      291
+    ]
+  },
+  {
+    "path": "assets/furniture/door.png",
+    "source": "art-source/furniture.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      304,
+      313
+    ]
+  },
+  {
+    "path": "assets/furniture/diningtable.png",
+    "source": "art-source/furniture.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      309,
+      278
+    ]
+  },
+  {
+    "path": "assets/furniture/stove.png",
+    "source": "art-source/furniture.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      277,
+      295
+    ]
+  },
+  {
+    "path": "assets/furniture/pantry.png",
+    "source": "art-source/furniture.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      268,
+      293
+    ]
+  },
+  {
+    "path": "assets/furniture/fern.png",
+    "source": "art-source/furniture.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      282,
+      266
+    ]
+  },
+  {
+    "path": "assets/furniture/rug.png",
+    "source": "art-source/furniture.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      307
+    ]
+  },
+  {
+    "path": "assets/furniture/braidedrug.png",
+    "source": "art-source/furniture.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      259
+    ]
+  },
+  {
+    "path": "assets/furniture/desk.png",
+    "source": "art-source/furniture.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      292,
+      300
+    ]
+  },
+  {
+    "path": "assets/furniture/stairs.png",
+    "source": "art-source/furniture.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      278,
+      293
+    ]
+  },
+  {
+    "path": "assets/outdoors/maple.png",
+    "source": "art-source/outdoors.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/cedar.png",
+    "source": "art-source/outdoors.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/snowpine.png",
+    "source": "art-source/outdoors.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/birch.png",
+    "source": "art-source/outdoors.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/bush.png",
+    "source": "art-source/outdoors.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/berries.png",
+    "source": "art-source/outdoors.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/mushrooms.png",
+    "source": "art-source/outdoors.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/herbbed.png",
+    "source": "art-source/outdoors.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/bench.png",
+    "source": "art-source/outdoors.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/signal.png",
+    "source": "art-source/outdoors.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/bridge.png",
+    "source": "art-source/outdoors.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/boulder.png",
+    "source": "art-source/outdoors.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/outdoors/arch.png",
+    "source": "art-source/outdoors.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/station.png",
+    "source": "art-source/outdoors.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/lodge.png",
+    "source": "art-source/outdoors.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/outdoors/fence.png",
+    "source": "art-source/outdoors.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/items/tea.png",
+    "source": "art-source/items.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      291,
+      307
+    ]
+  },
+  {
+    "path": "assets/items/journal.png",
+    "source": "art-source/items.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      311,
+      291
+    ]
+  },
+  {
+    "path": "assets/items/key.png",
+    "source": "art-source/items.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      295,
+      284
+    ]
+  },
+  {
+    "path": "assets/items/letter.png",
+    "source": "art-source/items.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      297,
+      305
+    ]
+  },
+  {
+    "path": "assets/items/apple.png",
+    "source": "art-source/items.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      264,
+      301
+    ]
+  },
+  {
+    "path": "assets/items/soup.png",
+    "source": "art-source/items.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      311,
+      313
+    ]
+  },
+  {
+    "path": "assets/items/chair.png",
+    "source": "art-source/items.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/items/lamp.png",
+    "source": "art-source/items.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      286,
+      305
+    ]
+  },
+  {
+    "path": "assets/items/photo.png",
+    "source": "art-source/items.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      299,
+      312
+    ]
+  },
+  {
+    "path": "assets/items/herbs.png",
+    "source": "art-source/items.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/items/timber.png",
+    "source": "art-source/items.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      312,
+      273
+    ]
+  },
+  {
+    "path": "assets/items/dog.png",
+    "source": "art-source/items.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      298,
+      291
+    ]
+  },
+  {
+    "path": "assets/items/bear.png",
+    "source": "art-source/items.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/items/leaf.png",
+    "source": "art-source/items.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/items/suitcase.png",
+    "source": "art-source/items.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      308,
+      297
+    ]
+  },
+  {
+    "path": "assets/items/record.png",
+    "source": "art-source/items.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      274,
+      305
+    ]
+  },
+  {
+    "path": "assets/player/south-0.png",
+    "source": "art-source/player.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/south-1.png",
+    "source": "art-source/player.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/south-2.png",
+    "source": "art-source/player.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/south-3.png",
+    "source": "art-source/player.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/west-0.png",
+    "source": "art-source/player.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/west-1.png",
+    "source": "art-source/player.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/west-2.png",
+    "source": "art-source/player.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/west-3.png",
+    "source": "art-source/player.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/east-0.png",
+    "source": "art-source/player.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/east-1.png",
+    "source": "art-source/player.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/east-2.png",
+    "source": "art-source/player.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/east-3.png",
+    "source": "art-source/player.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/player/north-0.png",
+    "source": "art-source/player.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/north-1.png",
+    "source": "art-source/player.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/north-2.png",
+    "source": "art-source/player.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/player/north-3.png",
+    "source": "art-source/player.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/ui-kit/green.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      298,
+      302
+    ]
+  },
+  {
+    "path": "assets/ui-kit/paper.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      298,
+      302
+    ]
+  },
+  {
+    "path": "assets/ui-kit/selected.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      288,
+      302
+    ]
+  },
+  {
+    "path": "assets/ui-kit/slot.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      297,
+      299
+    ]
+  },
+  {
+    "path": "assets/ui-kit/button.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      298,
+      149
+    ]
+  },
+  {
+    "path": "assets/ui-kit/sagebutton.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      298,
+      149
+    ]
+  },
+  {
+    "path": "assets/ui-kit/toolbar.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      288,
+      149
+    ]
+  },
+  {
+    "path": "assets/ui-kit/notice.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      305,
+      149
+    ]
+  },
+  {
+    "path": "assets/ui-kit/darkslot.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      298,
+      247
+    ]
+  },
+  {
+    "path": "assets/ui-kit/selectedslot.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      298,
+      247
+    ]
+  },
+  {
+    "path": "assets/ui-kit/tab.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      288,
+      247
+    ]
+  },
+  {
+    "path": "assets/ui-kit/darktab.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      305,
+      247
+    ]
+  },
+  {
+    "path": "assets/ui-kit/event.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      298,
+      239
+    ]
+  },
+  {
+    "path": "assets/ui-kit/status.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      298,
+      239
+    ]
+  },
+  {
+    "path": "assets/ui-kit/header.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      288,
+      239
+    ]
+  },
+  {
+    "path": "assets/ui-kit/sagecard.png",
+    "source": "art-source/ui-kit.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      305,
+      239
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/vienna.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/maine.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/writers.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/cider.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/bells.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/west.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/eden.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/ranch.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/harbor.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/estate.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/motor.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/desert.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/concrete.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/openroad.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/university.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-a/wilderness.png",
+    "source": "art-source/literary-buildings-a.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/milltown.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      310
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/paris.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/country.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      275
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/manor.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      283
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/sanatorium.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      301
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/venice.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      311,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/island.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      305,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/caribbean.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      305,
+      307
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/festival.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/manhattan.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/newfoundland.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      308,
+      312
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/wyoming.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/ashenroad.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/prague.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/lisbon.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-buildings-b/suffolk.png",
+    "source": "art-source/literary-buildings-b.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/sand.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/asphalt.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/wetstone.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/terracotta.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/meadow.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/lavendersnow.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/flint.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/prairie.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/cobble.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/dusklawn.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/shellsand.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/frostgrass.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/slate.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/cafefloor.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/wildflowers.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-terrain/clay.png",
+    "source": "art-source/literary-terrain.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/vienna.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/maine.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/writers.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/cider.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/bells.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/west.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/eden.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/ranch.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/harbor.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      312
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/estate.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/motor.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/desert.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/concrete.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/openroad.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/university.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-a/wilderness.png",
+    "source": "art-source/literary-keepsakes-a.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      310,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/milltown.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      308,
+      309
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/paris.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/country.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      312,
+      273
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/manor.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      300,
+      295
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/sanatorium.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/venice.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/island.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      297,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/caribbean.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      303,
+      311
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/festival.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      314,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/manhattan.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/newfoundland.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      313,
+      313
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/wyoming.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      298,
+      311
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/ashenroad.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      314,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/prague.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/lisbon.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-keepsakes-b/suffolk.png",
+    "source": "art-source/literary-keepsakes-b.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      313,
+      314
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-00.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      175,
+      206
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-01.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      222,
+      213
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-02.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      217,
+      201
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-03.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      207,
+      210
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-04.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      222,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-05.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      222,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-06.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      221,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-07.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      216,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-08.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      201,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-09.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      222,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-10.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      221,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-11.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      216,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-12.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      222,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-13.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      222,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-14.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      219,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-15.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      205,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-16.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 16,
+    "operation": "crop-only",
+    "size": [
+      222,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-17.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 17,
+    "operation": "crop-only",
+    "size": [
+      220,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-18.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 18,
+    "operation": "crop-only",
+    "size": [
+      221,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-19.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 19,
+    "operation": "crop-only",
+    "size": [
+      198,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-20.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 20,
+    "operation": "crop-only",
+    "size": [
+      222,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-21.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 21,
+    "operation": "crop-only",
+    "size": [
+      221,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-22.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 22,
+    "operation": "crop-only",
+    "size": [
+      215,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-23.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 23,
+    "operation": "crop-only",
+    "size": [
+      201,
+      217
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-24.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 24,
+    "operation": "crop-only",
+    "size": [
+      212,
+      220
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-25.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 25,
+    "operation": "crop-only",
+    "size": [
+      221,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-26.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 26,
+    "operation": "crop-only",
+    "size": [
+      221,
+      222
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-27.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 27,
+    "operation": "crop-only",
+    "size": [
+      203,
+      215
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-28.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 28,
+    "operation": "crop-only",
+    "size": [
+      222,
+      215
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-29.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 29,
+    "operation": "crop-only",
+    "size": [
+      222,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-30.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 30,
+    "operation": "crop-only",
+    "size": [
+      221,
+      221
+    ]
+  },
+  {
+    "path": "assets/literary-npcs/person-31.png",
+    "source": "art-source/literary-npcs.png",
+    "cell": 31,
+    "operation": "crop-only",
+    "size": [
+      181,
+      222
+    ]
+  }
+]
