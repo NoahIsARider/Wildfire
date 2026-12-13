@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import * as engine from '../src/engine.mjs';
 import {objectDef,canStand,findInteractionPath} from '../src/maps.mjs';
 process.env.PORT='5224';await import('./serve.mjs');
-const stage=process.argv.includes('--baseline')?'baseline':'repaired';
+const stage=process.argv.includes('--baseline')?'baseline':process.argv.includes('--final')?'final':'repaired';
 const output=`review/interiors-${stage}`;await mkdir(output,{recursive:true});
 const executable=process.env.PLAYWRIGHT_EXECUTABLE||'C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(executable)?{executablePath:executable}:{}),args:['--no-proxy-server']});
