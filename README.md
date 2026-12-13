@@ -1,10 +1,101 @@
-# A Hotel for Strangers
+# Wildfire
+
+*A Hotel for Strangers*
+
+Some people come to stay. Some come to begin again.
 
 A hotel gradually becomes a record of the lives that pass through it. Run six guest rooms, cook, care for a bear and a dog, move the furniture, and bring home recipes, objects and unfinished conversations.
 
 This English edition covers **33 literary works and 34 original destination stories**, including every work in the design document’s appendix. Every route has an encounter, three sources, practical fieldwork, two consequential choices, two corresponding letters and a returning visitor. Source facts, interpretation and original fiction are kept separate.
 
 [Journey index](LITERATURE.md) · [Complete original manuscript](documentation/literary-manuscript.md) · [References](documentation/literary-register.md) · [QA record](documentation/qa-review.md)
+
+![The hotel lobby: a reading corner, a waiting guest, Sorrow the dog and Bram asleep beside the rug](documentation/screenshots/lobby.png)
+
+## A few places to linger
+
+Actual gameplay captures at 1600 × 1000, taken from development saves. Furniture, people, animals and ground remain independent objects in the running game.
+
+| The garden | The old university |
+|---|---|
+| ![Autumn garden with worn paths, a small pond and places to sit](documentation/screenshots/garden.png) | ![The university courtyard inspired by Stoner, with a reading desk beneath the old facade](documentation/screenshots/university.png) |
+| Gather herbs, meet a neighbor, and leave a little space for quiet. | A journey after John Williams’s *Stoner*: an hour of reading, a plain desk, and the value of an ordinary life. |
+
+| The Caribbean fishing village | The White Mountains |
+|---|---|
+| ![A fishing cottage beside warm sand and blue water](documentation/screenshots/caribbean.png) | ![A snow-covered lodge and river crossing in the White Mountains](documentation/screenshots/mountains.png) |
+| After Hemingway’s *The Old Man and the Sea*: skill and dignity reach beyond what can be weighed. | A winter invitation, an old photograph, and a conversation to carry home. |
+
+<details>
+<summary>The forgotten railway</summary>
+
+![An old station, forest earth, rails and a river crossing](documentation/screenshots/railway.png)
+
+An original journey after Denis Johnson’s *Train Dreams*: notice the lives and work left outside the timetable.
+
+</details>
+
+## A hotel for readers
+
+The literary journeys return to hospitality, loneliness, work, memory and belonging. Books shape the questions the keeper encounters; original characters answer them through small practical choices, meals, letters and objects brought home.
+
+| Literary touchstone | What it opens in the game |
+|---|---|
+| **John Irving · *The Hotel New Hampshire*** | A house that holds affection and loss, with two journeys through Austria and coastal Maine. |
+| **Denis Johnson · *Train Dreams*** | Railway work, a changing landscape, and the people a nostalgic account can leave out. |
+| **John Williams · *Stoner*** | Patient attention to an ordinary life; a quiet reading hour and a plain desk. |
+| **John Steinbeck · *The Grapes of Wrath*** | Scarce provisions, a shared table, and hospitality that does not demand a story in return. |
+| **Virginia Woolf · *To the Lighthouse*** | Several memories of one afternoon, held together without declaring a single owner. |
+| **Kazuo Ishiguro · *The Remains of the Day*** | The distance between professional discretion and responsibility. |
+| **Ernest Hemingway · *The Old Man and the Sea*** | Craft, endurance and dignity beyond a measurable catch. |
+| **Fernando Pessoa · *The Book of Disquiet*** | A desk of fragments whose order belongs to the reader. |
+
+These are original companion stories, with distinct people and events. [All 34 journeys](LITERATURE.md) have their own fieldwork, two choices, later letters and an object with a remembered history. [The reference register](documentation/literary-register.md) separates bibliographic facts, interpretation and invention.
+
+<!-- literary-shelf:start -->
+<details>
+<summary>Browse all 33 literary touchstones</summary>
+
+| Work | Author |
+|---|---|
+| *The Hotel New Hampshire* | John Irving |
+| *The World According to Garp* | John Irving |
+| *The Cider House Rules* | John Irving |
+| *A Prayer for Owen Meany* | John Irving |
+| *The Grapes of Wrath* | John Steinbeck |
+| *East of Eden* | John Steinbeck |
+| *Of Mice and Men* | John Steinbeck |
+| *Cannery Row* | John Steinbeck |
+| *The Great Gatsby* | F. Scott Fitzgerald |
+| *Lolita* | Vladimir Nabokov |
+| *Train Dreams* | Denis Johnson |
+| *Last Evenings on Earth* | Roberto Bolaño |
+| *Crash* | J. G. Ballard |
+| *La bola negra / The Black Ball* † | Federico García Lorca — provisional source identification |
+| *On the Road* | Jack Kerouac |
+| *Stoner* | John Williams |
+| *Butcher’s Crossing* | John Williams |
+| *The Heart Is a Lonely Hunter* | Carson McCullers |
+| *Giovanni’s Room* | James Baldwin |
+| *Maurice* | E. M. Forster |
+| *The Remains of the Day* | Kazuo Ishiguro |
+| *The Magic Mountain* | Thomas Mann |
+| *Death in Venice* | Thomas Mann |
+| *To the Lighthouse* | Virginia Woolf |
+| *The Old Man and the Sea* | Ernest Hemingway |
+| *The Sun Also Rises* | Ernest Hemingway |
+| *The Catcher in the Rye* | J. D. Salinger |
+| *The Shipping News* | Annie Proulx |
+| *Brokeback Mountain* | Annie Proulx |
+| *The Road* | Cormac McCarthy |
+| *The Unbearable Lightness of Being* | Milan Kundera |
+| *The Book of Disquiet* | Fernando Pessoa |
+| *The Rings of Saturn* | W. G. Sebald |
+
+† The precise intended text of *The Black Ball* remains provisional. The snowy lodge chapter and all playable incidents are original. See the reference register for this distinction.
+
+</details>
+<!-- literary-shelf:end -->
 
 ## Run
 
@@ -50,7 +141,7 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
 - Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 
-Routes are compact original chapters, not full reconstructions of the referenced books. The project does not claim the commercial design’s 30–50 hours, complete seasons, free construction of the building, full NPC animation, a finished soundtrack album or native-platform packaging. AI sprites still need pixel-density and edge cleanup before a commercial art standard.
+Routes are compact original chapters. The broader production plan still includes sustained playtime balancing, complete seasons, free building construction, further portrait and ambient animation work, and a finished soundtrack. A portable Windows preview is implemented; Steam integration and commercial art acceptance remain production work.
 
 The precise intended text of *The Black Ball* remains provisional. Its snowy lodge story is explicitly original and is not attributed to Lorca’s surviving manuscript.
 

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-13",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "screens": [
+    {
+      "place": "lobby",
+      "path": "documentation/screenshots/lobby.png",
+      "capture": "Actual renderer; development save, no mockup or image editing."
+    },
+    {
+      "place": "kitchen",
+      "path": "documentation/screenshots/kitchen.png",
+      "capture": "Actual renderer; development save, no mockup or image editing."
+    },
+    {
+      "place": "dining",
+      "path": "documentation/screenshots/dining.png",
+      "capture": "Actual renderer; development save, no mockup or image editing."
+    },
+    {
+      "place": "garden",
+      "path": "documentation/screenshots/garden.png",
+      "capture": "Unmodified copy of independently reviewed v4e actual-game capture."
+    },
+    {
+      "place": "university",
+      "path": "documentation/screenshots/university.png",
+      "capture": "Unmodified copy of independently reviewed v4e actual-game capture."
+    },
+    {
+      "place": "caribbean",
+      "path": "documentation/screenshots/caribbean.png",
+      "capture": "Unmodified copy of independently reviewed v4e actual-game capture."
+    },
+    {
+      "place": "mountains",
+      "path": "documentation/screenshots/mountains.png",
+      "capture": "Unmodified copy of independently reviewed v4e actual-game capture."
+    },
+    {
+      "place": "railway",
+      "path": "documentation/screenshots/railway.png",
+      "capture": "Unmodified copy of independently reviewed v4e actual-game capture."
+    }
+  ],
+  "errors": []
+}
