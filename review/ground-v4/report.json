@@ -1,0 +1,117 @@
+{
+  "scenes": [
+    {
+      "place": "university",
+      "material": "old-cobble",
+      "patches": 21,
+      "water": 0,
+      "oldMicroTiles": 0,
+      "scroll": [
+        0,
+        0
+      ],
+      "camera": {
+        "scale": 0.7320872274143302,
+        "x": 164.91433021806859,
+        "y": 288.44236760124613
+      },
+      "pathTargets": [
+        "entrance",
+        "regional-work"
+      ],
+      "source": "Actual game renderer, original AI rasters, no screenshot mockup."
+    },
+    {
+      "place": "caribbean",
+      "material": "coastal-sand",
+      "patches": 21,
+      "water": 100,
+      "oldMicroTiles": 0,
+      "scroll": [
+        0,
+        0
+      ],
+      "camera": {
+        "scale": 0.92,
+        "x": 1.8999999999999773,
+        "y": 121.19999999999993
+      },
+      "pathTargets": [
+        "entrance",
+        "regional-work"
+      ],
+      "source": "Actual game renderer, original AI rasters, no screenshot mockup."
+    },
+    {
+      "place": "mountains",
+      "material": "winter-snow",
+      "patches": 33,
+      "water": 60,
+      "oldMicroTiles": 0,
+      "scroll": [
+        0,
+        0
+      ],
+      "camera": {
+        "scale": 0.92,
+        "x": 130.7685106382978,
+        "y": 121.19999999999993
+      },
+      "pathTargets": [
+        "entrance",
+        "composed-work"
+      ],
+      "source": "Actual game renderer, original AI rasters, no screenshot mockup."
+    },
+    {
+      "place": "railway",
+      "material": "forest-loam",
+      "patches": 23,
+      "water": 60,
+      "oldMicroTiles": 0,
+      "scroll": [
+        0,
+        0
+      ],
+      "camera": {
+        "scale": 0.8732298629205846,
+        "x": 253.48589554775117,
+        "y": 162.82542200067974
+      },
+      "pathTargets": [
+        "entrance",
+        "composed-work"
+      ],
+      "source": "Actual game renderer, original AI rasters, no screenshot mockup."
+    },
+    {
+      "place": "garden",
+      "material": "olive-grass",
+      "patches": 48,
+      "water": 9,
+      "oldMicroTiles": 0,
+      "scroll": [
+        0,
+        0
+      ],
+      "camera": {
+        "scale": 0.92,
+        "x": 64,
+        "y": -20
+      },
+      "pathTargets": [
+        "herb1",
+        "herb2",
+        "herb3",
+        "bench",
+        "herb1",
+        "herb2",
+        "herb3",
+        "bench2"
+      ],
+      "source": "Actual game renderer, original AI rasters, no screenshot mockup."
+    }
+  ],
+  "errors": [],
+  "limitation": "Functional/render checks; independent visual judgement remains required."
+}

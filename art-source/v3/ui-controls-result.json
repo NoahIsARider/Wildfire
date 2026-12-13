@@ -1,0 +1,31 @@
+[
+  {
+    "id": "ui-controls",
+    "group": "ui-icons",
+    "names": [
+      "checkbox-off",
+      "checkbox-on",
+      "range-track",
+      "range-thumb",
+      "calendar",
+      "coin",
+      "bed",
+      "settings",
+      "pause",
+      "sound-on",
+      "sound-off",
+      "close",
+      "back",
+      "next",
+      "help",
+      "map"
+    ],
+    "cols": 4,
+    "rows": 4,
+    "transparent": true,
+    "prompt": "Actual game UI raster assets for the attached approved literary hotel STYLE. Use reference as style only. Irregular hand ink outlines, rough pixel clusters, muted cream olive ochre brown. TRUE fully transparent alpha0 background, precisely4columns x4rows equal cells.16 isolated icons, each COMPLETE centered with at least25% transparent margin inside EVERYcell, never bleed into neighbor cells. NO grid, no labels, no words, no presentation board, no scenery. Row1: an empty small parchment checkbox with thick irregular ink outline; matching parchment checkbox containing a heavy hand-drawn dark tick; long thin horizontal cream slider track with irregular ink outline; a small brass circular slider knob with thick hand-ink contour. Row2: small paper desk calendar with two rings and drawn date squares but no letters; one modest gold coin; simple bed with cream pillow and olive blanket; settings gear in handdrawn olive ink. Row3: pause icon two blunt thick ink strokes; small speaker with soft sound rays; speaker with diagonal muted slash; close icon two rough crossing dark ink strokes. Row4: bold hand-ink arrow left; same arrow right; hand-ink question mark; folded map with green route dots. Same family, strong readable silhouettes at24px, calm old-paper colors, no gradients or glossy app-icon tiles. These are to crop into independent usable game UI assets.",
+    "status": "generated",
+    "hint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-818aad97-68cf-4b55-9f48-55182b782d5e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-818aad97-68cf-4b55-9f48-55182b782d5e.png"
+  }
+]

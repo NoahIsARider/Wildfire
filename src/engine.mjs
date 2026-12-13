@@ -1,5 +1,7 @@
 import {characters,recipes,itemDefs,furnitureDefs,guestPool,destinations,letters,stock} from './content.mjs';
 import {baseLayouts,objectDef,canStand,walkableTerrain,blockedByObject} from './maps.mjs';
+import {supportingPresent,supportingQuote} from './region-voices.mjs';
+import {returningVoice} from './returning-voices.mjs';
 import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 export const SAVE_VERSION=1;
@@ -50,6 +52,7 @@ export function todaysGuests(s){
 export function advance(s,minutes){
  if(!Number.isFinite(minutes)||minutes<0)return;
  s.minutes+=minutes;
+ const consent=s.literary?.progress?.motor?.sceneConsent;if(consent?.guestConversation&&(consent.day!==s.day||s.minutes>=consent.untilMinute))consent.guestConversation=false;
  if(s.place==='mountains'){
   s.travel.cold=Math.max(0,s.travel.cold-minutes*(s.travel.coat?.07:.25));
   if(s.travel.cold===0){settleLiteraryHome(s,'mountains');s.place='lobby';s.player=safePlayer('lobby',s.layouts);log(s,'Agnes saw the weather turning and sent me home with a flask. I will prepare more carefully next time.');}
@@ -104,7 +107,7 @@ export function checkIn(s,guestId,roomId){
  log(s,`${g.name} checked into room ${r.number}. ${match?'A little of what they were looking for.':'A quiet place to begin again.'}`);
  advance(s,15);
  const regional=allLiteraryRegions.find(region=>region.characterId===g.id&&s.literary?.progress[region.id]?.stage==='complete'&&!s.literary.progress[region.id].hosted);
- if(regional){s.literary.progress[regional.id].hosted=true;remember(s,g.id,`${regional.zh} visit: ${regional.practice}`);log(s,`${g.name} returned and recognized the object from “${literaryStories[regional.id].title}”.`);}
+ if(regional){s.literary.progress[regional.id].hosted=true;remember(s,g.id,`${regional.zh} visit: ${regional.practice}`);log(s,`${g.name} returned after your encounter in “${literaryStories[regional.id].title}”. The objects and stories are yours to make room for.`);}
  return ok(`${g.name} feels ${match?'right at home':'welcome'}. Room ${r.number}, $${rate} per night.`,{match,ending:!alreadyComplete&&s.chapterComplete,literaryReturn:regional?.id});
 }
 export function cleanRoom(s,id){
@@ -149,9 +152,13 @@ export function buyFurniture(s,id){
 }
 export function talk(s,id,choice=0){
  const c=characters.find(c=>c.id===id);if(!c)return fail('Nobody is here just now.');
- if(s.daily.talked.includes(id))return ok(s.memories[id]?.length?`“I remember.” ${c.name.split(' ')[0]} smiles. ${s.memories[id].at(-1)}`:c.quote);
+ if(c.supporting&&!supportingPresent(s,c))return fail('This person is not present for a conversation.');
+ const returned=allLiteraryRegions.find(r=>r.characterId===id&&s.literary.progress[r.id]?.stage==='complete'&&['lobby','kitchen','dining','library'].includes(s.place));
+ const spoken=returned?returningVoice(s,returned.id):c.supporting?supportingQuote(s,c):c.quote;
+ if(s.daily.talked.includes(id))return ok(choice===1?'A little quiet is welcome.':spoken);
  s.daily.talked.push(id);s.relationships[id]=(s.relationships[id]||0)+1;
  remember(s,id,choice===0?'You took the time to listen.':'You made room for a little quiet.');
+ if(returned){advance(s,8);return ok(choice===0?spoken:'You leave the story where it is for now. A quiet cup of tea will do.');}
  if(id==='theo'){s.flags.metTheo=true;log(s,'Theo mentioned an old railway platform. Two sound boards and a little patience might be enough.');}
  if(id==='agnes'){
   s.flags.mountainRecipe=true;s.flags.photo=true;
@@ -164,7 +171,7 @@ export function talk(s,id,choice=0){
   return ok('Ben shares his woodland recipes, mushrooms and 4 cedar timber. “There’s enough here to mend the bridge.”');
  }
  if(id==='elias'&&s.flags.photoDisplayed){s.flags.eliasReturned=true;s.chapterComplete=true;log(s,'Elias recognized the photograph. The silence that followed was a comfortable one.');return ok('“She kept the kettle,” Elias says. “Of course she did.” For a while, neither of you says anything. There is still tea to make.');}
- advance(s,8);return ok(choice===0?c.quote:'You sit together without filling every silence. That seems to be enough.');
+ advance(s,8);return ok(choice===0?spoken:'You sit together without filling every silence. That seems to be enough.');
 }
 export function pet(s,animal){
  if(animal==='dog'){
@@ -278,9 +285,16 @@ export function validateSave(value){
  for(const [place,objects]of Object.entries(value.layouts)){
   if(!baseLayouts[place]&&place!=='library'||!Array.isArray(objects)||objects.length>180)throw new Error('Invalid layout');
   const ids=new Set();
-  for(const obj of objects){if(!obj||!objectDef(obj.type)||typeof obj.id!=='string'||ids.has(obj.id)||!Number.isFinite(obj.x)||!Number.isFinite(obj.y)||obj.x<0||obj.x>32||obj.y<0||obj.y>22)throw new Error('Invalid furniture');ids.add(obj.id);}
+  for(const obj of objects){
+   const canonical=baseLayouts[place]?.find(o=>o.id===obj?.id);
+   const architecture=canonical?.fixed&&objectDef(canonical.type)?.architecture&&obj?.fixed===true&&obj.type===canonical.type;
+   const minX=architecture?Math.min(0,canonical.x):0;
+   if(!obj||!objectDef(obj.type)||typeof obj.id!=='string'||ids.has(obj.id)||!Number.isFinite(obj.x)||!Number.isFinite(obj.y)||obj.x<minX||obj.x>32||obj.y<0||obj.y>22)throw new Error('Invalid furniture');ids.add(obj.id);
+   if(obj.approach!==undefined&&(!architecture||!canonical.approach||!Number.isFinite(obj.approach?.x)||!Number.isFinite(obj.approach?.y)||obj.approach.x<5.9||obj.approach.x>28.8||obj.approach.y<5.9||obj.approach.y>19.5))throw new Error('Invalid building approach');
+  }
  }
  if(!value.player||!Number.isFinite(value.player.x)||!Number.isFinite(value.player.y)||!value.flags||!value.daily||!Array.isArray(value.daily.talked)||!Array.isArray(value.daily.gathered)||!value.travel||!value.settings||!value.memories||!value.relationships||!Array.isArray(value.history)||!Array.isArray(value.journal)||!Array.isArray(value.inbox)||value.inbox.some(k=>!letters[k]))throw new Error('Invalid world state');
+ if(!['north','south','east','west'].includes(value.player.direction))throw new Error('Invalid player direction');
  if(!value.furnitureStock||Object.entries(value.furnitureStock).some(([id,n])=>!furnitureDefs[id]||!Number.isInteger(n)||n<0||n>99999))throw new Error('Invalid furniture storage');
  const bounded=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
  if(!bounded(value.reputation,0,5)||!Number.isInteger(value.totalGuests)||value.totalGuests<0||!Number.isInteger(value.totalMeals)||value.totalMeals<0)throw new Error('Invalid progression');
@@ -292,6 +306,17 @@ export function validateSave(value){
  if(value.history.length>100000||value.history.some(h=>!h||!Number.isInteger(h.day)||!['checkin','meal'].includes(h.type)))throw new Error('Invalid history');
  const fresh=newGame();
  const s={...fresh,...clone(value),settings:{...fresh.settings,...value.settings},layouts:{...fresh.layouts,...clone(value.layouts)},literary:value.literary?clone(value.literary):fresh.literary};
+ // Update only authored immovable fixtures. Player furniture, including old
+ // movable default props, retains its saved identity, position and memories.
+ for(const [place,objects]of Object.entries(fresh.layouts)){
+  const layout=s.layouts[place];
+  for(const obj of objects.filter(o=>o.fixed)){
+   const saved=layout.find(o=>o.id===obj.id);
+   if(!saved)layout.push(clone(obj));
+   else if(saved.fixed===true)for(const key of ['type','x','y','fixed','action','label','architecture','approach'])if(key in obj)saved[key]=clone(obj[key]);
+  }
+  if(isJourney(place))s.layouts[place]=layout.filter(obj=>!(obj.fixed&&['regional-bench','regional-keepsake','regional-plant'].includes(obj.id)&&!objects.some(o=>o.id===obj.id)));
+ }
  migrateLiteraryLanguage(s);
  validateLiteraryState(s.literary);
  if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);
@@ -316,9 +341,10 @@ export function beginLiteraryChapter(s,id){
  s.literary.progress[id]={stage:'active',read:[],work:null,choice:null,visitedDay:s.day,hosted:false};
  s.literary.studied[r.book]=true;log(s,`In ${r.zh}, I heard “${literaryStories[id].title}” begin.`);return ok('Encounter recorded. Read three sources before deciding how to participate.');
 }
-export function readLiteraryEvidence(s,id,index){
+export function readLiteraryEvidence(s,id,index,sourceId){
  const r=regionById[id],p=literaryProgress(s,id),story=literaryStories[id];
  if(!r||s.place!==id||!p||p.stage!=='active'||!Number.isInteger(index)||!story.evidence[index])return fail('This field source cannot be read here.');
+ if(sourceId!==undefined){const source=s.layouts[id].find(o=>o.id===sourceId),def=source&&objectDef(source.type);if(!source||source.action!=='literary-evidence'||def.index!==index||def.route!==id||Math.hypot(s.player.x-source.x-def.w/2,s.player.y-source.y-.3)>=3.4)return fail('Approach the corresponding source before recording it.');}
  if(!p.read.includes(index))p.read.push(index);return ok('');
 }
 function literaryWorkRecord(w,payload){
@@ -347,7 +373,33 @@ export function solveLiteraryWork(s,id,payload){
  if(p.read.length!==story.evidence.length)return fail('Read all three sources first; one account cannot stand for all evidence.');
  const w=story.work,record=literaryWorkRecord(w,payload),valid=record!==null;
  if(!valid)return fail(w.kind==='allocate'?'Check the total and minimum needs. All quantities must be whole numbers.':w.kind==='compose'?'Choose the required number of different fragments. Click order is preserved.':'This arrangement conflicts with the sources. Read them again before treating an unsupported claim as established.');
- p.work={kind:w.kind,answer:clone(payload),record};advance(s,w.wait||25);log(s,`${regionById[id].zh} fieldwork: ${record}`);return ok('Fieldwork complete. Decide with the people involved what follows.');
+ p.work={kind:w.kind,answer:clone(payload),record};advance(s,w.wait||25);p.workCompleted={day:s.day,minute:s.minutes};log(s,`${regionById[id].zh} fieldwork: ${record}`);return ok('Fieldwork complete. Decide with the people involved what follows.');
+}
+export function requestPrivateConversation(s){
+ const p=literaryProgress(s,'motor');
+ if(s.place!=='motor'||p?.choice!=='consent')return fail('The traveler has not invited contact through the desk.');
+ if(s.minutes>1400)return fail('It is too late for a private visit tonight. Ask again tomorrow.');
+ if(p.sceneConsent?.guestConversation&&p.sceneConsent.day===s.day&&p.sceneConsent.untilMinute>s.minutes)return fail('The traveler has already accepted a short private conversation.');
+ p.sceneConsent={guestConversation:true,day:s.day,untilMinute:Math.min(1439,s.minutes+35)};advance(s,5);log(s,'The traveler answered the optional conversation note herself. She agreed to a short private meeting; the letter and any reply remain hers.');
+ return ok('The traveler accepts a short private conversation. “I have the envelope. We can speak by the office; leave the caller out of it.”');
+}
+export function arrangeQuietVisit(s){
+ const p=literaryProgress(s,'sanatorium');
+ if(s.place!=='sanatorium'||!p?.work)return fail('Ask Elise after making the arrangement around her quiet hour.');
+ if(p.visit?.accepted&&(p.visit.day>s.day||p.visit.day===s.day&&p.visit.endMinute>s.minutes))return fail('The accepted visit is already in the diary.');
+ const completed=p.workCompleted||{day:s.day,minute:s.minutes};
+ let day=s.day,startMinute=Math.max(1080,Math.ceil(completed.minute+60-(s.day-completed.day)*1440),Math.ceil(s.minutes+5));
+ if(startMinute+20>1170){day++;startMinute=1080;}
+ p.workCompleted??=completed;p.visit={accepted:true,day,startMinute,endMinute:startMinute+20};advance(s,5);
+ log(s,`Elise accepted a twenty-minute visit on day ${day}, at ${Math.floor(startMinute/60)}:${String(startMinute%60).padStart(2,'0')}, after her protected hour.`);
+ return ok(day===s.day?'Elise agrees to a short visit at dusk. Her quiet hour stays empty.':'Elise prefers tomorrow evening. The invitation is recorded; nothing occupies her quiet hour today.');
+}
+export function waitForQuietVisit(s){
+ const p=literaryProgress(s,'sanatorium'),visit=p?.visit;
+ if(s.place!=='sanatorium'||!visit?.accepted)return fail('There is no accepted visit to wait for.');
+ if(visit.day!==s.day)return fail('The visit is on another day. Return at the agreed time.');
+ if(s.minutes>=visit.endMinute)return fail('The agreed visit has ended. Ask Elise about another evening.');
+ advance(s,Math.max(0,visit.startMinute-s.minutes));return ok('You waited in the common room. Elise’s protected hour has passed; her visitor is here for the agreed short visit.');
 }
 export function chooseLiteraryEnding(s,id,choiceId){
  const p=literaryProgress(s,id),r=regionById[id],story=literaryStories[id],choice=story?.choices.find(c=>c.id===choiceId);
@@ -426,6 +478,9 @@ function validateLiteraryState(value){
   if(p.choice!==null&&!story.choices.some(c=>c.id===p.choice))throw new Error('Invalid literary choice');
   if(p.stage!=='active'&&(!p.choice||!p.work||p.read.length!==3))throw new Error('Incomplete literary resolution');
   if(!Number.isInteger(p.visitedDay)||p.visitedDay<1)throw new Error('Invalid literary visit');
+  if(p.workCompleted&&(!p.work||!Number.isInteger(p.workCompleted.day)||p.workCompleted.day<1||!Number.isFinite(p.workCompleted.minute)||p.workCompleted.minute<0||p.workCompleted.minute>=1440))throw new Error('Invalid fieldwork time');
+  if(p.visit&&(id!=='sanatorium'||!p.workCompleted||p.visit.accepted!==true||!Number.isInteger(p.visit.day)||p.visit.day<1||!Number.isFinite(p.visit.startMinute)||!Number.isFinite(p.visit.endMinute)||p.visit.startMinute<1080||p.visit.endMinute>1170||p.visit.endMinute<=p.visit.startMinute||p.visit.endMinute-p.visit.startMinute>30||p.visit.day*1440+p.visit.startMinute-p.workCompleted.day*1440-p.workCompleted.minute<60))throw new Error('Invalid accepted visit');
+  if(p.sceneConsent&&(id!=='motor'||p.choice!=='consent'||typeof p.sceneConsent.guestConversation!=='boolean'||!Number.isInteger(p.sceneConsent.day)||p.sceneConsent.day<1||!Number.isFinite(p.sceneConsent.untilMinute)||p.sceneConsent.untilMinute<0||p.sceneConsent.untilMinute>=1440))throw new Error('Invalid private conversation');
   if(p.stage==='active'&&p.choice!==null)throw new Error('Invalid active choice');
   if(p.stage==='complete'&&(!Number.isInteger(p.completedDay)||!Number.isInteger(p.mailDay)||!Number.isInteger(p.returnDay)))throw new Error('Invalid literary dates');
   if(p.work&&(p.read.length!==3||p.work.kind!==story.work.kind||typeof p.work.record!=='string'||p.work.record!==literaryWorkRecord(story.work,p.work.answer)))throw new Error('Invalid literary work');

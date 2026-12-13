@@ -1,4 +1,18 @@
-# AI quality review · 2026-12-12
+# AI quality review
+
+## Current executable checkpoint · 2026-12-13
+
+The current approved-direction implementation has **235 passing rule tests**, **19 interface checks**, two **12-check** startup fault/retry regressions (UI and ground), and **21 checks against the actual Windows executable**. Every one of its **2,137 manifest images** decodes from the package. Both bundled handwritten font weights load from the native protocol.
+
+The outdoor change was independently compared against the earlier physical world: **93,275 navigation samples across 35 maps and every logical water cell are unchanged**. A separate browser test measured actual transformed image rectangles in **70 scene/viewport combinations** and found no ground-wear image overlapping water. This is distinct from checking only the keeper's position or trusting decorative path centres.
+
+Strict review initially rejected missing first-open Settings art, article-like typography, oversized/uneven architecture, noisy or gridded outdoor textures, snow-like sand trails, repetitive footprints, incomplete pond banks and visual paths spilling across water. Those findings drove separate code and source-art corrections. Current source, scene screenshots and the independent review reports retain their own acceptance scope; these checks do not establish a finished commercial game.
+
+Evidence: `review/interface/report.json`, `review/ground-v4e/report.json`, `review/audits/ground-runtime-integration-review.md`, `review/audits/ground-collision-comparison.json`, `review/audits/ground-dom-safety.json`, `review/desktop-review.json`, and `review/audits/ground-v4-source-independent-review.md`. The final sampled ground review has no remaining visual blocker for this iteration; it does not certify all destinations or the full commercial game. Refer to the actual files for recorded versions and limitations.
+
+The earlier literary and systems baseline below is retained as historical review. Its earlier counts and static-art limitations do not describe the new checkpoint.
+
+## Historical baseline · 2026-12-12
 
 This is the developing AI’s documented review of real browser screenshots, narrative data and executable rules. It is not an independent external or human art sign-off. Reproducible evidence is in the review directory and test scripts.
 

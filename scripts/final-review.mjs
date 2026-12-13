@@ -26,7 +26,7 @@ async function action(id){
  const selector=`[data-action="${id}"]`;
  if(await page.locator('#modal-layer').isVisible()){
   const target=page.locator('#dialog '+selector).filter({visible:true});if(await target.count())return target.first().click();
-  if(id.startsWith('open:')||id.startsWith('nav:'))await page.locator('#dialog [data-action="close"]').click();
+  if(id.startsWith('open:')||id.startsWith('nav:'))await page.locator('#dialog-header .close').click();
  }
  const target=page.locator(selector).filter({visible:true});if(!await target.count()&&id.startsWith('open:'))return page.locator(`[data-action="nav:${id.slice(5)}"]`).click();
  await target.first().click();

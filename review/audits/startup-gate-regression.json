@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "A failed critical raster retains the visible retry screen",
+    "Keyboard shortcuts cannot open menus, pause or arrange while startup is incomplete",
+    "Underlying click and touch handlers cannot bypass the startup boundary",
+    "Time, keeper position, funds, settings and imports remain unchanged while artwork is unavailable",
+    "NPCs, dog and sleeping bear remain frozen while waiting to retry",
+    "Keyboard focus reaches the actual retry action rather than hidden game controls",
+    "Keyboard activation of Try again successfully completes startup",
+    "Settings shortcuts resume after successful startup",
+    "Keeper movement resumes after successful startup",
+    "Hotel time resumes without catching up the failed-loading interval",
+    "No deferred simulation burst is applied after retry",
+    "No runtime errors during failed startup, blocked inputs or recovery"
+  ],
+  "errors": [],
+  "blockedRequests": 1
+}

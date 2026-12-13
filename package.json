@@ -12,9 +12,13 @@
     "verify": "node --test tests/*.test.mjs",
     "manuscript": "node scripts/export-literature.mjs",
     "review:browser": "node scripts/browser-review.mjs",
-    "review:literature": "node scripts/literary-browser.mjs"
+    "review:literature": "node scripts/literary-browser.mjs",
+    "desktop": "electron electron/main.mjs",
+    "package:win": "pnpm run build && node scripts/package-desktop.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@electron/packager": "^20.3.1",
+    "@playwright/test": "^1.65.2",
+    "electron": "^45.7.0"
   }
 }

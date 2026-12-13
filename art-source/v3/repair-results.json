@@ -1,0 +1,31 @@
+[
+  {
+    "id": "quiet-floor",
+    "group": "tiles",
+    "names": [
+      "stonefloor"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "filled": true,
+    "transparent": false,
+    "prompt": "Production seamless floor texture for hand-ink literary hotel. Reference is STYLE only. Single square image filled EDGE TO EDGE with PALE WARM LIMESTONE dusty ivory sand ground. Very quiet, low contrast, fine irregular drawn grain, tiny sparse scuffs. Absolutely NO slab joints, NO grid, NO bricks, NO black outlines, NO border, NO objects, NO walls, NO perspective, NO shadows. Tileable background should recede behind people. Muted warm cream ochre grey-green flecks, illustrated coarse irregular pixel clusters matching the hotel reference's quiet floor. One complete uniform seamless texture.",
+    "status": "generated",
+    "hint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-c1d66df6-abdb-471e-ab44-3c14084d8792.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-c1d66df6-abdb-471e-ab44-3c14084d8792.png"
+  },
+  {
+    "id": "clean-reading-rug",
+    "group": "furniture",
+    "names": [
+      "rug"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": true,
+    "prompt": "Single isolated game prop, a rectangular faded petrol BLUE reading rug with thin ochre woven border, irregular hand-ink contour and subtly jagged low-resolution pixel clusters. Match attached hotel STYLE ONLY. TRUE transparent background, view from directly overhead, rectangular shape wide 3:2 aspect ratio, FULL rug visible and centered with generous20% transparent margin on ALL sides. Only rug, absolutely NO chairs, NO furniture, NO other objects, NO room, NO shadows, NO tassels curling off the rug. Sparse handwoven tiny cream dots; restrained muted petrol and ochre. Actual individual game sprite, not a room picture.",
+    "status": "generated",
+    "hint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-a24bff9f-5a7c-4736-8a21-02f4f86632b5.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-a24bff9f-5a7c-4736-8a21-02f4f86632b5.png"
+  }
+]

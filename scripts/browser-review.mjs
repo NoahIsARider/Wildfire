@@ -8,7 +8,8 @@ await mkdir('review',{recursive:true});
 const executable=process.env.PLAYWRIGHT_EXECUTABLE || 'C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(executable)?{executablePath:executable}:{}),args:['--no-proxy-server']});
 const page=await browser.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1});
-const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+JSON.stringify(m.location()));});
+page.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push('Request failed: '+r.url()+' '+r.failure()?.errorText);});
 await page.goto(previewOnly?'http://127.0.0.1:5196/':'http://127.0.0.1:5192/',{waitUntil:'networkidle'});
 await page.locator('#loading').waitFor({state:'hidden',timeout:30000});
 await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
@@ -21,9 +22,10 @@ const action=async value=>{
  if(await page.locator('#modal-layer').isVisible()){
   const inside=page.locator('#dialog '+selector).filter({visible:true});
   if(await inside.count()){await inside.first().click({timeout:8000});return;}
-  if(value.startsWith('open:')||value.startsWith('nav:')||value.startsWith('goto:'))await page.locator('#dialog [data-action="close"]').click();
+  if(value.startsWith('open:')||value.startsWith('nav:')||value.startsWith('goto:'))await page.locator('#dialog-header .close').click();
  }
  if(!await page.locator(selector).filter({visible:true}).count()&&value==='open:catalog'){await action('open:inventory');await action('tab:furniture');await action('open:catalog');return;}
+ if(!await page.locator(selector).filter({visible:true}).count()&&value==='open:help'){await action('open:settings');await action('open:help');return;}
  if(!await page.locator(selector).filter({visible:true}).count()&&value.startsWith('open:')){await page.locator(`[data-action="nav:${value.slice(5)}"]`).first().click({timeout:8000});return;}
  await page.locator(selector).filter({visible:true}).first().click({timeout:8000});
 };
@@ -31,7 +33,7 @@ const shot=async name=>{await page.screenshot({path:`review/${name}.png`});};
 const close=async()=>{if(await page.locator('#modal-layer').isVisible())await action('close');};
 const check=(value,message)=>{assert.ok(value,message);report.push(message);console.log('PASS '+message);};
 const waitPanel=title=>page.getByRole('heading',{name:title,exact:true}).waitFor({state:'visible',timeout:12000});
-const worldClick=(x,y)=>page.mouse.click(x*50,y*50);
+const worldClick=async(x,y)=>{const r=await page.locator('#game').boundingBox(),camera=await page.evaluate(()=>window.hotel.camera);return page.mouse.click(r.x+(x*50*camera.scale+camera.x)*r.width/1600,r.y+(y*50*camera.scale+camera.y)*r.height/1000);};
 try{
  const hotbarElement=await page.locator('#inventory-bar .slot').first().elementHandle();await page.waitForTimeout(1300);check(await hotbarElement.evaluate(el=>el.isConnected),'Clock ticks preserve item nodes instead of flashing icons');
  const initial=await snap();await page.keyboard.down('d');await page.waitForTimeout(420);await page.keyboard.up('d');
@@ -67,7 +69,7 @@ try{
  await page.setViewportSize({width:900,height:600});await action('open:help');await shot('18-900x600-guide');await close();
  await page.setViewportSize({width:1600,height:1000});
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
- await page.waitForFunction(async()=>{const cache=await caches.open('hotel-strangers-v5');return (await cache.keys()).length>=270;},{timeout:20000});
+ await page.waitForFunction(()=>window.hotel.artCacheReady,{timeout:60000});
  await page.context().setOffline(true);await page.reload({waitUntil:'networkidle'});await page.locator('#loading').waitFor({state:'hidden'});check((await snap()).chapterComplete,'After caching, the complete game reloads offline with progress intact');await page.context().setOffline(false);
  const missing=await page.evaluate(()=>[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src));check(!missing.length,'No missing image assets after full playthrough');
  check(!errors.length,'Full browser playthrough produced no runtime or console errors');

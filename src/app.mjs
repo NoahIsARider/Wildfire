@@ -1,29 +1,56 @@
-import {TILE,COLS,ROWS,characters,itemDefs,recipes,furnitureDefs,guestPool,destinations,letters,stock} from './content.mjs';
-import {baseLayouts,objectDef,isOutdoor,scenery,tileAt,canStand,findPath,findInteractionPath} from './maps.mjs';
+import {TILE,characters,itemDefs,recipes,furnitureDefs,guestPool,destinations,letters,stock} from './content.mjs';
+import {baseLayouts,objectDef,isOutdoor,scenery,canStand,findPath,findInteractionPath} from './maps.mjs';
 import * as engine from './engine.mjs';
 import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 import {literaryAtlas,literaturePanel,alterDraft,workPayload} from './literary-ui.mjs';
+import {ActorDirector} from './actors.mjs';
+import {assetPath,inventoryPath,actorPath,bearPath,frameLayout,dogIdlePath} from './art.mjs';
+import {supportingPresent,supportingQuote,routeEvidenceProps} from './region-voices.mjs';
+import {returningVoice} from './returning-voices.mjs';
+import {regionComposition} from './scene-composition.mjs';
+import {groundHTML} from './ground.mjs';
+
+const director=new ActorDirector();
+const cameras=Object.freeze({indoor:Object.freeze({scale:1.28,x:-320,y:-140}),outdoor:Object.freeze({scale:.92,x:64,y:-20})});
+let camera=cameras.indoor;
+let reservedPerson=null;
+function releasePerson(){if(reservedPerson)director.release(reservedPerson);reservedPerson=null;}
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img=(group,id,cls='',alt='')=>`<img class="${cls}" src="/assets/${group}/${esc(id)}.png" alt="${esc(alt)}" draggable="false">`;
+const interfaceRasters=new Map();
+const img=(group,id,cls='',alt='')=>`<img class="${cls}" src="${interfaceRasters.get(assetPath(group,id))||assetPath(group,esc(id))}" alt="${esc(alt)}" draggable="false">`;
 const btn=(label,action,disabled=false,secondary=false)=>`<button class="small-button${secondary?' secondary':''}" data-action="${esc(action)}" ${disabled?'disabled':''}>${label}</button>`;
-const icon=id=>img('items',id);
-const portrait=(person,cls='')=>img(person.portraitGroup||'npcs',person.sprite||person.id,cls);
-const terrainImage=tile=>`/assets/${tile.includes('/')?tile:tile.startsWith('edge-')?'tiles-edges/'+tile:'tiles/'+tile}.png`;
+const icon=(id,cls='')=>`<img class="${cls}" src="${inventoryPath(id,itemDefs[id]?.icon||id)}" alt="" draggable="false">`;
+const portrait=(person,cls='')=>`<img class="${cls}" src="${actorPath(person.id,'south',0,person.portraitGroup||'npcs',person.sprite||person.id)}" alt="" draggable="false">`;
 let readingRegion='mountains';
+let inspectedEvidence=null;
 let state,saveWarning='',panel=null,tab='',selectedGuest='elias',selectedPerson='clara',letterId='welcome',conversation='',paused=false,arrange=null,ghost=null,path=[],pendingInteraction=null;
 let toastTimer,lastFrame=performance.now(),clockAccumulator=0,autosaveAccumulator=0,walkFrame=0,keys=new Set(),previousFocus=null;
+let startupReady=false;
+function cancelInteraction(){releasePerson();path=[];pendingInteraction=null;keys.clear();}
 const storageKey='a-hotel-for-strangers.save.v1',backupKey=storageKey+'.backup';
+let nativeSaveBlocked=false,nativeSavePending=Promise.resolve({ok:true});
 try{const raw=localStorage.getItem(storageKey);state=raw?engine.decodeSave(raw):engine.newGame();}
 catch{try{state=engine.decodeSave(localStorage.getItem(backupKey));saveWarning='Your last backup was recovered.';}catch{state=engine.newGame();saveWarning='The saved file could not be read. A new hotel is ready; the original save was left untouched.';}}
+if(window.desktopHotel){
+ try{const stored=await window.desktopHotel.readSave();if(!stored.ok){nativeSaveBlocked=true;saveWarning=stored.error+' Import a saved copy or explicitly begin a new story in Settings.';}else{state=stored.raw?engine.decodeSave(stored.raw):engine.newGame();saveWarning=stored.recovered?'Your previous valid backup was recovered.':'';}}
+ catch{nativeSaveBlocked=true;saveWarning='Saved progress could not be read. Existing files are preserved. Import a saved copy or explicitly begin a new story in Settings.';}
+}
 const placeNames={lobby:'The Front Desk',kitchen:'Mabel’s Kitchen',dining:'The Dining Hall',garden:'The Garden',mountains:'The White Mountains',railway:'The Forgotten Railway',library:'The Reading Library'};
 const nav=[['Front Desk','key','lobby'],['Rooms','suitcase','rooms'],['Kitchen','soup','kitchen'],['Dining Hall','tea','dining'],['Garden','herbs','garden'],['Journal','journal','journal'],['People','chair','people'],['Atlas','photo','atlas']];
 function save(){
+ const raw=engine.encodeSave(state);let browserSaved=false;
  try{const prior=localStorage.getItem(storageKey);if(prior){try{engine.decodeSave(prior);localStorage.setItem(backupKey,prior);}catch{}}
-  localStorage.setItem(storageKey,engine.encodeSave(state));return true;
- }catch{saveWarning='Browser storage is unavailable. Export a save in Settings to keep your progress.';return false;}
+  localStorage.setItem(storageKey,raw);browserSaved=true;
+ }catch{saveWarning='Browser storage is unavailable. Export a save in Settings to keep your progress.';}
+ if(window.desktopHotel){
+  if(nativeSaveBlocked)return false;
+  nativeSavePending=nativeSavePending.catch(()=>{}).then(()=>window.desktopHotel.writeSave(raw)).then(result=>{if(!result?.ok){saveWarning=result?.error||'Progress could not be written to disk. Export a copy from Settings.';toast(saveWarning,true);}return result;}).catch(()=>{saveWarning='Progress could not be written to disk. Export a copy from Settings.';toast(saveWarning,true);return {ok:false};});
+  return true;
+ }
+ return browserSaved;
 }
 function toast(message,error=false){if(!message||panel&&!error)return;$('#toast').textContent=message;$('#toast').classList.toggle('error',error);$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,5500);}
 function resize(){const scale=Math.min(innerWidth/1600,innerHeight/1000);$('#game').style.transform=`scale(${scale})`;$('#game').style.left=(innerWidth-1600*scale)/2+'px';$('#game').style.top=(innerHeight-1000*scale)/2+'px';}
@@ -32,14 +59,17 @@ function placeName(){return regionById[state.place]?.zh||(state.place.startsWith
 function timeText(){const h=Math.floor(state.minutes/60)%24,m=Math.floor(state.minutes%60);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;}
 function dateText(){const date=new Date(Date.UTC(1975,9,13+state.day));return date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});}
 function renderTime(){
- $('#date-panel').innerHTML=`<div class="date">${dateText()}</div><div class="time">${timeText()}</div><div class="weather">${state.place==='mountains'?'WINTER · SNOWFALL':'AUTUMN · '+state.weather.toUpperCase()}${panel||arrange||paused?' · PAUSED':''}</div>`;
+ $('#date-panel').innerHTML=`${img('ui-icons','calendar','hud-symbol')}<div class="date">${dateText()}</div><div class="time">${timeText()}</div><div class="weather">${state.place==='mountains'?'WINTER · SNOWFALL':'AUTUMN · '+state.weather.toUpperCase()}${panel||arrange||paused?' · PAUSED':''}</div>`;
 }
 function renderHUD(){
- $('#navigation').innerHTML=nav.map(([label,ic,action])=>`<button data-action="nav:${action}" class="${(state.place===action||panel===action||action==='rooms'&&state.place.startsWith('room'))?'active':''}" ${state.place===action?'aria-current="page"':''}>${icon(ic)}<span>${label}</span></button>`).join('');
+ const actions={lobby:[['Arrivals','frontdesk'],['Post','letters'],['Sorrow & Bram','animals']],kitchen:[['Cookbook','recipes'],['Pantry supplies','shop']],dining:[['Serve a meal','serve']]};
+ $('#scene-actions').innerHTML=(actions[state.place]||[]).map(([name,dest])=>`<button data-action="open:${dest}">${name}</button>`).join('');
+ $('#navigation').innerHTML=nav.map(([label,ic,action])=>`<button data-action="nav:${action}" aria-label="${label}" title="${label}" class="${(state.place===action||panel===action||action==='rooms'&&state.place.startsWith('room'))?'active':''}" ${state.place===action?'aria-current="page"':''}>${icon(ic)}<span>${label}</span></button>`).join('');
  renderTime();
- $('#money-panel').innerHTML=`<small>Hotel funds</small><span>$${state.money.toFixed(2)}</span>`;
+ $('#money-panel').innerHTML=`${img('ui-icons','coin','hud-symbol')}<small>Hotel funds</small><span>$${state.money.toFixed(2)}</span>`;
  const occupied=state.rooms.filter(r=>r.guest).length,tonight=state.rooms.reduce((n,r)=>n+(r.guest?.rate||0),0),waiting=engine.todaysGuests(state).length,unread=state.inbox.filter(k=>!state.readLetters.includes(k)).length;
  $('#business-strip').innerHTML=`<button data-action="open:rooms"><small>GUEST ROOMS</small><strong>${occupied}<span> / 6</span></strong><span class="business-detail">${state.rooms.filter(r=>!r.guest&&!r.dirty&&!r.repair).length} ready to welcome</span></button><button data-action="open:sleep"><small>TONIGHT’S ROOMS</small><strong>$${tonight}<span>.00</span></strong><span class="business-detail">Collected in the morning</span></button><button data-action="open:serve"><small>FROM THE KITCHEN</small><strong>${state.daily.served}<span> meals</span></strong><span class="business-detail">${recipes.reduce((n,r)=>n+(state.inventory[r.id]||0),0)} portions ready</span></button>`;
+ $('#business-strip button').insertAdjacentHTML('afterbegin',img('ui-icons','bed','hud-symbol'));
  $('#location-tag').innerHTML=`<strong>${esc(placeName())}</strong><small>${isJourney(state.place)?'A LITTLE FURTHER FROM HOME':'THE MAPLEWOOD HOTEL'}</small>`;
  $('#identity').textContent=state.flags.eliasReturned?'A place to return to':state.flags.library?'A little literary retreat':state.totalMeals>=5?'A house that feeds people':'A place to begin again';
  $('#reputation').textContent='Hospitality '+state.reputation.toFixed(1)+' / 5';
@@ -52,22 +82,26 @@ function renderHUD(){
   [maintenanceDone,maintenanceLabel,'rooms'],
   [state.daily.dog,'Walk with Sorrow','animals']
  ].map(([done,label,dest])=>`<button data-action="open:${dest}" class="${done?'task-done':''}"><span class="task-check">${done?'☑':'☐'}</span>${label}</button>`).join('')}<p class="chapter">${esc(returnQuest)}</p>`;
- const slots=[['key','rooms',null,'Room keys'],['journal','recipes',null,'Cookbook'],['apple','inventory',state.inventory.apple||0,'Apples'],['herbs','inventory',state.inventory.herbs||0,'Garden herbs'],['timber','inventory',state.inventory.timber||0,'Cedar timber'],['soup','serve',state.inventory.soup||0,'Garden soup'],['letter','letters',unread||null,'Letters'],['chair','inventory',Object.values(state.furnitureStock).reduce((a,b)=>a+b,0),'Furniture storage']];
- $('#inventory-bar').innerHTML=`<span class="satchel-label">YOUR<br>SATCHEL</span>${slots.map(([ic,dest,n,label],i)=>`<button class="slot" data-action="open:${dest}" aria-label="${label}" title="${label} [${i+1}]"><span class="slot-key">${i+1}</span>${icon(ic)}${n!==null?`<span class="count">${n}</span>`:''}</button>`).join('')}<button class="bag-button" data-action="open:inventory" aria-label="Open inventory">${icon('suitcase')}<span>Bag <kbd>I</kbd></span></button>`;
+ const furnishing=['armchair','sofa','stool','lamp'];
+ $('#inventory-bar').innerHTML=`<button class="furnish-label" data-action="arrange">Furnish <kbd>B</kbd></button>${furnishing.map(id=>{const d=objectDef(id);return `<button class="slot" data-action="quickfurnish:${id}" aria-label="Furnish with ${d.name}" title="${d.name}">${img(d.group,d.sprite)}${state.furnitureStock[id]?`<span class="count">${state.furnitureStock[id]}</span>`:''}</button>`;}).join('')}<button class="bag-button" data-action="open:inventory" aria-label="Open inventory">${icon('suitcase')}<span>Bag <kbd>I</kbd></span></button>`;
  $('[data-action="pause"]').textContent=paused?'Resume':'Pause';
  $('[data-action="sound"]').textContent=state.settings.sound?'Sound on':'Sound off';
  $('#game').classList.toggle('motion-off',!state.settings.motion);
 }
 function objectHTML(obj){
+ if(obj.type==='sleepingbear')return '';
  const d=objectDef(obj.type);if(!d)return '';
  const cls=`object${d.floor?' floor-object':''}${obj.scenery?' scenery':''}${obj.type==='fireplace'?' hearth':''}${arrange?.movingId===obj.id?' selected':''}`;
  const label=obj.label||d.name;
- return `<button class="${cls}" data-object="${esc(obj.id)}" data-label="${esc(label)}" aria-label="${esc(label)}${arrange?' — move furniture':''}" style="left:${obj.x*TILE}px;top:${(obj.y-d.h)*TILE}px;width:${d.w*TILE}px;height:${d.h*TILE}px;z-index:${d.floor?1:Math.round(obj.y*10)+10}">${img(d.group,d.sprite)}</button>`;
+ return `<button class="${cls}" data-object="${esc(obj.id)}" data-label="${esc(label)}" aria-label="${esc(label)}${arrange?' — move furniture':''}" style="left:${obj.x*TILE}px;top:${(obj.y-d.h)*TILE}px;width:${d.w*TILE}px;height:${d.h*TILE}px;z-index:${d.floor?1:Math.round(obj.y*10)+10}">${img(d.group,d.sprite)}${Number.isInteger(obj.room)?`<span class="room-label">${state.rooms[obj.room]?.number||101+obj.room}</span>`:''}</button>`;
 }
 let actorPositions=new Map();
+let renderedPeople='';
 function currentCharacters(){
  const arriving=new Set(engine.todaysGuests(state).map(g=>g.id)),staying=new Set(state.rooms.filter(r=>r.guest).map(r=>r.guest.id));
  return characters.filter(c=>{
+  if(c.supporting)return supportingPresent(state,c);
+  if(c.hotelGuest)return state.place==='lobby'&&(arriving.has(c.id)||staying.has(c.id));
   if(c.route)return c.place===state.place||state.place==='lobby'&&(arriving.has(c.id)||staying.has(c.id));
   if(state.place==='lobby'&&['agnes','ben'].includes(c.id)&&(arriving.has(c.id)||staying.has(c.id)))return true;
   if(c.id==='elias'&&state.day>1&&!state.rooms.some(r=>r.guest?.id==='elias')&&!(state.flags.photoDisplayed&&state.day>=state.flags.returnDay&&!state.flags.eliasReturned))return false;
@@ -77,37 +111,89 @@ function currentCharacters(){
  });
 }
 function renderWorld(){
+ if(director.place&&director.place!==state.place)cancelInteraction();
  ghost=null;
  actorPositions.clear();
- let html='';const place=state.place;
+ let html='';const place=state.place;camera=isOutdoor(place)?regionComposition(place)?.camera||cameras.outdoor:cameras.indoor;
+ $('#world').style.transform=`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
  if(!isOutdoor(place)){
-  html+=`<div class="surface" style="inset:0;background-image:url('/assets/tiles/grass.png');background-size:100px 100px"></div>`;
-  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:800px;background-image:url('/assets/tiles/${place==='kitchen'?'stonefloor':'oak'}.png');background-size:180px 180px;filter:saturate(.65) brightness(.82)"></div>`;
-  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:150px;background-image:url('/assets/tiles/${place==='kitchen'?'creamwall':'sagewall'}.png');background-size:150px 150px;z-index:60"></div>`;
-  for(const x of [250,1475])html+=`<div class="surface" style="left:${x}px;top:250px;width:25px;height:675px;background-image:url('/assets/tiles/stonewall.png');background-size:100px 100px;z-index:195"></div>`;
-  html+=`<div class="surface" style="left:250px;top:900px;width:1250px;height:50px;background-image:url('/assets/tiles/woodwall.png');background-size:100px 70px;z-index:196"></div>`;
+  html+=`<div class="surface" style="inset:0;background-image:url('${assetPath('tiles','stonefloor')}');background-size:180px 180px"></div>`;
+  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:800px;background-image:url('${assetPath('tiles','stonefloor')}');background-size:220px 220px"></div>`;
+  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:250px;background-image:url('${assetPath('tiles',place==='kitchen'?'creamwall':'sagewall')}');background-size:400px 250px;z-index:60"></div>`;
+  for(const x of [250,1475])html+=`<div class="surface" style="left:${x}px;top:250px;width:25px;height:675px;background-image:url('${assetPath('tiles','stonewall')}');background-size:100px 100px;z-index:195"></div>`;
+  html+=`<div class="surface" style="left:250px;top:900px;width:1250px;height:50px;background-image:url('${assetPath('tiles','woodwall')}');background-size:100px 70px;z-index:196"></div>`;
  }else{
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const tile=tileAt(place,x,y);html+=`<img class="ground-tile" src="${terrainImage(tile)}" alt="" style="left:${x*TILE}px;top:${y*TILE}px">`;}
+  html+=groundHTML(place,state.layouts,interfaceRasters);
  }
  html+=[...scenery(place),...state.layouts[place]].map(objectHTML).join('');
  let migratedCount=0;
- for(const [i,c]of currentCharacters().entries()){
-  const migrated=c.place!==place,migration=migrated?migratedCount++:0;const pos=migrated?engine.safePlayer(place,state.layouts,{x:19+(migration%3)*2.5,y:12.5+Math.floor(migration/3)*2}):{x:c.x,y:c.y};actorPositions.set(c.id,pos);
+ const present=currentCharacters().map(c=>{const migrated=c.place!==place,migration=migrated?migratedCount++:0;return {...c,anchor:migrated?{x:19+(migration%3)*2.5,y:12.5+Math.floor(migration/3)*2}:{x:c.x,y:c.y}};});
+ renderedPeople=present.map(c=>c.id).sort().join('|');
+ director.sync({place,layouts:state.layouts,characters:present,player:state.player,dogFollowing:state.dogFollowing});
+ for(const c of present){
+  const pos=director.get(c.id);if(!pos)continue;actorPositions.set(c.id,pos);
   const urgent=c.id==='elias'&&!state.flags.eliasHosted||c.id==='agnes'&&!state.flags.agnesGift||c.id==='ben'&&!state.flags.benGift||c.id==='theo'&&!state.flags.metTheo;
   html+=`<button class="actor" data-person="${c.id}" aria-label="Talk to ${c.name}" style="left:${pos.x*TILE}px;top:${pos.y*TILE}px;z-index:${Math.round(pos.y*10)+11}">${portrait(c)}${urgent||c.route&&!state.literary.progress[c.route]?'<span class="talk-mark">!</span>':''}<span class="actor-name">${esc(c.name)}</span></button>`;
  }
- if(place==='lobby')html+=`<button class="actor animal bear" data-action="pet:bear" aria-label="Care for Bram the bear" style="left:447px;top:634px;z-index:135"><span class="breathe">${icon('bear')}</span></button>`;
+ if(place==='lobby')html+=`<button class="actor animal bear" data-action="pet:bear" aria-label="Care for Bram the bear" style="left:447px;top:755px;z-index:151"><img src="${bearPath(0)}" alt="Sleeping Bram"></button>`;
  if(place==='lobby'||state.dogFollowing)html+=`<button id="dog" class="actor animal" data-action="pet:dog" aria-label="Walk with Sorrow the dog" style="left:570px;top:665px;z-index:145">${icon('dog')}</button>`;
- html+=`<div id="player" class="actor" aria-label="You, the hotel keeper">${img('player',state.player.direction+'-0')}</div>`;
- $('#world').innerHTML=html;updatePlayer();
+ html+=`<div id="player" class="actor" aria-label="You, the hotel keeper"><img src="${actorPath('keeper',state.player.direction,0,'player',state.player.direction+'-0')}" alt=""></div>`;
+ $('#world').innerHTML=html;updatePlayer();updateActors(0);
 }
 function updatePlayer(){
  const el=$('#player');if(!el)return;
  el.style.left=state.player.x*TILE+'px';el.style.top=state.player.y*TILE+'px';el.style.zIndex=Math.round(state.player.y*10)+12;
  const frame=(keys.size||path.length)?Math.floor(walkFrame/130)%4:0;
- const image=el.firstElementChild,url=`/assets/player/${state.player.direction}-${frame}.png`;
- if(!image.src.endsWith(url))image.src=url;
- if(state.dogFollowing&&$('#dog')){const dog=$('#dog');dog.style.left=(state.player.x-1.1)*TILE+'px';dog.style.top=(state.player.y+.4)*TILE+'px';dog.style.zIndex=Math.round(state.player.y*10)+17;}
+ const url=actorPath('keeper',state.player.direction,frame,'player',state.player.direction+'-'+frame);
+ setActorFrame(el,url);
+}
+function setActorFrame(el,url){
+ const image=el.querySelector('img');if(!image||image.dataset.frame===url)return;
+ if(!(image.getAttribute('src')===url&&image.complete&&image.naturalWidth>0)){
+  const prepared=prepareRaster(url);if(!decodedFrames.has(prepared))return;
+ }
+ image.dataset.frame=url;image.src=url;
+ const layout=frameLayout(url);
+ if(layout){const scale=Math.min(el.clientWidth/layout.registration[0],el.clientHeight/layout.registration[1]);Object.assign(image.style,{position:'absolute',width:layout.width*scale+'px',height:layout.height*scale+'px',left:(el.clientWidth/2-layout.pivot[0]*scale)+'px',top:(el.clientHeight-2*scale-layout.pivot[1]*scale)+'px'});}
+ else{image.removeAttribute('style');}
+}
+const preparedFrames=new Map();
+const preparedTasks=new Map(),decodedFrames=new WeakSet(),failedRasters=new Map();
+function prepareRaster(url){
+ let image=preparedFrames.get(url);const failed=failedRasters.get(url);
+ if(image&&(!failed||failed.attempts>=4||performance.now()<failed.retryAt))return image;
+ const attempt=(failed?.attempts||0)+1;failedRasters.delete(url);
+ image=new Image();preparedFrames.set(url,image);image.src=url;
+ preparedTasks.set(url,image.decode().then(()=>{decodedFrames.add(image);failedRasters.delete(url);return true;}).catch(()=>{
+  if(preparedFrames.get(url)===image)failedRasters.set(url,{attempts:attempt,retryAt:performance.now()+Math.min(8000,500*2**(attempt-1))});
+  return false;
+ }));
+ return image;
+}
+function retryPreparedRasters(url){
+ const pending=url?[url]:[...failedRasters.keys()];let cleared=0;
+ for(const key of pending)if(failedRasters.has(key)){preparedFrames.delete(key);preparedTasks.delete(key);failedRasters.delete(key);cleared++;}
+ return cleared;
+}
+addEventListener('online',()=>retryPreparedRasters());
+let sleepTime=0;
+function updateActors(dt){
+ const frozen=!!(panel||arrange||paused||document.hidden);
+ const view=director.update(dt,{paused:frozen,motionOff:!state.settings.motion,player:state.player,dogFollowing:state.dogFollowing});
+ const visible=new Set(view.actors.map(actor=>actor.id));
+ for(const el of $$('#world [data-person]'))if(!visible.has(el.dataset.person)){el.hidden=true;actorPositions.delete(el.dataset.person);}
+ if($('#dog'))$('#dog').hidden=!view.dog;
+ for(const actor of view.actors){
+  const el=actor.kind==='dog'?$('#dog'):$(`[data-person="${actor.id}"]`);if(!el)continue;
+  el.hidden=false;
+  if(actor.kind==='npc')actorPositions.set(actor.id,actor);
+  el.style.left=actor.x*TILE+'px';el.style.top=actor.y*TILE+'px';el.style.zIndex=Math.round(actor.y*10)+11;
+  const person=characters.find(c=>c.id===actor.id),image=el.querySelector('img');
+  const url=actor.kind==='dog'?(actor.moving?actorPath('dog',actor.direction,actor.frame,'items','dog'):dogIdlePath(actor.direction)):actorPath(actor.id,actor.direction,actor.frame,person?.portraitGroup||'npcs',person?.sprite||actor.id);
+  if(!paused&&!document.hidden||dt===0)setActorFrame(el,url);
+ }
+ if(state.settings.motion&&!paused&&!document.hidden)sleepTime+=dt;
+ const bear=$('.bear'),url=bearPath(Math.floor(sleepTime/.25)%16);if(bear&&(dt===0||state.settings.motion&&!paused&&!document.hidden))setActorFrame(bear,url);
 }
 function rerender(){renderWorld();renderHUD();if(panel)renderPanel();save();}
 function apply(result,{refresh=true}={}){
@@ -115,7 +201,7 @@ function apply(result,{refresh=true}={}){
  if(result.ok){if(refresh)rerender();else{renderHUD();save();}if(result.ending)show('ending');else if(result.literaryReturn){readingRegion=result.literaryReturn;show('literary-return');}}
  return result.ok;
 }
-function closePanel(){panel=null;tab='';$('#modal-layer').hidden=true;keys.clear();previousFocus?.focus?.({preventScroll:true});renderHUD();}
+function closePanel(){releasePerson();panel=null;tab='';$('#modal-layer').hidden=true;keys.clear();previousFocus?.focus?.({preventScroll:true});renderHUD();}
 function show(type,keepTab=false){
  if(arrange)finishArrange();
  if(!panel)previousFocus=document.activeElement;
@@ -124,7 +210,8 @@ function show(type,keepTab=false){
  requestAnimationFrame(()=>$('#dialog .close')?.focus({preventScroll:true}));
 }
 function heading(title,kicker='THE MAPLEWOOD HOTEL',sub=''){
- $('#dialog-header').innerHTML=`<div class="kicker">${kicker}</div><h2 id="dialog-title">${title}</h2>${sub?`<p class="sub">${sub}</p>`:''}<button class="close" data-action="close" aria-label="Close dialog">×</button>`;
+ $('#dialog').dataset.panel=panel||'';
+ $('#dialog-header').innerHTML=`<div class="kicker">${kicker}</div><h2 id="dialog-title">${title}</h2>${sub?`<p class="sub">${sub}</p>`:''}<button class="close" data-action="close" aria-label="Close dialog">${img('ui-icons','close')}</button>`;
 }
 function tabButtons(list,current){return `<div class="tabs">${list.map(([id,label])=>`<button data-action="tab:${id}" class="${id===current?'active':''}">${label}</button>`).join('')}</div>`;}
 function roomCard(r,assign=false){
@@ -138,6 +225,16 @@ function renderPanel(){
  const body=$('#dialog-body');let html='';
  if(['book','literary','literary-return'].includes(panel)){
   const view=literaturePanel(panel,state,readingRegion);heading(esc(view.title),esc(view.kicker),esc(view.sub));html=view.html;
+  const p=state.literary.progress[readingRegion];
+  if(panel!=='book'&&state.place===readingRegion&&p?.work){
+   if(readingRegion==='motor'&&p.choice==='consent')html+=`<div class="actions">${btn('Offer a short private conversation','scene-private',p.sceneConsent?.guestConversation===true&&p.sceneConsent.day===state.day&&p.sceneConsent.untilMinute>state.minutes||state.minutes>1400)}</div>`;
+   if(readingRegion==='sanatorium')html+=`<div class="actions">${btn('Ask Elise about a short dusk visit','scene-invite')}${p.visit?.accepted?btn('Wait for the accepted visit','scene-wait',p.visit.day!==state.day||state.minutes>=p.visit.endMinute,true):''}</div>${p.visit?.accepted?`<p class="note">Agreed visit: day ${p.visit.day}, ${Math.floor(p.visit.startMinute/60)}:${String(p.visit.startMinute%60).padStart(2,'0')}–${Math.floor(p.visit.endMinute/60)}:${String(p.visit.endMinute%60).padStart(2,'0')}. Her protected hour stays empty.</p>`:''}`;
+  }
+ }else if(panel==='evidence'){
+  const prop=routeEvidenceProps.find(p=>p.id===inspectedEvidence?.id),entry=prop&&literaryStories[prop.route].evidence[prop.index];
+  if(!entry||state.place!==prop.route)return closePanel();
+  heading(esc(entry.title),'A source found in the scene',esc(prop.name));
+  html=`${img(prop.group,prop.sprite,'evidence-art')}<p>${esc(entry.text)}</p><div class="actions">${btn(state.literary.progress[prop.route]?.read.includes(prop.index)?'Source already noted':'Note this source',`lit-evidence:${prop.index}`,!!state.literary.progress[prop.route]?.read.includes(prop.index))}${btn('Close and keep looking','close',false,true)}</div>`;
  }else if(panel==='bookshelf'){
   heading('Reading shelf','33 works · Sources and original stories recorded separately','Reading notes open routes. They are neither source texts nor translations of them.');html=literaryAtlas(state,'books');
  }else if(panel==='frontdesk'){
@@ -157,7 +254,7 @@ function renderPanel(){
   heading('The family cookbook','FROM MABEL’S KITCHEN','Good food has a way of becoming a memory.');
   html=recipes.map(r=>{
    const unlocked=!r.unlock||state.flags[r.unlock],enough=Object.entries(r.ingredients).every(([id,n])=>(state.inventory[id]||0)>=n);
-   return `<article class="row">${icon(r.id==='pie'?'apple':r.id.includes('tea')?'tea':'soup')}<div class="row-main"><h3>${r.name}${unlocked?'':' · not yet learned'}</h3><p>${r.origin}</p><p>${Object.entries(r.ingredients).map(([id,n])=>`${itemDefs[id].name} ${state.inventory[id]||0}/${n}`).join(' · ')}<br>${r.portions} portions · ${r.minutes} minutes</p></div>${btn(state.place==='kitchen'?'Cook a pot':'Go to kitchen',state.place==='kitchen'?`cook:${r.id}`:'goto:kitchen',!unlocked||state.place==='kitchen'&&!enough)}</article>`;
+   return `<article class="row">${icon(r.id)}<div class="row-main"><h3>${r.name}${unlocked?'':' · not yet learned'}</h3><p>${r.origin}</p><p>${Object.entries(r.ingredients).map(([id,n])=>`${itemDefs[id].name} ${state.inventory[id]||0}/${n}`).join(' · ')}<br>${r.portions} portions · ${r.minutes} minutes</p></div>${btn(state.place==='kitchen'?'Cook a pot':'Go to kitchen',state.place==='kitchen'?`cook:${r.id}`:'goto:kitchen',!unlocked||state.place==='kitchen'&&!enough)}</article>`;
   }).join('');
   html+=`<div class="actions">${btn('Visit the pantry','open:shop')}${btn('Serve a meal','open:serve',false,true)}</div>`;
  }else if(panel==='serve'){
@@ -168,7 +265,7 @@ function renderPanel(){
   html+=`<div class="actions">${btn('Open the cookbook','open:recipes')}${btn('Go to dining hall','goto:dining',false,true)}</div>`;
  }else if(panel==='shop'){
   heading('The pantry & general store','MAPLEWOOD SUPPLIES','Pay fairly. Buy enough. Leave a little for tomorrow.');
-  html=stock.map(d=>`<article class="row">${img('items',itemDefs[d.id].icon,'row-icon')}<div class="row-main"><h3>${d.amount} ${itemDefs[d.id].name.toLowerCase()}</h3><p>${itemDefs[d.id].description} · In pantry: ${state.inventory[d.id]||0}</p></div>${btn(`Buy · $${d.price}`,`buy:${d.id}`,state.money<d.price)}</article>`).join('');
+  html=stock.map(d=>`<article class="row">${icon(d.id,'row-icon')}<div class="row-main"><h3>${d.amount} ${itemDefs[d.id].name.toLowerCase()}</h3><p>${itemDefs[d.id].description} · In pantry: ${state.inventory[d.id]||0}</p></div>${btn(`Buy · $${d.price}`,`buy:${d.id}`,state.money<d.price)}</article>`).join('');
   html+=`<div class="actions">${btn(state.travel.coat?'Warm coat packed':'Buy a warm coat · $12','coat',state.travel.coat)}${btn('Furniture catalogue','open:catalog',false,true)}</div>`;
  }else if(panel==='inventory'){
   heading('Things carried home','YOUR SATCHEL','Everything has a history. Some of it has not happened yet.');
@@ -179,7 +276,7 @@ function renderPanel(){
    html+=`<div class="actions">${btn('Arrange this room','arrange',isOutdoor(state.place))}${btn('Furniture catalogue','open:catalog',false,true)}</div>`;
   }else{
    const list=Object.entries(state.inventory).filter(([id,n])=>n>0&&(current==='keepsakes'?['photo','blanket','timber'].includes(id):!['photo','blanket','timber'].includes(id)));
-   html+=list.length?list.map(([id,n])=>`<article class="row">${img('items',itemDefs[id].icon,'row-icon')}<div class="row-main"><h3>${itemDefs[id].name} × ${n}</h3><p>${itemDefs[id].description}</p></div>${id==='photo'?btn('Display photograph','place:photo',(state.furnitureStock.photo||0)<1||isOutdoor(state.place)):''}</article>`).join(''):'<p>There is room here for things you have not discovered yet.</p>';
+   html+=list.length?list.map(([id,n])=>`<article class="row">${icon(id,'row-icon')}<div class="row-main"><h3>${itemDefs[id].name} × ${n}</h3><p>${itemDefs[id].description}</p></div>${id==='photo'?btn('Display photograph','place:photo',(state.furnitureStock.photo||0)<1||isOutdoor(state.place)):''}</article>`).join(''):'<p>There is room here for things you have not discovered yet.</p>';
   }
  }else if(panel==='catalog'){
   heading('Furniture with a little history','THE MAPLEWOOD WORKSHOP','A room is made by the things you choose to keep.');
@@ -191,7 +288,8 @@ function renderPanel(){
   const c=characters.find(c=>c.id===selectedPerson);if(!c)return closePanel();
   heading(c.name,c.role.toUpperCase());
   const present=currentCharacters().some(p=>p.id===c.id);
-  html=`<div class="guest-layout">${portrait(c,'guest-portrait')}<div><p class="quote">“${esc(panel==='conversation'&&conversation?conversation:c.quote)}”</p><p>${c.story}</p><p class="muted">Appreciates: ${c.preference}</p></div></div>`;
+  const region=allLiteraryRegions.find(r=>r.characterId===c.id),spoken=c.supporting?supportingQuote(state,c):region&&!isJourney(state.place)?returningVoice(state,region.id)||c.quote:c.quote;
+  html=`<div class="guest-layout">${portrait(c,'guest-portrait')}<div><p class="quote">${String(panel==='conversation'&&conversation?conversation:spoken).split('\n\n').map(p=>`“${esc(p)}”`).join('<br><br>')}</p><p>${c.story}</p><p class="muted">Appreciates: ${c.preference}</p></div></div>`;
   html+=`<div class="actions">${present?btn('Take a moment to listen',`talk:${c.id}:0`):''}${present?btn('Share a comfortable silence',`talk:${c.id}:1`,false,true):''}${c.id==='elias'&&engine.todaysGuests(state).some(g=>g.id==='elias')?btn('Offer a room','guest:elias'):''}${c.id==='theo'&&state.flags.metTheo&&!state.flags.railwayOpen?btn('Repair the platform · $12 + 2 timber','platform'):''}</div>`;
   const memories=state.memories[c.id]||[];if(memories.length)html+=`<p class="note">What stays with them: ${memories.map(esc).join(' ')}</p>`;
   const related=allLiteraryRegions.find(r=>r.characterId===c.id);if(related&&(isJourney(state.place)||state.literary.progress[related.id]?.stage==='complete'))html+=`<div class="actions">${btn(`“${literaryStories[related.id].title}”`, `lit-open:${related.id}`)}</div>`;
@@ -227,19 +325,20 @@ function renderPanel(){
   heading(d.name,'AN OBJECT WITH A HISTORY');
   html=`${img(d.group,d.sprite,'ending-photo')}<p class="object-memory">${esc(obj.memory||d.story||'Some things become familiar simply by being here.').replace(/\n/g,'<br>')}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · Makes room for '+d.function:''}</p><div class="actions">${btn('Move this piece',`move:${obj.id}`,obj.fixed||!furnitureDefs[obj.type])}${btn('Put in storage',`store:${obj.id}`,obj.fixed||!furnitureDefs[obj.type],true)}</div>`;
  }else if(panel==='help'){
-  heading('A keeper’s guide','WELCOME TO MAPLEWOOD','Welcome to Maplewood. Take your time; there is room to begin again.');
-  html=`<div class="dialog-help-grid"><div><h3>Make yourself at home</h3><p>WASD / arrow keys to walk. Click the floor to find a path. Press E beside someone to talk. Space pauses time. Esc closes a page. J opens the journal; I your satchel; M the atlas; B furniture arrangement.</p></div><div><h3>Begin with a welcome</h3><p>Open Front Desk and find a room for Elias and Ruth. Cook in the Kitchen, then serve meals in the Dining Hall. Hotel room income arrives after a night’s rest.</p></div><div><h3>Every piece can move</h3><p>Press B to arrange. Click a piece, then click a clear space to put it down. Furniture storage has more pieces; the catalogue has new ones. Rugs sit beneath people, pictures belong to walls. Esc cancels a move.</p></div><div><h3>Bring something home</h3><p>Elias’s letter opens a mountain journey the morning after his stay. Meet Agnes, bring back the photograph, hang it on the lobby wall, then welcome Elias again. Theo in the garden opens another road.</p></div></div><p>Restore the library and record reading notes to open 34 journeys across 33 works. Each has three sources, fieldwork, a choice, later letters and returning guests. Bring recipes and independently placeable objects home.</p><p class="note">The game saves automatically in this browser. Export a save from Settings for a portable backup. No account, network or AI service is needed to play. Sound starts only when you choose it.</p><div class="actions">${btn('The house is waiting','close')}${btn('Read Evelyn’s letter','letter:welcome',false,true)}</div>`;
+  heading('Keeper’s guide','');
+  html=`<div class="keeper-guide"><div class="guide-motto">Make a little room for everyone.</div><div class="guide-control"><kbd>W A S D</kbd><span>Walk — or click the floor</span></div><div class="guide-control"><kbd>E</kbd><span>Talk · inspect · use</span></div><div class="guide-control"><kbd>B</kbd><span>Move furniture · make it yours</span></div><div class="guide-control"><kbd>J · I · M</kbd><span>Journal · bag · atlas</span></div><div class="guide-control"><kbd>Space</kbd><span>Pause</span></div><div class="guide-control"><kbd>Esc</kbd><span>Close · settings</span></div><div class="guide-start">${icon('key')}<span>Your first day?<br>Give Elias and Ruth a room. Make some tea.</span></div><div class="actions">${btn('Meet the guests','open:frontdesk')}${btn('Keep playing','close',false,true)}</div></div>`;
  }else if(panel==='settings'){
-  heading('A quiet moment','SAVE, REST & SETTINGS');
-  html=`<p>Your progress is saved automatically. Keep a portable copy if you are moving to another browser.</p><div class="actions">${btn('Save now','save')}${btn('Export save file','export')}${btn('Import save file','import',false,true)}</div><p class="save-state">${esc(saveWarning||'Automatic save and a previous-save backup are enabled.')}</p><label class="check-row"><input id="sound-setting" type="checkbox" ${state.settings.sound?'checked':''}>Quiet original ambient sound</label><label class="check-row"><input id="motion-setting" type="checkbox" ${state.settings.motion?'checked':''}>Gentle environmental animation</label><label class="check-row">Volume <input id="volume-setting" type="range" min="0" max="1" step=".05" value="${state.settings.volume}" aria-label="Sound volume"></label><div class="actions">${btn('Turn in for the night','open:sleep')}${btn('A keeper’s guide','open:help',false,true)}${btn('Begin a different story','open:newgame',false,true)}</div><p class="note">A Hotel for Strangers · Literary Edition<br>A modular, offline hospitality adventure. All illustrated pixels are AI-authored raster assets. Every piece of furniture has its own position and footprint.</p>`;
+  heading('Settings','');
+  html=`<div class="game-settings"><label class="setting-line"><span>Sound</span><input id="sound-setting" type="checkbox" ${state.settings.sound?'checked':''}></label><label class="setting-line"><span>Volume</span><input id="volume-setting" type="range" min="0" max="1" step=".05" value="${state.settings.volume}" aria-label="Sound volume"></label><label class="setting-line"><span>Ambient motion</span><input id="motion-setting" type="checkbox" ${state.settings.motion?'checked':''}></label><div class="save-actions">${btn('Save','save')}${btn('Save a copy','export')}${btn('Load a save','import',false,true)}</div><div class="save-state" role="status">${esc(saveWarning||'Your story saves automatically.')}</div><div class="settings-extras">${btn('End the day','open:sleep')}${btn('Keeper’s guide','open:help',false,true)}${btn('New story','open:newgame',false,true)}</div><div class="actions settings-back">${btn('Keep playing','close')}</div></div>`;
  }else if(panel==='newgame'){
-  heading('A different beginning','KEEP THE OLD KEY');html=`<p>Starting again replaces the hotel saved in this browser. Export your current story first if you want to keep it.</p><div class="actions">${btn('Export my current story','export')}${btn('Start a new hotel','newgame')}${btn('Keep this story','close',false,true)}</div>`;
+  heading('A different beginning','KEEP THE OLD KEY');html=`<p>Starting again replaces your current hotel. Save a copy if you’d like to keep it.</p><div class="actions">${btn('Save a copy','export')}${btn('Start a new hotel','newgame')}${btn('Keep this story','close',false,true)}</div>`;
  }
  body.innerHTML=html;
  // Icons inside recipe rows use the same isolated image assets as the satchel.
  $$('#dialog-body .row > img:not([class])').forEach(el=>el.className='row-icon');
 }
 function beginArrange(type=null,movingId=null){
+ cancelInteraction();
  if(isOutdoor(state.place))return toast('Furniture belongs inside the hotel. Return home to arrange it.',true);
  if(panel)closePanel();arrange={type,movingId};path=[];keys.clear();$('#game').classList.add('arranging');$('#walk-hint').hidden=true;$('#tasks').hidden=true;renderArrangeBar();renderWorld();renderHUD();
 }
@@ -249,20 +348,26 @@ function renderArrangeBar(){
  const d=arrange.type?objectDef(arrange.type):null;
  $('#arrange-bar').innerHTML=`<div><strong>${d?d.name:'Make this room your own'}</strong><small>${d?'Click a clear spot to place. Furniture snaps to half-tiles. Esc cancels.':'Click any piece to move it. Every object is independent.'}</small></div><div class="actions" style="margin:0">${arrange.movingId?btn('Store piece','arrange-store',false,true):''}${btn('Storage','storage')}${btn('Done','arrange-done')}</div>`;
 }
-function worldPoint(event){const r=$('#game').getBoundingClientRect();return {x:(event.clientX-r.left)/r.width*32,y:(event.clientY-r.top)/r.height*20};}
+function worldPoint(event){const r=$('#game').getBoundingClientRect();return {x:((event.clientX-r.left)/r.width*1600-camera.x)/camera.scale/TILE,y:((event.clientY-r.top)/r.height*1000-camera.y)/camera.scale/TILE};}
 function approach(x,y,callback){
- if(Math.hypot(state.player.x-x,state.player.y-y)<3.3){callback();return;}
+ const place=state.place,complete=()=>{if(state.place!==place||Math.hypot(state.player.x-x,state.player.y-y)>=3.4){releasePerson();return;}callback();};
+ if(Math.hypot(state.player.x-x,state.player.y-y)<3.3){complete();return;}
  const route=findInteractionPath(state.place,state.layouts,state.player,{x,y});
- if(route){path=route;pendingInteraction=callback;return;}
- toast('Walk a little closer. There may be furniture in the way.');
+ if(route){path=route;pendingInteraction=complete;return;}
+ releasePerson();toast('Walk a little closer. There may be furniture in the way.');
 }
 function objectInteract(id){
+ releasePerson();
  const obj=state.layouts[state.place].find(o=>o.id===id);if(!obj)return;
  if(arrange){if(obj.fixed||!furnitureDefs[obj.type])return toast('That belongs to the building. Other pieces can move.',true);arrange.type=obj.type;arrange.movingId=id;renderArrangeBar();renderWorld();return;}
  const d=objectDef(obj.type);
- approach(obj.x+d.w/2,obj.y+.3,()=>{
+ const point=obj.approach||{x:obj.x+d.w/2,y:obj.y+.3};
+ approach(point.x,point.y,()=>{
   const a=obj.action;
+  if(a==='rooms'&&Number.isInteger(obj.room)){const room=state.rooms[obj.room];if(room?.guest){show('rooms');toast('Please give the guest their privacy.');}else apply(engine.setPlace(state,'room'+obj.room));return;}
+  if(a==='sleeping-bear'){apply(engine.pet(state,'bear'));return;}
   if(a==='literary'||a==='literary-work'){readingRegion=state.place;show('literary');return;}
+  if(a==='literary-evidence'){const prop=routeEvidenceProps.find(p=>p.id===obj.id);if(!prop)return;readingRegion=prop.route;if(!state.literary.progress[prop.route])engine.beginLiteraryChapter(state,prop.route);inspectedEvidence=prop;show('evidence');return;}
   if(a==='literary-gather'){apply(engine.gatherLiteraryIngredient(state));return;}
   if(obj.type==='bookcase'&&state.place==='library'){show('bookshelf');return;}
   if(a==='lobby'){apply(engine.setPlace(state,'lobby'));return;}
@@ -280,30 +385,30 @@ function nearestInteraction(){
  const p=state.player,candidates=[];
  for(const [id,pos]of actorPositions)candidates.push({dist:Math.hypot(p.x-pos.x,p.y-pos.y),name:characters.find(c=>c.id===id).name,fn:()=>openPerson(id)});
  for(const o of state.layouts[state.place])if(o.action||o.type==='counter'){
-  const d=objectDef(o.type);candidates.push({dist:Math.hypot(p.x-o.x-d.w/2,p.y-o.y),name:d.name,fn:()=>objectInteract(o.id)});
+  const d=objectDef(o.type),point=o.approach||{x:o.x+d.w/2,y:o.y+.3};candidates.push({dist:Math.hypot(p.x-point.x,p.y-point.y),name:d.name,fn:()=>objectInteract(o.id)});
  }
- if(state.place==='lobby'){candidates.push({dist:Math.hypot(p.x-9,p.y-12.5),name:'Bram',fn:()=>apply(engine.pet(state,'bear'))});}
+ if(state.place==='lobby'){candidates.push({dist:Math.hypot(p.x-9,p.y-15.1),name:'Bram',fn:()=>apply(engine.pet(state,'bear'))});}
  candidates.sort((a,b)=>a.dist-b.dist);return candidates[0]?.dist<3.4?candidates[0]:null;
 }
 $('#world').addEventListener('click',event=>{
- if(panel)return;
+ if(!startupReady||panel)return;
  if(arrange?.type){
   const p=worldPoint(event),result=engine.placeFurniture(state,arrange.type,p.x-objectDef(arrange.type).w/2,p.y,arrange.movingId);
   if(apply(result)){arrange={type:null,movingId:null};ghost=null;renderArrangeBar();renderWorld();}return;
  }
  const obj=event.target.closest('[data-object]'),person=event.target.closest('[data-person]');
  if(obj){objectInteract(obj.dataset.object);return;}
- if(person){const id=person.dataset.person,pos=actorPositions.get(id);approach(pos.x,pos.y,()=>openPerson(id));return;}
+ if(person){releasePerson();const id=person.dataset.person,pos=actorPositions.get(id);if(!pos)return;director.reserve(id);reservedPerson=id;approach(pos.x,pos.y,()=>openPerson(id));return;}
  if(event.target.closest('[data-action]'))return;
  const p=worldPoint(event);
  if(arrange){if(!arrange.type)return toast('Select a piece of furniture first, or open Storage.');const result=engine.placeFurniture(state,arrange.type,p.x-objectDef(arrange.type).w/2,p.y,arrange.movingId);if(apply(result)){arrange={type:null,movingId:null};ghost=null;renderArrangeBar();renderWorld();}return;}
- path=findPath(state.place,state.layouts,state.player,p);pendingInteraction=null;
+ releasePerson();path=findPath(state.place,state.layouts,state.player,p);pendingInteraction=null;
  if(!path.length)toast('Choose a clear patch of floor.');
 });
 $('#world').addEventListener('pointermove',event=>{
- if(!arrange?.type)return;
+ if(!startupReady||!arrange?.type)return;
  const p=worldPoint(event),d=objectDef(arrange.type),x=Math.round((p.x-d.w/2)*2)/2,y=Math.round(p.y*2)/2;
- if(!ghost){ghost=document.createElement('img');ghost.className='object placement-ghost';ghost.src=`/assets/${d.group}/${d.sprite}.png`;$('#world').append(ghost);}
+ if(!ghost){ghost=document.createElement('img');ghost.className='object placement-ghost';ghost.src=assetPath(d.group,d.sprite);$('#world').append(ghost);}
  ghost.style.left=x*TILE+'px';ghost.style.top=(y-d.h)*TILE+'px';ghost.style.width=d.w*TILE+'px';ghost.style.height=d.h*TILE+'px';
  ghost.classList.toggle('valid',engine.canPlace(state,state.place,arrange.type,x,y,arrange.movingId).ok);ghost.classList.toggle('invalid',!engine.canPlace(state,state.place,arrange.type,x,y,arrange.movingId).ok);
 });
@@ -315,18 +420,25 @@ function navigate(dest){
  }else show(dest);
 }
 function openPerson(id){
+ if(!currentCharacters().some(c=>c.id===id)||!director.get(id)){releasePerson();toast('They have gone on with their day.');return;}
+ releasePerson();director.reserve(id);reservedPerson=id;
  const c=characters.find(c=>c.id===id);
- if(c?.route&&state.place===c.route){readingRegion=c.route;show('literary');return;}
+ if(c?.route&&!c.supporting&&state.place===c.route){readingRegion=c.route;show('literary');return;}
  selectedPerson=id;conversation='';show('person');
 }
-document.addEventListener('click',event=>{
+document.addEventListener('click',async event=>{
+ if(!startupReady)return;
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
  const [action,arg,arg2]=el.dataset.action.split(':');
  if(action==='lit-book'){readingRegion=arg;show('book');}
+ else if(action==='scene-private')apply(engine.requestPrivateConversation(state));
+ else if(action==='scene-invite')apply(engine.arrangeQuietVisit(state));
+ else if(action==='scene-wait')apply(engine.waitForQuietVisit(state));
  else if(action==='lit-open'){readingRegion=arg;show('literary');}
  else if(action==='lit-study')apply(engine.studyLiteraryRoute(state,arg));
  else if(action==='lit-begin')apply(engine.beginLiteraryChapter(state,arg));
- else if(action==='lit-evidence')apply(engine.readLiteraryEvidence(state,readingRegion,Number(arg)));
+ else if(action==='lit-evidence'){if(panel!=='evidence'||!inspectedEvidence||inspectedEvidence.route!==readingRegion||inspectedEvidence.index!==Number(arg))return;apply(engine.readLiteraryEvidence(state,readingRegion,Number(arg),inspectedEvidence.id));}
+ else if(action==='source-visit'){const prop=routeEvidenceProps.find(p=>p.route===readingRegion&&p.index===Number(arg));if(prop){closePanel();objectInteract(prop.id);}}
  else if(action==='lit-submit')apply(engine.solveLiteraryWork(state,readingRegion,workPayload(readingRegion,$('#dialog-body'))));
  else if(action==='lit-choice')apply(engine.chooseLiteraryEnding(state,readingRegion,arg));
  else if(action==='lit-practice')apply(engine.activateLiteraryPractice(state,arg));
@@ -364,6 +476,7 @@ document.addEventListener('click',event=>{
   else apply(engine.renovate(state));
  }
  else if(action==='arrange')beginArrange();
+ else if(action==='quickfurnish'){if(state.furnitureStock[arg]>0)beginArrange(arg);else{show('catalog');toast('Choose a piece for your hotel.');}}
  else if(action==='place')beginArrange(arg);
  else if(action==='move'){const obj=state.layouts[state.place].find(o=>o.id===arg);if(obj)beginArrange(obj.type,obj.id);}
  else if(action==='store'){if(apply(engine.storeFurniture(state,arg)))show('inventory');}
@@ -372,14 +485,15 @@ document.addEventListener('click',event=>{
  else if(action==='arrange-done')finishArrange();
  else if(action==='pause'){paused=!paused;keys.clear();renderHUD();toast(paused?'A moment to breathe. Time is paused.':'The day goes on.');}
  else if(action==='sleep'){engine.nextDay(state);rerender();show('morning');}
- else if(action==='save'){const saved=save();toast(saved?'Your hotel is saved.':saveWarning,!saved);}
+ else if(action==='save'){let saved=save();if(saved&&window.desktopHotel)saved=(await nativeSavePending)?.ok===true;toast(saved?'Your hotel is saved.':saveWarning,!saved);}
  else if(action==='export')exportSave();
  else if(action==='import')$('#import-file').click();
  else if(action==='sound'){toggleSound();renderHUD();}
- else if(action==='newgame'){state=engine.newGame();saveWarning='';paused=false;closePanel();rerender();toast('The key is under the flowerpot. Welcome home.');}
+ else if(action==='newgame'){nativeSaveBlocked=false;director.reset();state=engine.newGame();saveWarning='';paused=false;closePanel();rerender();toast('The key is under the flowerpot. Welcome home.');}
  else if(action==='interact')nearestInteraction()?.fn();
 });
 document.addEventListener('change',event=>{
+ if(!startupReady)return;
  if(event.target.id==='delegate'){state.travel.delegated=event.target.checked;save();renderPanel();}
  if(event.target.id==='motion-setting'){state.settings.motion=event.target.checked;renderHUD();save();}
  if(event.target.id==='sound-setting'){if(event.target.checked!==state.settings.sound)toggleSound();renderHUD();}
@@ -387,17 +501,22 @@ document.addEventListener('change',event=>{
 });
 function exportSave(){const blob=new Blob([engine.encodeSave(state)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`maplewood-day-${state.day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('A copy of your story has been exported.');}
 $('#import-file').addEventListener('change',async event=>{
+ if(!startupReady){event.target.value='';return;}
  const file=event.target.files[0];if(!file)return;
- try{if(file.size>3_000_000)throw new Error('File too large');const imported=engine.decodeSave(await file.text());state=imported;saveWarning='';paused=false;if(panel)closePanel();rerender();toast('Your story is safely home again.');}
+ try{if(file.size>3_000_000)throw new Error('File too large');const imported=engine.decodeSave(await file.text());nativeSaveBlocked=false;director.reset();state=imported;saveWarning='';paused=false;if(panel)closePanel();rerender();toast('Your story is safely home again.');}
  catch{toast('This file could not be read as a hotel save. Your current story is safe.',true);}finally{event.target.value='';}
 });
 const keyDirections={w:'north',ArrowUp:'north',s:'south',ArrowDown:'south',a:'west',ArrowLeft:'west',d:'east',ArrowRight:'east'};
 document.addEventListener('keydown',event=>{
+ if(!startupReady){
+  if(event.target.id==='startup-retry'&&['Enter',' '].includes(event.key))return;
+  event.preventDefault();if(event.key==='Tab')$('#startup-retry')?.focus({preventScroll:true});return;
+ }
  const key=event.key.length===1?event.key.toLowerCase():event.key;
  if(event.key==='Tab'&&panel){const focusable=$$('#dialog button:not(:disabled),#dialog input,#dialog select');if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}return;}
  if(event.key==='Escape'){event.preventDefault();if(panel)closePanel();else if(arrange){if(arrange.type){arrange={type:null,movingId:null};ghost?.remove();ghost=null;renderArrangeBar();renderWorld();}else finishArrange();}else show('settings');return;}
  if(panel||event.target.matches('input,select,textarea'))return;
- if(keyDirections[key]){event.preventDefault();if(!arrange&&!paused){keys.add(keyDirections[key]);path=[];pendingInteraction=null;}return;}
+ if(keyDirections[key]){event.preventDefault();if(!arrange&&!paused){releasePerson();keys.add(keyDirections[key]);path=[];pendingInteraction=null;}return;}
  if(event.repeat)return;
  if(key==='e'){event.preventDefault();nearestInteraction()?.fn();}
  else if(key===' '){event.preventDefault();paused=!paused;keys.clear();renderHUD();}
@@ -405,9 +524,9 @@ document.addEventListener('keydown',event=>{
  else if(/^[1-8]$/.test(key))show(['rooms','recipes','inventory','inventory','inventory','serve','letters','inventory'][Number(key)-1]);
 });
 document.addEventListener('keyup',event=>keys.delete(keyDirections[event.key.length===1?event.key.toLowerCase():event.key]));
-addEventListener('blur',()=>{keys.clear();path=[];save();});document.addEventListener('visibilitychange',()=>{keys.clear();if(document.hidden)save();});
-for(const el of $$('#touch-controls [data-dir]')){el.addEventListener('pointerdown',e=>{e.preventDefault();if(!panel&&!paused&&!arrange)keys.add(el.dataset.dir);el.setPointerCapture(e.pointerId);});el.addEventListener('pointerup',()=>keys.delete(el.dataset.dir));el.addEventListener('pointercancel',()=>keys.clear());}
-$('#modal-layer').addEventListener('click',event=>{if(event.target.id==='modal-layer')closePanel();});
+addEventListener('blur',()=>{if(!startupReady)return;cancelInteraction();save();});document.addEventListener('visibilitychange',()=>{if(startupReady&&document.hidden){cancelInteraction();save();}});
+for(const el of $$('#touch-controls [data-dir]')){el.addEventListener('pointerdown',e=>{e.preventDefault();if(!startupReady)return;if(!panel&&!paused&&!arrange){cancelInteraction();keys.add(el.dataset.dir);}el.setPointerCapture(e.pointerId);});el.addEventListener('pointerup',()=>keys.delete(el.dataset.dir));el.addEventListener('pointercancel',cancelInteraction);}
+$('#modal-layer').addEventListener('click',event=>{if(startupReady&&event.target.id==='modal-layer')closePanel();});
 let audioContext=null,audioMaster=null,audioTimer=null;
 const notes=[146.83,196,220,293.66,329.63,392,440,587.33];
 function tone(){
@@ -428,7 +547,8 @@ function toggleSound(){
 // Browsers require a deliberate gesture to start sound, even for a restored setting.
 state.settings.sound=false;
 function frame(now){
- const dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;
+ const dt=Math.max(0,Math.min((now-lastFrame)/1000,.05));lastFrame=now;
+ if(!startupReady){$('#context-hint').hidden=true;requestAnimationFrame(frame);return;}
  if(!panel&&!arrange&&!paused&&!document.hidden){
   let dx=0,dy=0;
   if(keys.has('north'))dy--;if(keys.has('south'))dy++;if(keys.has('west'))dx--;if(keys.has('east'))dx++;
@@ -441,23 +561,61 @@ function frame(now){
    state.player.direction=Math.abs(dx)>Math.abs(dy)?dx>0?'east':'west':dy>0?'south':'north';walkFrame+=dt*1000;
   }else if(pendingInteraction&&!path.length){const callback=pendingInteraction;pendingInteraction=null;callback();}
   clockAccumulator+=dt;autosaveAccumulator+=dt;
-  if(clockAccumulator>=1){const beforePlace=state.place,beforeDay=state.day,beforeDinner=state.minutes>=1080;engine.advance(state,clockAccumulator*.7);clockAccumulator=0;renderTime();if(beforePlace!==state.place){renderWorld();renderHUD();}else if(beforeDinner!==(state.minutes>=1080))renderWorld();if(state.day!==beforeDay){rerender();show('morning');}}
+  if(clockAccumulator>=1){const beforePlace=state.place,beforeDay=state.day;engine.advance(state,clockAccumulator*.7);clockAccumulator=0;renderTime();if(beforePlace!==state.place){renderWorld();renderHUD();}else if(currentCharacters().map(c=>c.id).sort().join('|')!==renderedPeople)renderWorld();if(state.day!==beforeDay){rerender();show('morning');}}
   if(autosaveAccumulator>15){autosaveAccumulator=0;save();}
   updatePlayer();
   const nearest=nearestInteraction();$('#context-hint').hidden=!nearest;if(nearest)$('#context-hint').innerHTML=`<span class="keycap">E</span>${esc(nearest.name)}`;
  }else $('#context-hint').hidden=true;
- requestAnimationFrame(frame);
+ updateActors(dt);requestAnimationFrame(frame);
 }
 renderWorld();renderHUD();requestAnimationFrame(frame);
 // Preload all playable rasters. No concept images are loaded by the renderer.
+let artCacheReady=false;
+let preloadRunning=false;
 async function preload(){
+ if(preloadRunning)return;preloadRunning=true;let ready=false;
+ const retry=$('#startup-retry');if(retry)retry.disabled=true;
+ $('#loading h2').textContent='Putting the kettle on…';
+ $('#loading p').innerHTML='Some people come to stay.<br>Some come to begin again.';
  try{
   const manifest=await fetch('/assets/manifest.json').then(r=>r.json());
-  await Promise.all(manifest.map(({path})=>new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src='/'+path;})));
-  if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.ready.then(async()=>{const cache=await caches.open('hotel-strangers-v5');await cache.addAll(manifest.map(m=>'/'+m.path).concat(['/assets/ui/wood.png','/assets/ui/paper.png','/assets/manifest.json']));}).catch(()=>{});}
- }catch{toast('Some artwork could not be preloaded. Reload to try again.',true);}
- finally{$('#loading').hidden=true;if(saveWarning)toast(saveWarning,true);}
+  await Promise.all([document.fonts.load('400 21px WildfireHand'),document.fonts.load('700 22px WildfireHand')]);await document.fonts.ready;
+  // Keep unchanged raster bytes in session-local URLs. Hidden CSS backgrounds
+  // otherwise revalidate when first shown, leaving a transient invisible menu.
+  await Promise.all([...['slot','paper','button','status','darkslot','event','notice'].map(id=>['ui-kit',id]),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>['ui-icons',id])].map(async([group,id])=>{
+   const source=assetPath(group,id);if(interfaceRasters.has(source))return;
+   const response=await fetch(source);if(!response.ok)throw new Error('Missing interface art');
+   const url=URL.createObjectURL(await response.blob());prepareRaster(url);
+   if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid interface art');}
+   interfaceRasters.set(source,url);document.documentElement.style.setProperty(`--art-${group}-${id}`,`url("${url}")`);
+  }));
+  const terrainResults=await Promise.allSettled(manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png').map(async m=>{
+   const source='/'+m.path;if(interfaceRasters.has(source))return;
+   const response=await fetch(source);if(!response.ok)throw new Error('Missing ground art');
+   const url=URL.createObjectURL(await response.blob());prepareRaster(url);
+   if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid ground art');}
+   interfaceRasters.set(source,url);
+  }));
+  if(terrainResults.some(r=>r.status==='rejected'))throw new Error('Ground art is not ready');
+  renderWorld();
+  const visibleIds=new Set(['keeper','bear',...director.snapshot().actors.map(a=>a.id)]);
+  const critical=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
+  for(const url of critical)prepareRaster(url);await Promise.all(critical.map(url=>preparedTasks.get(url)));
+  await Promise.all([...new Set([...document.images].map(image=>image.src))].map(src=>new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;})));
+  ready=true;
+  if('serviceWorker'in navigator&&!window.desktopHotel){
+   if(!navigator.onLine){const cache=await caches.open('hotel-strangers-v8');artCacheReady=(await Promise.all(manifest.map(m=>cache.match('/'+m.path)))).every(Boolean);}
+   else{await navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.ready.then(async()=>{const cache=await caches.open('hotel-strangers-v8');for(let i=0;i<manifest.length;i+=16)await Promise.all(manifest.slice(i,i+16).map(m=>cache.add('/'+m.path)));await cache.addAll(['/assets/ui/wood.png','/assets/ui/paper.png','/assets/manifest.json']);artCacheReady=true;}).catch(()=>{});}
+  }else if(window.desktopHotel)artCacheReady=true;
+ }catch{
+  if(!ready){
+   $('#loading h2').textContent='The ink needs a moment.';
+   $('#loading p').textContent='Some artwork could not load. Shall we try again?';
+   let button=$('#startup-retry');if(!button){button=document.createElement('button');button.id='startup-retry';button.textContent='Try again';button.addEventListener('click',()=>preload());$('#loading').append(button);}button.disabled=false;
+  }
+ }
+ finally{preloadRunning=false;startupReady=ready;$('#loading').hidden=ready;if(ready&&saveWarning)toast(saveWarning,true);}
 }
 preload();
 // Read-only diagnostic snapshot for QA and accessible inspection.
-Object.defineProperty(window,'hotel',{value:Object.freeze({snapshot:()=>engine.clone(state),get mode(){return {panel,paused,arrange:arrange?{...arrange}:null};}})});
+Object.defineProperty(window,'hotel',{value:Object.freeze({snapshot:()=>engine.clone(state),actors:()=>director.snapshot(),get camera(){return {...camera};},get artCacheReady(){return artCacheReady;},get mode(){return {panel,paused,arrange:arrange?{...arrange}:null};}})});

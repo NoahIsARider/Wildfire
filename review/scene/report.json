@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "NPCs change their own position without player input",
+    "Sleeping bear uses authored breathing frames",
+    "Unaccompanied dog moves independently",
+    "Keeper, clerk, dog and bear use separate approved-direction actor rasters",
+    "Explicit pause freezes actor simulation",
+    "Explicit pause freezes the bear animation",
+    "Switching focus cancels a distant conversation instead of opening it remotely",
+    "Switching focus releases the conversation target",
+    "Manual touch movement cancels the old approach callback",
+    "Manual touch movement releases the old target",
+    "Focusing a scene object cannot scroll the camera or floating HUD",
+    "Reduced motion stops ambient wandering and frame cycling",
+    "Reduced motion keeps the sleeping bear still",
+    "Settings remain in the viewport at 1280",
+    "Settings remain in the viewport at 900",
+    "No browser runtime errors in scene and interruption regression"
+  ],
+  "errors": []
+}

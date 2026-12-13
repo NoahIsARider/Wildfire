@@ -1,0 +1,427 @@
+{
+  "scenes": [
+    {
+      "place": "garden",
+      "width": 1600,
+      "patches": 49,
+      "waterCells": 9
+    },
+    {
+      "place": "garden",
+      "width": 900,
+      "patches": 49,
+      "waterCells": 9
+    },
+    {
+      "place": "mountains",
+      "width": 1600,
+      "patches": 32,
+      "waterCells": 60
+    },
+    {
+      "place": "mountains",
+      "width": 900,
+      "patches": 32,
+      "waterCells": 60
+    },
+    {
+      "place": "railway",
+      "width": 1600,
+      "patches": 30,
+      "waterCells": 60
+    },
+    {
+      "place": "railway",
+      "width": 900,
+      "patches": 30,
+      "waterCells": 60
+    },
+    {
+      "place": "vienna",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "vienna",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "maine",
+      "width": 1600,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "maine",
+      "width": 900,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "writers",
+      "width": 1600,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "writers",
+      "width": 900,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "cider",
+      "width": 1600,
+      "patches": 19,
+      "waterCells": 0
+    },
+    {
+      "place": "cider",
+      "width": 900,
+      "patches": 19,
+      "waterCells": 0
+    },
+    {
+      "place": "bells",
+      "width": 1600,
+      "patches": 26,
+      "waterCells": 0
+    },
+    {
+      "place": "bells",
+      "width": 900,
+      "patches": 26,
+      "waterCells": 0
+    },
+    {
+      "place": "west",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "west",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "eden",
+      "width": 1600,
+      "patches": 21,
+      "waterCells": 0
+    },
+    {
+      "place": "eden",
+      "width": 900,
+      "patches": 21,
+      "waterCells": 0
+    },
+    {
+      "place": "ranch",
+      "width": 1600,
+      "patches": 28,
+      "waterCells": 0
+    },
+    {
+      "place": "ranch",
+      "width": 900,
+      "patches": 28,
+      "waterCells": 0
+    },
+    {
+      "place": "harbor",
+      "width": 1600,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "harbor",
+      "width": 900,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "estate",
+      "width": 1600,
+      "patches": 27,
+      "waterCells": 0
+    },
+    {
+      "place": "estate",
+      "width": 900,
+      "patches": 27,
+      "waterCells": 0
+    },
+    {
+      "place": "motor",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "motor",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "desert",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "desert",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "concrete",
+      "width": 1600,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "concrete",
+      "width": 900,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "openroad",
+      "width": 1600,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "openroad",
+      "width": 900,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "university",
+      "width": 1600,
+      "patches": 9,
+      "waterCells": 0
+    },
+    {
+      "place": "university",
+      "width": 900,
+      "patches": 9,
+      "waterCells": 0
+    },
+    {
+      "place": "wilderness",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "wilderness",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "milltown",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "milltown",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "paris",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "paris",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "country",
+      "width": 1600,
+      "patches": 26,
+      "waterCells": 0
+    },
+    {
+      "place": "country",
+      "width": 900,
+      "patches": 26,
+      "waterCells": 0
+    },
+    {
+      "place": "manor",
+      "width": 1600,
+      "patches": 9,
+      "waterCells": 0
+    },
+    {
+      "place": "manor",
+      "width": 900,
+      "patches": 9,
+      "waterCells": 0
+    },
+    {
+      "place": "sanatorium",
+      "width": 1600,
+      "patches": 23,
+      "waterCells": 0
+    },
+    {
+      "place": "sanatorium",
+      "width": 900,
+      "patches": 23,
+      "waterCells": 0
+    },
+    {
+      "place": "venice",
+      "width": 1600,
+      "patches": 4,
+      "waterCells": 100
+    },
+    {
+      "place": "venice",
+      "width": 900,
+      "patches": 4,
+      "waterCells": 100
+    },
+    {
+      "place": "island",
+      "width": 1600,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "island",
+      "width": 900,
+      "patches": 19,
+      "waterCells": 100
+    },
+    {
+      "place": "caribbean",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 100
+    },
+    {
+      "place": "caribbean",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 100
+    },
+    {
+      "place": "festival",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "festival",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "manhattan",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "manhattan",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "newfoundland",
+      "width": 1600,
+      "patches": 20,
+      "waterCells": 100
+    },
+    {
+      "place": "newfoundland",
+      "width": 900,
+      "patches": 20,
+      "waterCells": 100
+    },
+    {
+      "place": "wyoming",
+      "width": 1600,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "wyoming",
+      "width": 900,
+      "patches": 22,
+      "waterCells": 0
+    },
+    {
+      "place": "ashenroad",
+      "width": 1600,
+      "patches": 23,
+      "waterCells": 0
+    },
+    {
+      "place": "ashenroad",
+      "width": 900,
+      "patches": 23,
+      "waterCells": 0
+    },
+    {
+      "place": "prague",
+      "width": 1600,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "prague",
+      "width": 900,
+      "patches": 6,
+      "waterCells": 0
+    },
+    {
+      "place": "lisbon",
+      "width": 1600,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "lisbon",
+      "width": 900,
+      "patches": 5,
+      "waterCells": 0
+    },
+    {
+      "place": "suffolk",
+      "width": 1600,
+      "patches": 20,
+      "waterCells": 100
+    },
+    {
+      "place": "suffolk",
+      "width": 900,
+      "patches": 20,
+      "waterCells": 100
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "method": "Actual browser getBoundingClientRect, inverse viewport/camera transform, logical water grid; complete image rectangle rather than alpha-only silhouette."
+}

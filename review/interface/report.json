@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Both handwritten weights are loaded before play at 1600",
+    "Settings fits 1600",
+    "First-open paper, checkboxes and slider use decoded session rasters at 1600",
+    "Close art is already decoded at 1600",
+    "Settings persist when the menu reopens at 1600",
+    "Guide separates pause and close/settings controls at 1600",
+    "Guide fits 1600",
+    "Guide return button is visible without scrolling at 1600 {\"button\":{\"x\":826.484375,\"y\":680.390625,\"width\":172.234375,\"height\":54.4375,\"top\":680.390625,\"right\":998.71875,\"bottom\":734.828125,\"left\":826.484375},\"body\":{\"x\":477,\"y\":310.953125,\"width\":646,\"height\":431.875,\"top\":310.953125,\"right\":1123,\"bottom\":742.828125,\"left\":477},\"rows\":[35,35,35,35,35,35]}",
+    "First-open and reopened menus need no further critical art fetch at 1600",
+    "Both handwritten weights are loaded before play at 900",
+    "Settings fits 900",
+    "First-open paper, checkboxes and slider use decoded session rasters at 900",
+    "Close art is already decoded at 900",
+    "Settings persist when the menu reopens at 900",
+    "Guide separates pause and close/settings controls at 900",
+    "Guide fits 900",
+    "Guide return button is visible without scrolling at 900 {\"button\":{\"x\":476.484375,\"y\":480.390625,\"width\":172.234375,\"height\":54.4375,\"top\":480.390625,\"right\":648.71875,\"bottom\":534.828125,\"left\":476.484375},\"body\":{\"x\":127,\"y\":110.953125,\"width\":646,\"height\":431.875,\"top\":110.953125,\"right\":773,\"bottom\":542.828125,\"left\":127},\"rows\":[35,35,35,35,35,35]}",
+    "First-open and reopened menus need no further critical art fetch at 900",
+    "No browser runtime errors"
+  ],
+  "errors": []
+}

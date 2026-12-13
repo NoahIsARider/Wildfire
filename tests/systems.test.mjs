@@ -4,12 +4,15 @@ import {readFile,access} from 'node:fs/promises';
 import * as e from '../src/engine.mjs';
 import {baseLayouts,canStand,findPath,findInteractionPath,objectDef} from '../src/maps.mjs';
 import {recipes,furnitureDefs} from '../src/content.mjs';
+import {assetPath,artFiles} from '../src/art.mjs';
 
 test('Every map object references independent generated sprites, not concept images',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../assets/manifest.json',import.meta.url)));
- assert.equal(manifest.length,256);
+ assert.ok(manifest.length>=256,'Legacy production assets remain available for saved games');
+ assert.equal(new Set(manifest.map(m=>m.path)).size,manifest.length,'No duplicate production paths');
+ for(const path of artFiles)assert.ok(manifest.some(m=>m.path===path&&m.operation==='crop-only'),'Every new asset retains crop-only provenance: '+path);
  await Promise.all(manifest.map(m=>access(new URL('../'+m.path,import.meta.url))));
- for(const objects of Object.values(baseLayouts))for(const o of objects){const d=objectDef(o.type);assert.ok(d,o.type);await access(new URL(`../assets/${d.group}/${d.sprite}.png`,import.meta.url));}
+ for(const objects of Object.values(baseLayouts))for(const o of objects){const d=objectDef(o.type);assert.ok(d,o.type);await access(new URL('..'+assetPath(d.group,d.sprite),import.meta.url));}
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8'),app=await readFile(new URL('../src/app.mjs',import.meta.url),'utf8');
  assert.doesNotMatch(app,/<canvas|<svg|createElement\(['"]canvas|documentation\/concepts/);
  assert.doesNotMatch(css,/linear-gradient|radial-gradient|clip-path/);
@@ -80,7 +83,7 @@ test('Railway restoration changes bridge collision and survives persistence',()=
 });
 test('Unrepaired bridge interaction can be reached from the riverbank without crossing water',()=>{
  const s=e.newGame(),target={x:23.75,y:13.3};
- const route=findInteractionPath('railway',s.layouts,{x:13,y:11},target);assert.ok(route?.length);for(const point of route)assert.ok(canStand('railway',s.layouts,point.x,point.y));assert.ok(Math.hypot(route.at(-1).x-target.x,route.at(-1).y-target.y)<=3.3);
+ const start=e.safePlayer('railway',s.layouts),route=findInteractionPath('railway',s.layouts,start,target);assert.ok(canStand('railway',s.layouts,start.x,start.y));assert.ok(route?.length);for(const point of route)assert.ok(canStand('railway',s.layouts,point.x,point.y));assert.ok(Math.hypot(route.at(-1).x-target.x,route.at(-1).y-target.y)<=3.3);
 });
 test('Complete mountain chapter: care, letter, journey, recipe, furniture display, return',()=>{
  const s=e.newGame();assert.ok(e.checkIn(s,'elias',0).ok);e.nextDay(s);assert.ok(s.flags.invitation);assert.ok(e.travel(s,'mountains').ok);assert.ok(e.talk(s,'agnes').ok);assert.ok(s.flags.mountainRecipe);assert.equal(s.inventory.photo,1);assert.equal(s.furnitureStock.photo,1);

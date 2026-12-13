@@ -1,0 +1,19 @@
+{
+  "before": {
+    "minutes": 980,
+    "loadingVisible": true,
+    "panel": null
+  },
+  "escaped": {
+    "minutes": 980,
+    "loadingVisible": true,
+    "panel": "settings",
+    "modalVisible": true
+  },
+  "after": {
+    "minutes": 981.4130899999959,
+    "loadingVisible": true,
+    "panel": null
+  },
+  "clockAdvancedWhileFailedLoading": true
+}

@@ -43,11 +43,12 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 
 ## Implemented scope
 
-- Ten basic hotel maps, a restorable library and 34 compact travel maps; 44 named characters and 40 guest entries.
+- Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
 - 40 cookable recipes, 66 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
-- 256 independently replaceable AI-authored raster assets. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
-- Four-direction player animation, static NPC poses with position changes, optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
+- 2,137 registered raster files, including 1,881 current crop-only AI assets and 256 retained legacy files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
+- Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
+- Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 
 Routes are compact original chapters, not full reconstructions of the referenced books. The project does not claim the commercial design’s 30–50 hours, complete seasons, free construction of the building, full NPC animation, a finished soundtrack album or native-platform packaging. AI sprites still need pixel-density and edge cleanup before a commercial art standard.
 

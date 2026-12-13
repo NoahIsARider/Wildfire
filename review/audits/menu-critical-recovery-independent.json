@@ -1,0 +1,52 @@
+{
+  "checks": [
+    "Critical paper failure keeps the coherent loading screen visible",
+    "Failed critical paper does not expose transparent dialog",
+    "Visible recovery message uses the intended short game text",
+    "Explicit retry requests the previously failed source again",
+    "Settings opens after critical artwork recovery",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/slot.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/paper.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/button.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/status.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/darkslot.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/event.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-kit/notice.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-icons/checkbox-off.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-icons/checkbox-on.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-icons/range-track.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-icons/range-thumb.png",
+    "Session raster bytes exactly match generated source: assets/v3/ui-icons/close.png",
+    "Recovered close icon is decoded before first dialog paint",
+    "No runtime errors during failed-start recovery"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "time": 1797125790579,
+      "blocked": true
+    },
+    {
+      "time": 1797125791683,
+      "blocked": false
+    },
+    {
+      "time": 1797125791720,
+      "blocked": false
+    }
+  ],
+  "hashes": {
+    "assets/v3/ui-kit/slot.png": "85148dd402aecc814aacdfde358f2d62581d5f5cb2849a1be588ba601131daf1",
+    "assets/v3/ui-kit/paper.png": "99ecda01b7c77a976a005764d2b799b848b1da707fe653ead15a286b0fc85543",
+    "assets/v3/ui-kit/button.png": "3067d892bf06aa43b01536b40f5c2d5343ad1110fcfa683516de8372d1fd3c3a",
+    "assets/v3/ui-kit/status.png": "4ff9d3a5fe05c721b5e8b185c033d54d7b589136d8eb49b60eb5674738a037e7",
+    "assets/v3/ui-kit/darkslot.png": "2afa4e2138bde414b7a51482d078398dbfe45dac2c7dca10f4552e20ed1f2de3",
+    "assets/v3/ui-kit/event.png": "29e01fcd136ba04777693f04844ec51b1fd8183e89ef7bce0a6f298ad15b08d5",
+    "assets/v3/ui-kit/notice.png": "782a9e1fee5a0c487d5d2e1cc5eddfed006430d705e0d30a815c6bda151314bf",
+    "assets/v3/ui-icons/checkbox-off.png": "1361fc8dcc51d08b05a62047ed83cd2641314ab55d37cfcf0692de9e5303f278",
+    "assets/v3/ui-icons/checkbox-on.png": "bcd4d87bb7ad6750ab3d38fa7ef4dff277c1fa20bbc70de3cbbaa765d3ccc0f5",
+    "assets/v3/ui-icons/range-track.png": "e7fbe7800f8fc45f545df00b6bcd3f2a4ea86f22cf1e43584c7840706bbaa4c8",
+    "assets/v3/ui-icons/range-thumb.png": "1feed82626b684d58c644cbbadf30ff3a31324d26bf32682b260839c29a7c6e5",
+    "assets/v3/ui-icons/close.png": "0a9bd13f23138536ee73657d8072cda7022e765df7236f14b74c9a154c05810e"
+  }
+}

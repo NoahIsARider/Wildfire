@@ -1,5 +1,8 @@
 import {allLiteraryRegions,literaryRegions} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
+import {supportingCast} from './region-voices.mjs';
+import {furnitureScaleHints} from './visual-scale.mjs';
+import {regionComposition} from './scene-composition.mjs';
 export const TILE=50, COLS=32, ROWS=20;
 export const characters = [
  {id:'clara',name:'Clara Whitmore',role:'The receptionist',place:'lobby',x:23,y:7.3,quote:'A room is a small promise. Clean sheets. A door that closes. Someone who remembers your name.',preference:'Thoughtful hospitality',story:'She stayed to help for a week. That was nine years ago.'},
@@ -9,8 +12,8 @@ export const characters = [
  {id:'ruth',name:'Ruth Bennett',role:'The resident writer',place:'lobby',x:14,y:14.8,quote:'I came here to write about somewhere else. Now I keep writing about the breakfast room.',preference:'A writing desk',story:'She is learning that a quiet life is not the same as an empty one.'},
  {id:'theo',name:'Theo Chen',role:'The carpenter',place:'garden',x:23,y:11,quote:'Wood remembers the way it grew. Work with that, and most repairs become a conversation.',preference:'Useful old things',story:'He once worked on the forest railway. He still keeps its timetable.'},
  {id:'june',name:'June Alder',role:'The botanist',place:'garden',x:12,y:8,quote:'A garden is full of departures. The nice thing is that most of them are also arrivals.',preference:'Wild herbs',story:'She knows which plants will grow beside a north-facing wall.'},
- {id:'ben',name:'Ben Holloway',role:'The stationmaster',place:'railway',x:11,y:9,quote:'A railway is a long agreement to meet somewhere. Even an abandoned one.',preference:'A repaired bridge',story:'He kept the station clock running long after the last scheduled train.'},
- {id:'agnes',name:'Agnes Vale',role:'The lodgekeeper',place:'mountains',x:11,y:9,quote:'People come up here to find silence. Then they spend the evening telling me things.',preference:'A warm meal',story:'She has kept a place at the table for a friend who stopped writing.'},
+ {id:'ben',name:'Ben Holloway',role:'The stationmaster',place:'railway',x:18.8,y:15,quote:'A railway is a long agreement to meet somewhere. Even an abandoned one.',preference:'A repaired bridge',story:'He kept the station clock running long after the last scheduled train.'},
+ {id:'agnes',name:'Agnes Vale',role:'The lodgekeeper',place:'mountains',x:18.8,y:15,quote:'People come up here to find silence. Then they spend the evening telling me things.',preference:'A warm meal',story:'She has kept a place at the table for a friend who stopped writing.'},
  {id:'leo',name:'Leo Marín',role:'The pianist',place:'dining',x:23,y:10,quote:'You can tell a great deal about a room by the way it listens.',preference:'An evening audience',story:'He carries his sheet music in a biscuit tin.'},
  {id:'nora',name:'Nora Das',role:'The postmistress',place:'garden',x:18,y:14,quote:'Some letters take years to write and two days to arrive.',preference:'Letters answered',story:'She knows everybody by their handwriting.'},
  {id:'amos',name:'Amos Reed',role:'The orchard keeper',place:'garden',x:26,y:8,quote:'The good apples do not all look alike. You learn that if you keep an orchard long enough.',preference:'A shared harvest',story:'His delivery truck always has room for a passenger.'}
@@ -67,10 +70,10 @@ export const furnitureDefs = {
  fireplace:{name:'Stone hearth',group:'furniture',sprite:'fireplace',w:3.7,h:4,depth:1.2,price:65,comfort:1,warmth:4,story:'The first fire your grandfather lit still feels present.'},
  window:{name:'Autumn window',group:'furniture',sprite:'window',w:2.5,h:3.1,depth:0,price:22,wall:true,story:'The maple outside is older than the hotel.'},
  bookcase:{name:'Family bookcase',group:'furniture',sprite:'bookcase',w:2.8,h:3.4,depth:.65,price:28,comfort:1,warmth:0,function:'reading',story:'A few books still have railway tickets between the pages.'},
- sofa:{name:'Sage linen sofa',group:'furniture',sprite:'sofa',w:3.4,h:2.4,depth:1.3,price:32,comfort:3,warmth:1,story:'Faded in exactly the places people like to sit.'},
- armchair:{name:'Burgundy armchair',group:'furniture',sprite:'armchair',w:1.9,h:2.3,depth:1.1,price:18,comfort:2,warmth:1,story:'Arthur says it is the best chair in New Hampshire.'},
+ sofa:{name:'Rust linen sofa',group:'furniture',sprite:'sofa',w:3.4,h:2.4,depth:1.3,price:32,comfort:3,warmth:1,story:'Faded in exactly the places people like to sit.'},
+ armchair:{name:'Cream reading chair',group:'furniture',sprite:'armchair',w:1.9,h:2.3,depth:1.1,price:18,comfort:2,warmth:1,story:'Arthur says it is the best chair in New Hampshire.'},
  bed:{name:'Maplewood bed',group:'furniture',sprite:'bed',w:3,h:3.6,depth:2.1,price:35,comfort:3,warmth:2,story:'Made locally, mended locally, slept in by the world.'},
- door:{name:'Old oak door',group:'furniture',sprite:'door',w:1.6,h:3.1,depth:0,price:20,wall:true,story:'The brass has been polished by generations of hands.'},
+ door:{name:'Old oak door',group:'furniture',sprite:'door',w:2.1,h:3.8,depth:0,price:20,wall:true,story:'The brass has been polished by generations of hands.'},
  diningtable:{name:'Supper table',group:'furniture',sprite:'diningtable',w:3,h:2.8,depth:1.5,price:24,comfort:1,warmth:0,function:'dining',story:'There is always room for another place setting.'},
  stove:{name:'Cast iron range',group:'furniture',sprite:'stove',w:3.1,h:3.5,depth:1.3,price:40,comfort:0,warmth:2,function:'cooking',story:'Mabel knows which side runs hot.'},
  pantry:{name:'Pantry cupboard',group:'furniture',sprite:'pantry',w:2.7,h:3.3,depth:.8,price:25,function:'storage',story:'Apricot preserves on the highest shelf.'},
@@ -109,12 +112,12 @@ export const stock = [
 for(const [i,r] of literaryRegions.entries()){
  const story=literaryStories[r.id];
  itemDefs[r.ingredientId]={name:r.ingredient,icon:['maine','harbor','caribbean','newfoundland'].includes(r.id)?'soup':['cider','eden','motor','estate'].includes(r.id)?'apple':'herbs',description:`From ${r.zh}. ${r.host} taught you this recipe; see “${story.title}”.`};
- itemDefs[r.recipeId]={name:r.recipe,icon:r.id==='lisbon'?'tea':'soup',description:`In ${r.zh} recipe; cook and serve it by the portion at the hotel.`};
+ itemDefs[r.recipeId]={name:r.recipe,icon:r.id==='lisbon'?'tea':'soup',description:`A recipe learned in ${r.zh}. Cook and serve it by the portion at the hotel.`};
  recipes.push({id:r.recipeId,name:r.recipe,origin:`${r.host} · ${r.name}`,ingredients:{[r.ingredientId]:1,[['flour','potato','milk'][i%3]]:1},portions:3,price:6+i%4,minutes:20+i%3*5,unlock:`recipe_${r.id}`});
  const w=['university','milltown','paris','country','lisbon'].includes(r.id)?3.1:['wilderness','manhattan'].includes(r.id)?1.3:2.3;
  const h=['vienna','maine','sanatorium'].includes(r.id)?2.8:['university','milltown','paris','lisbon'].includes(r.id)?2.5:2.2;
- furnitureDefs[r.furnitureId]={name:r.souvenir,group:r.keepsakeGroup,sprite:r.sprite,w,h,depth:['estate','motor','manhattan','wilderness','prague'].includes(r.id)?.45:1,comfort:['vienna','maine','country','sanatorium'].includes(r.id)?3:1,warmth:['west','ashenroad'].includes(r.id)?3:1,function:['writers','university','paris','lisbon'].includes(r.id)?'writing':['openroad','festival'].includes(r.id)?'music':'memory',price:0,unique:true,unlock:`completed_${r.id}`,story:`“${story.title}”\nFrom ${r.host}’s ${r.souvenir}. ${r.practice}.`};
- characters.push({id:`reader_${r.id}`,name:r.host,role:r.role,place:r.id,route:r.id,x:r.layout[2],y:r.layout[3],portraitGroup:'literary-npcs',sprite:r.portrait,quote:story.arrival.split('\n\n').at(-1),preference:r.practice,story:`${r.zh} · “${story.title}”`});
+ furnitureDefs[r.furnitureId]={name:r.souvenir,group:r.keepsakeGroup,sprite:r.sprite,w,h,depth:['estate','motor','manhattan','wilderness','prague'].includes(r.id)?.45:1,comfort:['vienna','maine','country','sanatorium'].includes(r.id)?3:1,warmth:['west','ashenroad'].includes(r.id)?3:1,function:['writers','university','paris','lisbon'].includes(r.id)?'writing':['openroad','festival'].includes(r.id)?'music':'memory',price:0,unique:true,unlock:`completed_${r.id}`,story:`“${story.title}”\nBrought home after your encounter with ${r.host}. ${r.practice}.`};
+ characters.push({id:`reader_${r.id}`,name:r.host,role:r.role,place:r.id,route:r.id,x:24.1,y:12.1,portraitGroup:'literary-npcs',sprite:r.portrait,quote:story.arrival.split('\n\n').at(-1),preference:r.practice,story:`${r.zh} · “${story.title}”`});
  destinations.push({id:r.id,name:r.name,zh:r.zh,subtitle:story.title,transport:r.transport,fare:r.fare,unlock:r.unlock,hint:'Restore the library, then open this route’s reading notes.',reward:`${r.recipe} · ${r.souvenir}`,literature:`${r.reference.title} · ${r.reference.author}`,literary:true,section:r.section});
 }
 for(const r of allLiteraryRegions){
@@ -122,4 +125,18 @@ for(const r of allLiteraryRegions){
  r.characterId=characterId;
  guestPool.push({id:characterId,name:r.host,preference:['quiet','writing','garden','warm'][allLiteraryRegions.indexOf(r)%4],label:r.practice,budget:18,nights:2,sprite:legacy?characterId:r.portrait,portraitGroup:legacy?'npcs':'literary-npcs',region:r.id,words:'I wondered where you had put the thing you brought home.'});
  letters[`literary_letter_${r.id}`]={title:`${r.zh} letter: ${literaryStories[r.id].title}`,from:r.id==='ranch'?'Amos (forwarded by Caleb Moss)':r.host,text:'',region:r.id};
+}
+for(const guest of guestPool.filter(g=>!g.region&&!characters.some(c=>c.id===g.id)))characters.push({id:guest.id,name:guest.name,role:'A hotel guest',place:'guest-rooms',x:19,y:12.5,sprite:guest.sprite,quote:guest.words,story:'',preference:guest.label,hotelGuest:true});
+characters.push(...supportingCast.map(c=>({...c,sprite:'guest0'})));
+
+// Raster aspect ratios and physical collision depths are separate quantities.
+// A quill above a desk or a tabletop bell must not gain a person-sized footprint.
+const calibratedDepth={coffeetable:.65,stool:.45,painting:0,clock:.5,flowers:0,luggage:.4,keyrack:0,oillamp:.15,breakfast:0,sconce:0,plantstand:.45,umbrellas:.35,diningchair:.6,piano:1.1,sidetable:.45,windowbench:.65,counter:1.1,fireplace:1.1,window:0,bookcase:.55,sofa:1.1,armchair:.8,bed:1.8,door:0,diningtable:1.1,stove:1,pantry:.65,fern:.45,rug:0,braidedrug:0,desk:.9,lamp:.15,chair:.85,photo:0,
+ lit_vienna:.55,lit_maine:.75,lit_writers:.15,lit_cider:.65,lit_bells:0,lit_west:.15,lit_eden:.7,lit_ranch:0,lit_harbor:.35,lit_estate:.15,lit_motor:.15,lit_desert:.15,lit_concrete:.2,lit_openroad:.3,lit_university:.65,lit_wilderness:0,lit_milltown:1.1,lit_paris:.9,lit_country:.7,lit_manor:0,lit_sanatorium:1,lit_venice:0,lit_island:.55,lit_caribbean:.15,lit_festival:.3,lit_manhattan:0,lit_newfoundland:.8,lit_wyoming:0,lit_ashenroad:.4,lit_prague:0,lit_lisbon:.7,lit_suffolk:0};
+for(const [type,hint]of Object.entries(furnitureScaleHints))Object.assign(furnitureDefs[type],{w:hint.targetW,h:hint.targetH,depth:calibratedDepth[type]});
+const supportingIndexes={};
+for(const c of characters){
+ const composition=regionComposition(c.place);if(!composition)continue;
+ if(c.supporting){const index=supportingIndexes[c.place]||0;supportingIndexes[c.place]=index+1;const anchor=composition.supportingAnchors[index]||{x:17.4+(index-2)*1.5,y:14.8};Object.assign(c,anchor);if(c.id==='lit_ranch_amos')Object.assign(c,{x:9,y:14.7});}
+ else if(c.id==='agnes'||c.id==='ben'||c.id.startsWith('reader_'))Object.assign(c,composition.host);
 }

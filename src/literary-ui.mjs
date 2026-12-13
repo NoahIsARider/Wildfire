@@ -3,8 +3,10 @@ import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 import {destinations,furnitureDefs} from './content.mjs';
 import {letterFor} from './engine.mjs';
+import {assetPath} from './art.mjs';
+import {routeEvidenceProps} from './region-voices.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const image=(group,id,cls='')=>`<img class="${cls}" src="/assets/${group}/${id}.png" alt="">`;
+const image=(group,id,cls='')=>`<img class="${cls}" src="${assetPath(group,id)}" alt="">`;
 const button=(text,action,disabled=false,secondary=false)=>`<button class="small-button${secondary?' secondary':''}" data-action="${action}" ${disabled?'disabled':''}>${esc(text)}</button>`;
 const prose=(text,cls='literary-prose')=>String(text||'').split('\n\n').map(p=>`<p class="${cls}">${esc(p)}</p>`).join('');
 export const workDrafts={};
@@ -83,7 +85,7 @@ export function literaturePanel(type,s,id){
  if(!p){
   html+=prose(story.arrival)+`<div class="actions">${button('Begin the encounter',`lit-begin:${r.id}`,s.place!==r.id)}${button('Check the source and adaptation first',`lit-book:${r.id}`,false,true)}</div><p class="note">Hear an account, then read three sources. Fieldwork has checkable conditions; the final choices leave different consequences without a goodness score deciding for you.</p>`;
  }else if(p.stage==='active'){
-  html+=`<details class="arrival-recap"><summary>Read the arrival again</summary>${prose(story.arrival)}</details><div class="literary-evidence">${story.evidence.map((e,i)=>`<article><div class="evidence-heading"><small>Source ${i+1} / ${story.evidence.length}</small><h3>${esc(e.title)}</h3></div>${p.read.includes(i)?prose(e.text):button('Read and note the source',`lit-evidence:${i}`,s.place!==r.id)}</article>`).join('')}</div>`;
+  html+=`<details class="arrival-recap"><summary>Read the arrival again</summary>${prose(story.arrival)}</details><div class="literary-evidence">${story.evidence.map((e,i)=>{const prop=routeEvidenceProps.find(p=>p.route===r.id&&p.index===i);return `<article><div class="evidence-heading"><small>Source ${i+1} / ${story.evidence.length}</small><h3>${esc(e.title)}</h3></div>${p.read.includes(i)?prose(e.text):`<p>${esc(prop.name)}</p>`+button('Find this source in the scene',`source-visit:${i}`,s.place!==r.id)}</article>`;}).join('')}</div>`;
   if(p.work){
    html+=`<div class="work-record"><small>Your preserved fieldwork</small><p>${esc(p.work.record).replace(/\n/g,'<br>')}</p></div>${prose(story.dilemma)}<div class="literary-endings">${story.choices.map(c=>button(c.label,`lit-choice:${c.id}`,s.place!==r.id)).join('')}</div>`;
    if(r.id==='railway'&&!s.flags.bridge)html+=`<p class="note">The bridge still needs repair. A written record cannot replace access. Repair requires 4 timber.</p>${button('Repair the bridge · 4 timber','lit-bridge')}`;

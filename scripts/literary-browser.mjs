@@ -18,7 +18,7 @@ async function action(id){
  if(await page.locator('#modal-layer').isVisible()){
   const inside=page.locator('#dialog '+selector).filter({visible:true});
   if(await inside.count())return inside.first().click();
-  if(id.startsWith('open:')||id.startsWith('nav:'))await page.locator('#dialog [data-action="close"]').click();
+  if(id.startsWith('open:')||id.startsWith('nav:'))await page.locator('#dialog-header .close').click();
  }
  const target=page.locator(selector).filter({visible:true});
  if(!await target.count()&&id.startsWith('open:'))return page.locator(`[data-action="nav:${id.slice(5)}"]`).first().click();
@@ -41,7 +41,12 @@ try{
   await atlas(r);await action('lit-book:'+r.id);await action('lit-study:'+r.id);await atlas(r);await action('travel:'+r.id);
   assert.equal((await snapshot()).place,r.id,r.id+' travel');await shot(`${String(index+1).padStart(2,'0')}-${r.id}-world`);
   await atlas(r);await action('lit-open:'+r.id);await action('lit-begin:'+r.id);
-  for(let i=0;i<3;i++)await action('lit-evidence:'+i);
+  for(let i=0;i<3;i++){
+   await action('source-visit:'+i);
+   await page.getByRole('heading',{name:literaryStories[r.id].evidence[i].title,exact:true}).waitFor({state:'visible',timeout:30000});
+   await action('lit-evidence:'+i);await close();
+   await atlas(r);await action('lit-open:'+r.id);
+  }
   const w=literaryStories[r.id].work;
   if(w.kind==='allocate')for(let i=0;i<w.solution.length;i++)await page.locator(`[data-allocation="${i}"]`).fill(String(w.solution[i]));
   else if(w.kind==='pair')for(let i=0;i<w.answer.length;i++)await page.locator(`[data-pair="${i}"]`).selectOption(String(w.answer[i]));

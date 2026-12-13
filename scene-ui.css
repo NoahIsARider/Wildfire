@@ -1,0 +1,42 @@
+/* Layout and interaction only. All illustrated borders and game art are AI rasters. */
+:root{--ink:#302b23;--cream:#eee2c5;background:#292922;color:var(--ink);font-family:Georgia,'Palatino Linotype',serif}
+#game{background:#b9aa8a;overflow:clip}#world{transform-origin:0 0;overflow:visible}
+#sidebar{inset:auto auto 24px 24px;width:auto;height:auto;padding:0;border:0;background:none}
+.hotel-sign,.sidebar-bottom{display:none}
+#navigation{flex-direction:row;gap:5px}#navigation button,#navigation button.active{width:58px;height:58px;padding:9px;position:relative;justify-content:center;border:5px solid transparent;border-image:url('/assets/v3/ui-kit/button.png') 22 fill / 5px;background:none;color:var(--ink)}
+#navigation button img{width:32px;height:32px}#navigation button span{display:none;position:absolute;bottom:64px;left:0;white-space:nowrap;padding:8px 14px;background:url('/assets/v3/ui-kit/paper.png') center/100% 100%;font-size:18px}
+#navigation button:hover span,#navigation button:focus-visible span{display:block}
+#date-panel,#money-panel,#business-strip{background:none;border:6px solid transparent;border-image:url('/assets/v3/ui-kit/status.png') 24 fill / 6px;color:var(--ink);min-height:0;height:58px;padding:8px 17px;top:22px;z-index:700}
+#date-panel{left:24px;right:auto;width:310px;display:flex;align-items:center;justify-content:center;gap:10px}
+#date-panel .date{font-size:21px;white-space:nowrap}#date-panel .time{font-size:21px;margin:0;white-space:nowrap}#date-panel .weather{display:none}
+#money-panel{right:266px;width:160px;justify-content:center}#money-panel small{display:none}#money-panel span{font-size:25px}
+#business-strip{left:auto;right:24px;width:228px;bottom:auto;display:block}
+#business-strip>button{border:0;background:none;padding:0;min-width:0;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;gap:9px;color:var(--ink)}
+#business-strip>button:not(:first-child),#business-strip small,#business-strip .business-detail{display:none}
+#business-strip strong,#business-strip strong span{font-size:23px;font-weight:normal;color:var(--ink)}#business-strip strong:after{content:' rooms'}
+#top-tools{right:26px;top:92px;gap:7px}#top-tools button{color:var(--ink);font-size:14px;border-image-source:url('/assets/v3/ui-kit/button.png')}
+#location-tag{left:27px;top:92px;min-width:0;padding:7px 13px;background:none;border:0;color:#3d382a;text-align:left}#location-tag strong{font-size:18px}#location-tag small{display:none}
+#tasks{display:none}#walk-hint{display:none}
+#inventory-bar{left:auto;right:24px;bottom:24px;height:78px;width:auto;padding:8px 11px;gap:5px;background:none;border:6px solid transparent;border-image:url('/assets/v3/ui-kit/darkslot.png') 24 fill / 6px}
+#inventory-bar .slot{width:42px;height:48px;padding:5px;background:none;border:0;border-image:none}#inventory-bar .slot-key{font-size:10px;left:0;top:0;color:#ddd0b4}#inventory-bar .count{color:#eadcbc;font-size:11px}
+#inventory-bar .satchel-label{display:none}#inventory-bar .bag-button{margin:0 0 0 7px;padding:4px 8px;border:0;border-left:1px solid #a59676;background:none;color:#eadcbc;font-size:14px}#inventory-bar .bag-button img{width:30px;height:30px}#inventory-bar .bag-button kbd{display:none}
+.furnish-label{position:absolute;bottom:72px;left:-4px;padding:9px 18px;background:url('/assets/v3/ui-kit/button.png') center/100% 100%;border:0;color:var(--ink);font-size:20px}.furnish-label kbd{display:none}
+#inventory-bar .slot{width:66px;height:54px}#inventory-bar .slot img{max-width:100%;max-height:100%}
+#context-hint{left:50%;bottom:115px;transform:translateX(-50%);background:url('/assets/v3/ui-kit/paper.png') center/100% 100%;padding:10px 22px;color:var(--ink)}
+#scene-actions{position:absolute;left:26px;bottom:100px;z-index:700;display:flex;flex-direction:row;gap:7px}
+#scene-actions button{width:auto;height:38px;padding:7px 13px;background:url('/assets/v3/ui-kit/button.png') center/100% 100%;border:0;color:var(--ink);font-size:16px}
+#arrange-bar{left:50%;bottom:118px;width:760px;transform:translateX(-50%);padding:15px 22px;border:6px solid transparent;border-image:url('/assets/v3/ui-kit/paper.png') 24 fill / 6px;background:none;color:var(--ink)}
+#dialog{border:8px solid transparent;border-image:url('/assets/v3/ui-kit/slot.png') 22 fill / 8px;background:none;color:var(--ink)}
+.small-button,.button,.tabs button.active{border-image-source:url('/assets/v3/ui-kit/button.png');color:var(--ink)}
+.actor{width:80px;height:140px}#player{width:80px;height:140px}#player img{object-fit:contain}.animal{width:95px;height:70px}.bear{width:184px;height:108px}.bear .breathe{animation:none}
+.actor-name,.actor .talk-mark,.object:hover:after{background-image:url('/assets/v3/ui-kit/paper.png')}
+.hearth{animation:none}
+.ground-base,.ground-water,.ground-rail,.ground-bank,.ground-decal{pointer-events:none;z-index:0}
+.ground-water,.ground-bank,.ground-decal{position:absolute}
+.ground-water{width:50px;height:50px}
+.ground-decal{object-fit:contain;transform-origin:center}
+.evidence-art{display:block;width:130px;height:120px;object-fit:contain;float:left;margin:0 22px 12px 0;image-rendering:pixelated}
+#dialog-body p,.row p,.card p{color:#544d3e!important;font-size:16px!important;line-height:1.65!important}#dialog-body .note,#dialog-body .muted{color:#675f4f!important;font-size:15px!important}
+#dialog-title,.row h3,.card h3{color:#34382a}.letter-content,.literary-prose{color:#39362d!important}
+.room-label{position:absolute;top:14%;left:50%;transform:translateX(-50%);font:bold 17px Georgia,serif;color:#30291c;background:url('/assets/v3/ui-kit/status.png') center/100% 100%;padding:5px 12px;pointer-events:none}
+#location-tag{height:auto;color:#302b23;background:url('/assets/v3/ui-kit/status.png') center/100% 100%;padding:9px 17px}

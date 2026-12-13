@@ -1,0 +1,52 @@
+@font-face{font-family:WildfireHand;src:url('/assets/fonts/Kalam-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:WildfireHand;src:url('/assets/fonts/Kalam-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+/* One handwritten family. Interface emphasis comes from grouping and ink weight. */
+#dialog{border-image-source:var(--art-ui-kit-slot,url('/assets/v3/ui-kit/slot.png'))}
+.setting-line input[type=checkbox]{background-image:var(--art-ui-icons-checkbox-off,url('/assets/v3/ui-icons/checkbox-off.png'))!important}
+.setting-line input[type=checkbox]:checked{background-image:var(--art-ui-icons-checkbox-on,url('/assets/v3/ui-icons/checkbox-on.png'))!important}
+.setting-line input[type=range]::-webkit-slider-runnable-track{background-image:var(--art-ui-icons-range-track,url('/assets/v3/ui-icons/range-track.png'))!important}
+.setting-line input[type=range]::-webkit-slider-thumb{background-image:var(--art-ui-icons-range-thumb,url('/assets/v3/ui-icons/range-thumb.png'))!important}
+.setting-line input[type=range]::-moz-range-track{background-image:var(--art-ui-icons-range-track,url('/assets/v3/ui-icons/range-track.png'))!important}
+.setting-line input[type=range]::-moz-range-thumb{background-image:var(--art-ui-icons-range-thumb,url('/assets/v3/ui-icons/range-thumb.png'))!important}
+:root,body,button,input,select,textarea,kbd{font-family:WildfireHand,'Segoe Print',cursive;font-weight:700}
+#startup-retry{font-family:inherit;font-weight:700;font-size:24px;color:#f3dfb8;border:2px solid currentColor;background:none;padding:10px 27px}
+#game,#dialog,#toast{font-family:WildfireHand,'Segoe Print',cursive}
+#dialog-title{font-family:inherit;font-size:29px;font-weight:700;line-height:1.2;color:#302b23}
+#dialog-header .kicker{display:none}#dialog-header .sub{font-size:18px;line-height:1.35;color:#514a3c;margin:9px 0 0;font-weight:700}
+#dialog-header{padding:2px 5px 17px}#dialog-header .close{font-family:inherit;font-size:28px;font-weight:700;top:-5px}
+#dialog-body,#dialog-body p,.row p,.card p,.note,.check-row,.save-state{font-family:inherit!important;font-size:19px!important;font-weight:700;line-height:1.45!important;letter-spacing:0;color:#403b30!important}
+#dialog h3,.card h3,.row h3,.destination h3,.literary-reference h3,.literary-work h3,.evidence-heading h3,.chosen-heading{font-family:inherit;font-size:23px;font-weight:700;line-height:1.3;letter-spacing:0}
+.small-button,.button,.tabs button,.literary-endings .small-button,.check-row{font-family:inherit;font-size:19px;font-weight:700;letter-spacing:0}
+.literary-prose,.letter-content,.object-memory{font-family:WildfireHand,'Segoe Print',cursive!important;font-size:21px!important;line-height:1.55!important;font-weight:400!important;font-style:normal;letter-spacing:0}
+#dialog-body .quote{font-family:inherit;font-size:22px!important;font-weight:700;font-style:normal;line-height:1.5!important}
+.literary-reference .literary-prose{font-family:inherit!important;font-size:20px!important;line-height:1.55!important;color:#403b30!important}
+.work-record small,.evidence-heading small,.literary-byline,.literary-byline span,.literary-bookline,.route-en,.row h3 small,.room-status{font-family:inherit;font-size:17px!important;letter-spacing:0;color:#5e5647;font-weight:700}
+#dialog[data-panel=settings]{width:min(650px,calc(100vw - 28px));padding:25px 29px}
+#dialog[data-panel=help]{width:min(720px,calc(100vw - 28px));padding:25px 29px}
+.game-settings{padding:0 5px}.setting-line{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:53px;font-size:23px;border-bottom:1px solid #50463228}
+.setting-line input[type=checkbox]{width:24px;height:24px;accent-color:#536348;cursor:pointer}.setting-line input[type=range]{width:210px;accent-color:#536348}
+.setting-line input[type=checkbox]{appearance:none;width:30px;height:30px;border:0;background:url('/assets/v3/ui-icons/checkbox-off.png') center/contain no-repeat}.setting-line input[type=checkbox]:checked{background-image:url('/assets/v3/ui-icons/checkbox-on.png')}
+.setting-line input[type=range]{appearance:none;height:29px;background:none;cursor:pointer}
+.setting-line input[type=range]::-webkit-slider-runnable-track{height:12px;background:url('/assets/v3/ui-icons/range-track.png') center/100% 100% no-repeat;border:0}
+.setting-line input[type=range]::-webkit-slider-thumb{appearance:none;width:27px;height:27px;margin-top:-8px;background:url('/assets/v3/ui-icons/range-thumb.png') center/contain no-repeat;border:0}
+.setting-line input[type=range]::-moz-range-track{height:12px;background:url('/assets/v3/ui-icons/range-track.png') center/100% 100% no-repeat;border:0}
+.setting-line input[type=range]::-moz-range-thumb{width:27px;height:27px;background:url('/assets/v3/ui-icons/range-thumb.png') center/contain no-repeat;border:0}
+#dialog-header .close{width:35px;height:35px;padding:5px}#dialog-header .close img{width:100%;height:100%;object-fit:contain}
+.hud-symbol{width:27px;height:27px;object-fit:contain;flex-shrink:0}#money-panel{gap:7px;padding-left:10px;padding-right:10px}#date-panel{width:340px;gap:8px}#date-panel .date,#date-panel .time{font-size:22px}
+.save-actions{display:flex;gap:12px;margin:23px 0 10px}.save-actions button{flex:1;min-height:45px}
+#dialog[data-panel=settings] #dialog-body,#dialog[data-panel=settings] .setting-line,#dialog[data-panel=settings] .save-state,#dialog[data-panel=settings] .small-button,#dialog[data-panel=help] .small-button,.guide-motto{font-size:21px!important}
+.game-settings .save-state{margin:8px 0 19px}.settings-extras{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.settings-extras .small-button{font-size:18px;padding:8px 25px}.settings-back{margin-top:20px;justify-content:center}.settings-back button{min-width:240px}
+.guide-motto{font-size:23px;text-align:center;margin:0 0 14px}.guide-control{display:flex;gap:23px;align-items:center;min-height:35px;font-size:21px}
+.guide-control kbd{width:151px;flex-shrink:0;font-size:21px;color:#424d36}.guide-control span{font-size:21px}
+.guide-start{display:flex;align-items:center;gap:16px;margin:20px 0 0;padding-top:16px;border-top:1px solid #50463228;font-size:21px;line-height:1.35}.guide-start img{width:52px;height:58px;object-fit:contain}.keeper-guide .actions{justify-content:center;gap:10px;margin-top:20px}.keeper-guide .actions .small-button{padding-left:27px;padding-right:27px}
+#date-panel .date,#date-panel .time,#money-panel span,#business-strip strong,#business-strip strong span{font-family:WildfireHand,'Segoe Print',cursive;font-size:24px;font-weight:700}
+#top-tools button,#scene-actions button,#navigation button span,.furnish-label,#context-hint,.room-label,#location-tag strong{font-family:WildfireHand,'Segoe Print',cursive;font-weight:700}
+#top-tools button{font-size:18px}#scene-actions button{font-size:19px}.room-label{font-size:20px}#location-tag strong{font-size:20px}
+#location-tag{background-image:var(--art-ui-kit-status,url('/assets/v3/ui-kit/status.png'))!important;max-width:340px}
+#modal-layer:has(#dialog[data-panel=person]),#modal-layer:has(#dialog[data-panel=conversation]){background:#16140d24;align-items:flex-end;padding-bottom:25px}
+#dialog[data-panel=person],#dialog[data-panel=conversation]{width:min(860px,calc(100vw - 32px));max-height:min(570px,calc(100dvh - 35px));padding:23px 28px}
+#dialog[data-panel=person] .guest-layout,#dialog[data-panel=conversation] .guest-layout{grid-template-columns:110px 1fr;gap:20px}
+#dialog[data-panel=person] .guest-portrait,#dialog[data-panel=conversation] .guest-portrait{width:110px;height:165px}
+#dialog[data-panel=person] .guest-layout p:not(.quote),#dialog[data-panel=conversation] .guest-layout p:not(.quote){display:none}
+@media(max-width:700px){.guide-control{gap:12px}.guide-control kbd{width:125px}.guide-control span{font-size:18px}.setting-line input[type=range]{width:145px}#dialog[data-panel=settings],#dialog[data-panel=help]{padding:21px 20px}.keeper-guide .actions{flex-wrap:wrap}}

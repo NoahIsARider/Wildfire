@@ -1,0 +1,30 @@
+{
+  "fonts": [
+    {
+      "family": "HotelSerif",
+      "weight": "normal",
+      "status": "unloaded"
+    },
+    {
+      "family": "WildfireHand",
+      "weight": "400",
+      "status": "loaded"
+    },
+    {
+      "family": "WildfireHand",
+      "weight": "700",
+      "status": "loaded"
+    }
+  ],
+  "oneTransientFailure": {
+    "attempts": 2,
+    "resourceAvailableAfterFailure": 200,
+    "missingFrameEverApplied": true,
+    "seenFrames": [
+      "/assets/v3/actors/keeper/east-0.png",
+      "/assets/v3/actors/keeper/east-1.png",
+      "/assets/v3/actors/keeper/east-2.png",
+      "/assets/v3/actors/keeper/east-3.png"
+    ]
+  }
+}
