@@ -1,10 +1,10 @@
 {
   "executable": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\Wildfire.exe",
-  "executableSha256": "625cf4312bac5cef067895539581737fc41d5adce55cdd111b7b5323cd3b4c48",
+  "executableSha256": "c93b10b97730f539f5e1b5347c0f76dab2b674050af227d68ec8b86c3eb0b81f",
   "platform": "win32",
   "windows": "10.0.26300",
-  "started": "2026-12-13T02:06:33.808Z",
-  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-RYDDq7",
+  "started": "2026-12-13T11:50:02.681Z",
+  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-XB8axx",
   "checks": [
     "Packaged app loads from its fixed secure local origin",
     "Native renderer keeps sandbox, context isolation and Node/webview denial enabled",
@@ -34,11 +34,11 @@
     "External browser and native error dialogs are intercepted in the main process solely to observe requests without opening OS windows.",
     "This is automated smoke coverage on this Windows host, not clean-machine, hardware, Steam-client, accessibility or human quality certification."
   ],
-  "bundleSha256": "a4a65a39abcbdd6df8d42f08cd0ee7dcbe2a51759e6f76e3c349eafeceb199e3",
+  "bundleSha256": "abb43af83d82fa46420eda0b7a8f16727ff5ca375a5531991b10b84a89eb9643",
   "runtime": {
     "packaged": true,
     "appPath": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\resources\\app.asar",
-    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-RYDDq7\\blocked-write",
+    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-XB8axx\\blocked-write",
     "electron": "45.7.0",
     "chromium": "156.0.8078.129"
   },
@@ -58,11 +58,11 @@
     "ok": true
   },
   "rasters": {
-    "total": 2137,
-    "decoded": 2137,
+    "total": 2167,
+    "decoded": 2167,
     "failures": []
   },
   "passed": 21,
-  "completed": "2026-12-13T02:07:07.094Z",
+  "completed": "2026-12-13T11:50:43.389Z",
   "success": true
 }

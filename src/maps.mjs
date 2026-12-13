@@ -1,7 +1,7 @@
 import {COLS,ROWS,furnitureDefs} from './content.mjs';
 import {literaryRegions,regionById,isJourney} from './literary-world.mjs';
 import {routeEvidenceProps} from './region-voices.mjs';
-import {regionComposition} from './scene-composition.mjs';
+import {regionComposition,winterScenery} from './scene-composition.mjs';
 import {facadeScaleHints} from './visual-scale.mjs';
 const o=(id,type,x,y,extra={})=>({id,type,x,y,...extra});
 const facadeApproach=(id,c)=>({x:c.facade.x+(facadeScaleHints[id].door.x+facadeScaleHints[id].door.w/2)*c.facade.w/facadeScaleHints[id].sourceSize.w,y:c.facade.y+.8});
@@ -35,12 +35,69 @@ for(let i=0;i<6;i++){
  baseLayouts['room'+i].push(o('roompainting','painting',20,4.7),o('roomtable','sidetable',25,15),o('roomsconce','sconce',7,5.7));
  if(i%2===1){baseLayouts['room'+i].find(o=>o.id==='rrug').type='braidedrug';baseLayouts['room'+i].find(o=>o.id==='bed').x=9;}
 }
+// Only untouched old default props are eligible for these repairs. Coordinates
+// act as a conservative migration signature; personal arrangements stay put.
+export const interiorLayoutRepairs={
+ lobby:[
+  {id:'plant1',from:{type:'fern',x:19.2,y:6.6},to:{x:18.35,y:8.2}},
+  {id:'plant2',from:{type:'fern',x:28.2,y:7.3},to:{x:25.6,y:11.2}},
+  {id:'plant3',from:{type:'fern',x:6,y:18},to:{x:13.4,y:15.8}},
+  {id:'clock',from:{type:'clock',x:28,y:7.1},to:{x:27.2,y:8}},
+  {id:'painting1',from:{type:'painting',x:6.4,y:4.9},to:{x:12.5,y:4.5}},
+  {id:'roomdoor',from:{type:'door',x:16.1,y:6.8},to:{y:7.1}},
+  {id:'roomdoor2',from:{type:'door',x:20.4,y:6.8},to:{y:7.1}},
+  {id:'umbrellas',from:{type:'umbrellas',x:27.6,y:17.5},to:{x:19.5,y:17.1}}
+ ],
+ kitchen:[
+  {id:'worktable',from:{type:'counter',x:15,y:11.4},to:{type:'prepbench'}},
+  {id:'pantry1',from:{type:'pantry',x:11.2,y:6.9},to:{y:7.7}},
+  {id:'pantry2',from:{type:'pantry',x:24,y:6.9},to:{y:7.7}},
+  {id:'kfern',from:{type:'fern',x:27.5,y:7},to:{x:26.7,y:10.5}},
+  {id:'kclock',from:{type:'clock',x:27,y:8},to:{x:27.2,y:8.2}},
+  {id:'kflowers',from:{type:'flowers',x:20.2,y:7},store:true}
+ ],
+ dining:[{id:'dflowers',from:{type:'flowers',x:17.4,y:10.2},store:true}],
+ library:[...['lbooks1','lbooks2','lbooks3'].map((id,i)=>({id,from:{type:'bookcase',x:[7,11,23][i],y:7},to:{y:7.5}}))]
+};
+for(let i=0;i<6;i++)interiorLayoutRepairs['room'+i]=[
+ {id:'roomplant',from:{type:'fern',x:26,y:7},to:{x:26.2,y:8.1}},
+ {id:'roomlamp',from:{type:'lamp',x:11.5,y:9.5},store:true}
+];
+export function repairUntouchedInteriorDefaults(layouts,stock={}){
+ const applied=[];
+ for(const [place,rules]of Object.entries(interiorLayoutRepairs)){
+  const layout=layouts[place];if(!layout)continue;
+  for(const rule of rules){
+   const index=layout.findIndex(obj=>obj.id===rule.id&&!obj.memory&&Object.entries(rule.from).every(([key,value])=>obj[key]===value));if(index<0)continue;
+   const obj=layout[index];
+   if(rule.store){stock[obj.type]=(stock[obj.type]||0)+1;layout.splice(index,1);}else Object.assign(obj,rule.to);
+   applied.push({place,id:rule.id,stored:!!rule.store});
+  }
+ }
+ return applied;
+}
+repairUntouchedInteriorDefaults(baseLayouts);
+baseLayouts.kitchen.push(o('k-panrail','panrail',8.81,5.52),o('k-sink','sink',17.15,8.1),o('k-produce','produce',7.35,13.4),o('k-trolley','trolley',22,11));
+// This room is instantiated only by an actual restoration. Keeping its authored
+// layout here makes the same floor/mount contract available to save migration.
+export const libraryLayout=[
+ o('lwindow','window',14,5.8),o('lbooks1','bookcase',7,7.5),o('lbooks2','bookcase',11,7.5),
+ o('lbooks3','bookcase',23,7.5),o('ldesk','desk',16,10),o('lsofa','sofa',9,14),
+ o('lrug','rug',15,15),o('lchair','armchair',23,14),o('lexit','door',18,19.5,{fixed:true,action:'lobby'})
+];
 export const outdoorDefs = {
  sleepingbear:{group:'actors/bear',sprite:'sleep-0',w:3.7,h:2.16,depth:1.6,name:'Bram, sleeping'},
  alpineherbs:{group:'items',sprite:'herbs',w:1.1,h:.85,depth:0,name:'Alpine thyme'},
  maple:{group:'outdoors',sprite:'maple',w:8,h:10,depth:.6,name:'Autumn maple'},
+ palm:{group:'strand',sprite:'palm',w:9*407/582,h:9,depth:0,name:'Coconut palm'},
+ twins:{group:'strand',sprite:'twins',w:7*469/457,h:7,depth:0,name:'Windward palms'},
+ skiff:{group:'strand',sprite:'skiff',w:4.8,h:4.8*257/564,depth:0,name:'Beached skiff'},
+ drift:{group:'strand',sprite:'drift',w:2.8,h:2.8*319/569,depth:0,name:'Driftwood'},
  cedar:{group:'outdoors',sprite:'cedar',w:7,h:11,depth:.6,name:'Cedar'},
  snowpine:{group:'outdoors',sprite:'snowpine',w:7,h:11,depth:.6,name:'Snow pine'},
+ snowpine_young:{group:'outdoors',sprite:'snowpine',w:4.9,h:7.7,depth:.42,name:'Young snow pine'},
+ snowpine_sapling:{group:'outdoors',sprite:'snowpine',w:3.5,h:5.5,depth:.3,name:'Snow pine sapling'},
+ snowpine_old:{group:'outdoors',sprite:'snowpine',w:7.7,h:12.1,depth:.66,name:'Old snow pine'},
  birch:{group:'outdoors',sprite:'birch',w:7,h:10,depth:.5,name:'Silver birch'},
  berries:{group:'outdoors',sprite:'berries',w:2.2,h:1.9,depth:.7,name:'Wild berries'},
  mushrooms:{group:'outdoors',sprite:'mushrooms',w:1.3,h:1,depth:0,name:'Forest mushrooms'},
@@ -80,6 +137,7 @@ for(const r of literaryRegions){
  ];
 }
 export const isOutdoor=place=>place==='garden'||isJourney(place);
+import {shoreX} from './tide.mjs';
 export const tileAt=(place,x,y)=>{
  const outdoor=isOutdoor(place);
  if(!outdoor){
@@ -91,8 +149,9 @@ export const tileAt=(place,x,y)=>{
  const region=regionById[place];
  if(region?.ground){
   if(region.coast){
-   if(x>=27)return 'water';
-   if(x===26)return 'edge-grassleft';
+   const edge=region.urban?27:Math.round(shoreX(y+.5));
+   if(x>=edge)return 'water';
+   if(x===edge-1)return 'edge-grassleft';
   }
   if((x===17&&y>7)||(y===12&&x>8&&x<26))return region.urban?'literary-terrain/cobble':'gravel';
   return 'literary-terrain/'+region.ground;
@@ -127,18 +186,23 @@ export function scenery(place){
  const trees=[];
  const region=regionById[place];
  const winter=place==='mountains'||region?.ground==='lavendersnow';
+ if(winter)return winterScenery(place);
  const dry=['desert','wilderness','ashenroad'].includes(place),tropical=place==='caribbean';
- const type=winter?'snowpine':dry?'boulder':tropical?'bush':place==='railway'||region?.coast?'cedar':'maple';
+ const type=winter?'snowpine':dry?'boulder':tropical?'berries':place==='railway'||region?.coast?'cedar':'maple';
  for(let x=0;x<32;x+=3){if(isOutdoor(place)&&tileAt(place,Math.floor(x+1.6),3)==='water')continue;trees.push(o(`top${x}`,winter||dry||tropical?type:x%2?'birch':type,x,4.8,{fixed:true,scenery:true}));}
  for(let y=6;y<22;y+=3.3){trees.push(o(`left${y}`,type,-2.2,y,{fixed:true,scenery:true}));trees.push(o(`right${y}`,type,29.5,y,{fixed:true,scenery:true}));}
  if(isOutdoor(place)){
   for(const [x,y] of [[-2.2,8],[-2.2,14],[29.5,7],[29.5,13],[-3.5,21],[31,21]])trees.push(o(`tree${x}${y}`,type,x,y,{fixed:true,scenery:true}));
  }
- return trees;
+ if(tropical)return [['twins',-.9,9.5],['palm',2.8,11.3],['drift',2,11.8],
+  ['palm',16.3,6.5],['twins',18.6,5.7],['drift',21,5.7],
+  ['skiff',.7,15.7],['drift',.2,16.6]].map(([sprite,x,y],i)=>o('strand'+i,sprite,x,y,{fixed:true,scenery:true}));
+ return region?.coast&&!region.urban?trees.filter(tree=>tree.x+objectDef(tree.type).w<shoreX(tree.y)):trees;
 }
 export function walkableTerrain(place,x,y,layouts){
  if(x<5.9||x>28.8||y<5.9||y>17.8)return false;
  if(!isOutdoor(place))return true;
+ if(regionById[place]?.coast&&!regionById[place].urban)return x<shoreX(y)-.12;
  const tile=tileAt(place,Math.floor(x),Math.floor(y));
  if(tile==='water'){
   if(place==='mountains'&&y>=14.4&&y<=16.1)return true;

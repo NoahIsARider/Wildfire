@@ -1,0 +1,2630 @@
+{
+  "stage": "repaired",
+  "places": [
+    "lobby",
+    "kitchen",
+    "dining",
+    "room0",
+    "room1",
+    "room2",
+    "room3",
+    "room4",
+    "room5",
+    "library"
+  ],
+  "scenes": [
+    {
+      "place": "lobby",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "hearth",
+          "type": "fireplace",
+          "x": 8.2,
+          "y": 8.2,
+          "definition": {
+            "name": "Stone hearth",
+            "group": "furniture",
+            "sprite": "fireplace",
+            "w": 3.1332,
+            "h": 4.2,
+            "depth": 1.1,
+            "price": 65,
+            "comfort": 1,
+            "warmth": 4,
+            "story": "The first fire your grandfather lit still feels present."
+          }
+        },
+        {
+          "id": "books1",
+          "type": "bookcase",
+          "x": 5.9,
+          "y": 8.3,
+          "definition": {
+            "name": "Family bookcase",
+            "group": "furniture",
+            "sprite": "bookcase",
+            "w": 2.8054,
+            "h": 3.6,
+            "depth": 0.55,
+            "price": 28,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "reading",
+            "story": "A few books still have railway tickets between the pages."
+          }
+        },
+        {
+          "id": "books2",
+          "type": "bookcase",
+          "x": 11.4,
+          "y": 8.3,
+          "definition": {
+            "name": "Family bookcase",
+            "group": "furniture",
+            "sprite": "bookcase",
+            "w": 2.8054,
+            "h": 3.6,
+            "depth": 0.55,
+            "price": 28,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "reading",
+            "story": "A few books still have railway tickets between the pages."
+          }
+        },
+        {
+          "id": "rug1",
+          "type": "rug",
+          "x": 6.7,
+          "y": 13,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "reader",
+          "type": "armchair",
+          "x": 7.1,
+          "y": 10.2,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "reader2",
+          "type": "armchair",
+          "x": 10.2,
+          "y": 10.2,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "reader3",
+          "type": "armchair",
+          "x": 7.1,
+          "y": 12.9,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "reader4",
+          "type": "armchair",
+          "x": 10.2,
+          "y": 12.9,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "tea-table",
+          "type": "coffeetable",
+          "x": 8.7,
+          "y": 11.9,
+          "definition": {
+            "name": "Afternoon tea table",
+            "group": "details",
+            "sprite": "coffeetable",
+            "w": 2.0448,
+            "h": 1.76,
+            "depth": 0.65,
+            "price": 18,
+            "comfort": 1,
+            "function": "dining",
+            "story": "A pot of tea, two cups, no particular hurry."
+          }
+        },
+        {
+          "id": "sofa1",
+          "type": "sofa",
+          "x": 15.4,
+          "y": 10.7,
+          "definition": {
+            "name": "Rust linen sofa",
+            "group": "furniture",
+            "sprite": "sofa",
+            "w": 3.4524,
+            "h": 2.1,
+            "depth": 1.1,
+            "price": 32,
+            "comfort": 3,
+            "warmth": 1,
+            "story": "Faded in exactly the places people like to sit."
+          }
+        },
+        {
+          "id": "desk",
+          "type": "counter",
+          "x": 22,
+          "y": 9.1,
+          "definition": {
+            "name": "Reception counter",
+            "group": "furniture",
+            "sprite": "counter",
+            "w": 3.503,
+            "h": 2.7,
+            "depth": 1.1,
+            "price": 80,
+            "comfort": 0,
+            "warmth": 0,
+            "story": "Names written here become part of the house."
+          }
+        },
+        {
+          "id": "plant1",
+          "type": "fern",
+          "x": 18.35,
+          "y": 8.2,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 16.1,
+          "y": 7.1,
+          "fixed": true,
+          "action": "rooms",
+          "room": 0,
+          "label": "Room 101",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roomdoor2",
+          "type": "door",
+          "x": 20.4,
+          "y": 7.1,
+          "fixed": true,
+          "action": "rooms",
+          "room": 1,
+          "label": "Room 102",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "lounge-rug",
+          "type": "rug",
+          "x": 21.1,
+          "y": 17.5,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "table1",
+          "type": "diningtable",
+          "x": 21.5,
+          "y": 16.5,
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "table2",
+          "type": "diningtable",
+          "x": 25,
+          "y": 16.5,
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "frontdoor",
+          "type": "door",
+          "x": 15.8,
+          "y": 19.5,
+          "fixed": true,
+          "action": "atlas",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "stairs",
+          "type": "stairs",
+          "x": 28,
+          "y": 12.4,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "group": "furniture",
+            "sprite": "stairs",
+            "w": 2.5,
+            "h": 3.5,
+            "depth": 1.5,
+            "name": "Guest wing"
+          }
+        },
+        {
+          "id": "plant2",
+          "type": "fern",
+          "x": 25.6,
+          "y": 11.2,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "plant3",
+          "type": "fern",
+          "x": 12,
+          "y": 16.2,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "painting1",
+          "type": "painting",
+          "x": 12.5,
+          "y": 4.5,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "keys",
+          "type": "keyrack",
+          "x": 24.3,
+          "y": 6.1,
+          "definition": {
+            "name": "The keeper’s key rack",
+            "group": "details",
+            "sprite": "keyrack",
+            "w": 1.9972,
+            "h": 1.22,
+            "depth": 0,
+            "wall": true,
+            "price": 15,
+            "story": "One small brass promise for every room."
+          }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 27.2,
+          "y": 8,
+          "definition": {
+            "name": "Grandfather clock",
+            "group": "details",
+            "sprite": "clock",
+            "w": 1.6992,
+            "h": 3.8,
+            "depth": 0.5,
+            "price": 25,
+            "story": "It has been five minutes slow for forty years."
+          }
+        },
+        {
+          "id": "sconce1",
+          "type": "sconce",
+          "x": 14.2,
+          "y": 5.8,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        },
+        {
+          "id": "sconce2",
+          "type": "sconce",
+          "x": 23,
+          "y": 5.8,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        },
+        {
+          "id": "luggage",
+          "type": "luggage",
+          "x": 20,
+          "y": 10.5,
+          "definition": {
+            "name": "Leather traveling cases",
+            "group": "details",
+            "sprite": "luggage",
+            "w": 1.2876,
+            "h": 1.08,
+            "depth": 0.4,
+            "price": 12,
+            "story": "The labels have faded. The journeys have not."
+          }
+        },
+        {
+          "id": "umbrellas",
+          "type": "umbrellas",
+          "x": 19.5,
+          "y": 17.1,
+          "definition": {
+            "name": "Umbrella stand",
+            "group": "details",
+            "sprite": "umbrellas",
+            "w": 0.8504,
+            "h": 1.78,
+            "depth": 0.35,
+            "price": 7,
+            "story": "Take one if it rains. Bring one back if you remember."
+          }
+        },
+        {
+          "id": "bram-rest",
+          "type": "sleepingbear",
+          "x": 7.1,
+          "y": 15.1,
+          "fixed": true,
+          "action": "sleeping-bear",
+          "definition": {
+            "group": "actors/bear",
+            "sprite": "sleep-0",
+            "w": 3.7,
+            "h": 2.16,
+            "depth": 1.6,
+            "name": "Bram, sleeping"
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        },
+        {
+          "id": "roomdoor2",
+          "reachable": true
+        },
+        {
+          "id": "frontdoor",
+          "reachable": true
+        },
+        {
+          "id": "stairs",
+          "reachable": true
+        },
+        {
+          "id": "bram-rest",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "kitchen",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "range",
+          "type": "stove",
+          "x": 6.6,
+          "y": 8.5,
+          "action": "recipes",
+          "definition": {
+            "name": "Cast iron range",
+            "group": "furniture",
+            "sprite": "stove",
+            "w": 2.3854,
+            "h": 2.94,
+            "depth": 1,
+            "price": 40,
+            "comfort": 0,
+            "warmth": 2,
+            "function": "cooking",
+            "story": "Mabel knows which side runs hot."
+          }
+        },
+        {
+          "id": "pantry1",
+          "type": "pantry",
+          "x": 11.2,
+          "y": 7.7,
+          "action": "shop",
+          "definition": {
+            "name": "Pantry cupboard",
+            "group": "furniture",
+            "sprite": "pantry",
+            "w": 2.9226,
+            "h": 3.42,
+            "depth": 0.65,
+            "price": 25,
+            "function": "storage",
+            "story": "Apricot preserves on the highest shelf."
+          }
+        },
+        {
+          "id": "pantry2",
+          "type": "pantry",
+          "x": 24,
+          "y": 7.7,
+          "action": "inventory",
+          "definition": {
+            "name": "Pantry cupboard",
+            "group": "furniture",
+            "sprite": "pantry",
+            "w": 2.9226,
+            "h": 3.42,
+            "depth": 0.65,
+            "price": 25,
+            "function": "storage",
+            "story": "Apricot preserves on the highest shelf."
+          }
+        },
+        {
+          "id": "kwindow",
+          "type": "window",
+          "x": 17,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "worktable",
+          "type": "prepbench",
+          "x": 15,
+          "y": 11.4,
+          "action": "recipes",
+          "definition": {
+            "name": "Kitchen preparation bench",
+            "group": "kitchen-v4",
+            "sprite": "prep-table",
+            "w": 3.9674,
+            "h": 2,
+            "depth": 0.9,
+            "price": 28,
+            "comfort": 0,
+            "warmth": 0,
+            "function": "cooking",
+            "story": "Flour in the grain, a bowl within reach, and room for another pair of hands."
+          }
+        },
+        {
+          "id": "mat",
+          "type": "braidedrug",
+          "x": 15,
+          "y": 14.6,
+          "definition": {
+            "name": "Braided wool rug",
+            "group": "furniture",
+            "sprite": "braidedrug",
+            "w": 2.985,
+            "h": 2.2,
+            "depth": 0,
+            "price": 16,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 1,
+            "story": "A circle made from the ends of other things."
+          }
+        },
+        {
+          "id": "dining",
+          "type": "diningtable",
+          "x": 24,
+          "y": 15.3,
+          "action": "serve",
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "kdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "action": "lobby",
+          "fixed": true,
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "kfern",
+          "type": "fern",
+          "x": 26.7,
+          "y": 10.5,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "kstool1",
+          "type": "stool",
+          "x": 14.5,
+          "y": 13.5,
+          "definition": {
+            "name": "Maplewood stool",
+            "group": "details",
+            "sprite": "stool",
+            "w": 1.1474,
+            "h": 1.12,
+            "depth": 0.45,
+            "price": 7,
+            "comfort": 1,
+            "story": "Small enough to pull up to any table."
+          }
+        },
+        {
+          "id": "kstool2",
+          "type": "stool",
+          "x": 18,
+          "y": 13.5,
+          "definition": {
+            "name": "Maplewood stool",
+            "group": "details",
+            "sprite": "stool",
+            "w": 1.1474,
+            "h": 1.12,
+            "depth": 0.45,
+            "price": 7,
+            "comfort": 1,
+            "story": "Small enough to pull up to any table."
+          }
+        },
+        {
+          "id": "kclock",
+          "type": "clock",
+          "x": 27.2,
+          "y": 8.2,
+          "definition": {
+            "name": "Grandfather clock",
+            "group": "details",
+            "sprite": "clock",
+            "w": 1.6992,
+            "h": 3.8,
+            "depth": 0.5,
+            "price": 25,
+            "story": "It has been five minutes slow for forty years."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 480.79998779296875,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 480.79998779296875,
+        "right": 883.199951171875,
+        "bottom": 660,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "range",
+          "reachable": true
+        },
+        {
+          "id": "pantry1",
+          "reachable": true
+        },
+        {
+          "id": "pantry2",
+          "reachable": true
+        },
+        {
+          "id": "worktable",
+          "reachable": true
+        },
+        {
+          "id": "dining",
+          "reachable": true
+        },
+        {
+          "id": "kdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "dining",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "dwindow1",
+          "type": "window",
+          "x": 9,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "dwindow2",
+          "type": "window",
+          "x": 16,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "dwindow3",
+          "type": "window",
+          "x": 23,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "dhearth",
+          "type": "fireplace",
+          "x": 6,
+          "y": 9,
+          "definition": {
+            "name": "Stone hearth",
+            "group": "furniture",
+            "sprite": "fireplace",
+            "w": 3.1332,
+            "h": 4.2,
+            "depth": 1.1,
+            "price": 65,
+            "comfort": 1,
+            "warmth": 4,
+            "story": "The first fire your grandfather lit still feels present."
+          }
+        },
+        {
+          "id": "dtable1",
+          "type": "diningtable",
+          "x": 11,
+          "y": 11,
+          "action": "serve",
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "dtable2",
+          "type": "diningtable",
+          "x": 17,
+          "y": 11,
+          "action": "serve",
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "dtable3",
+          "type": "diningtable",
+          "x": 11,
+          "y": 16,
+          "action": "serve",
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "dtable4",
+          "type": "diningtable",
+          "x": 17,
+          "y": 16,
+          "action": "serve",
+          "definition": {
+            "name": "Supper table",
+            "group": "furniture",
+            "sprite": "diningtable",
+            "w": 2.812,
+            "h": 2.34,
+            "depth": 1.1,
+            "price": 24,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "dining",
+            "story": "There is always room for another place setting."
+          }
+        },
+        {
+          "id": "musicdesk",
+          "type": "desk",
+          "x": 24,
+          "y": 11,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "dplant",
+          "type": "fern",
+          "x": 27,
+          "y": 16,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "ddoor",
+          "type": "door",
+          "x": 20,
+          "y": 19.5,
+          "fixed": true,
+          "action": "lobby",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "parlorpiano",
+          "type": "piano",
+          "x": 23,
+          "y": 14.6,
+          "definition": {
+            "name": "The parlor piano",
+            "group": "details",
+            "sprite": "piano",
+            "w": 2.8408,
+            "h": 2.82,
+            "depth": 1.1,
+            "price": 48,
+            "comfort": 1,
+            "function": "music",
+            "story": "Leo says the slightly flat note gives it character."
+          }
+        },
+        {
+          "id": "dclock",
+          "type": "clock",
+          "x": 27,
+          "y": 8,
+          "definition": {
+            "name": "Grandfather clock",
+            "group": "details",
+            "sprite": "clock",
+            "w": 1.6992,
+            "h": 3.8,
+            "depth": 0.5,
+            "price": 25,
+            "story": "It has been five minutes slow for forty years."
+          }
+        },
+        {
+          "id": "dpainting",
+          "type": "painting",
+          "x": 19.5,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "dtable1",
+          "reachable": true
+        },
+        {
+          "id": "dtable2",
+          "reachable": true
+        },
+        {
+          "id": "dtable3",
+          "reachable": true
+        },
+        {
+          "id": "dtable4",
+          "reachable": true
+        },
+        {
+          "id": "ddoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room0",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room1",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Braided wool rug",
+            "group": "furniture",
+            "sprite": "braidedrug",
+            "w": 2.985,
+            "h": 2.2,
+            "depth": 0,
+            "price": 16,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 1,
+            "story": "A circle made from the ends of other things."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room2",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room3",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Braided wool rug",
+            "group": "furniture",
+            "sprite": "braidedrug",
+            "w": 2.985,
+            "h": 2.2,
+            "depth": 0,
+            "price": 16,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 1,
+            "story": "A circle made from the ends of other things."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room4",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 7.5,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "rug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "room5",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "bed",
+          "type": "bed",
+          "x": 9,
+          "y": 10,
+          "definition": {
+            "name": "Maplewood bed",
+            "group": "furniture",
+            "sprite": "bed",
+            "w": 3.2992,
+            "h": 3.06,
+            "depth": 1.8,
+            "price": 35,
+            "comfort": 3,
+            "warmth": 2,
+            "story": "Made locally, mended locally, slept in by the world."
+          }
+        },
+        {
+          "id": "rrug",
+          "type": "braidedrug",
+          "x": 12,
+          "y": 14,
+          "definition": {
+            "name": "Braided wool rug",
+            "group": "furniture",
+            "sprite": "braidedrug",
+            "w": 2.985,
+            "h": 2.2,
+            "depth": 0,
+            "price": 16,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 1,
+            "story": "A circle made from the ends of other things."
+          }
+        },
+        {
+          "id": "roomdesk",
+          "type": "desk",
+          "x": 23,
+          "y": 9.7,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "roomwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "roomchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 15,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "roomplant",
+          "type": "fern",
+          "x": 26.2,
+          "y": 8.1,
+          "definition": {
+            "name": "Potted fern",
+            "group": "furniture",
+            "sprite": "fern",
+            "w": 1.9142,
+            "h": 1.86,
+            "depth": 0.45,
+            "price": 8,
+            "comfort": 1,
+            "warmth": 0,
+            "story": "June insists it likes company."
+          }
+        },
+        {
+          "id": "roomdoor",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "rooms",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        },
+        {
+          "id": "roompainting",
+          "type": "painting",
+          "x": 20,
+          "y": 4.7,
+          "definition": {
+            "name": "A Maplewood autumn",
+            "group": "details",
+            "sprite": "painting",
+            "w": 2.3816,
+            "h": 1.64,
+            "depth": 0,
+            "wall": true,
+            "price": 20,
+            "comfort": 1,
+            "story": "An unnamed painter paid for three nights with this."
+          }
+        },
+        {
+          "id": "roomtable",
+          "type": "sidetable",
+          "x": 25,
+          "y": 15,
+          "definition": {
+            "name": "A reader’s side table",
+            "group": "details",
+            "sprite": "sidetable",
+            "w": 1.2586,
+            "h": 1.48,
+            "depth": 0.45,
+            "price": 10,
+            "comfort": 1,
+            "function": "reading",
+            "story": "Put your book down. It will wait."
+          }
+        },
+        {
+          "id": "roomsconce",
+          "type": "sconce",
+          "x": 7,
+          "y": 5.7,
+          "definition": {
+            "name": "Brass wall lights",
+            "group": "details",
+            "sprite": "sconce",
+            "w": 0.6974,
+            "h": 0.98,
+            "depth": 0,
+            "wall": true,
+            "price": 12,
+            "warmth": 2,
+            "story": "A warm welcome, even from the walls."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "roomdoor",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "place": "library",
+      "camera": {
+        "scale": 1.28,
+        "x": -320,
+        "y": -140
+      },
+      "objects": [
+        {
+          "id": "lwindow",
+          "type": "window",
+          "x": 14,
+          "y": 5.8,
+          "definition": {
+            "name": "Autumn window",
+            "group": "furniture",
+            "sprite": "window",
+            "w": 3.1346,
+            "h": 3.16,
+            "depth": 0,
+            "price": 22,
+            "wall": true,
+            "story": "The maple outside is older than the hotel."
+          }
+        },
+        {
+          "id": "lbooks1",
+          "type": "bookcase",
+          "x": 7,
+          "y": 7.5,
+          "definition": {
+            "name": "Family bookcase",
+            "group": "furniture",
+            "sprite": "bookcase",
+            "w": 2.8054,
+            "h": 3.6,
+            "depth": 0.55,
+            "price": 28,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "reading",
+            "story": "A few books still have railway tickets between the pages."
+          }
+        },
+        {
+          "id": "lbooks2",
+          "type": "bookcase",
+          "x": 11,
+          "y": 7.5,
+          "definition": {
+            "name": "Family bookcase",
+            "group": "furniture",
+            "sprite": "bookcase",
+            "w": 2.8054,
+            "h": 3.6,
+            "depth": 0.55,
+            "price": 28,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "reading",
+            "story": "A few books still have railway tickets between the pages."
+          }
+        },
+        {
+          "id": "lbooks3",
+          "type": "bookcase",
+          "x": 23,
+          "y": 7.5,
+          "definition": {
+            "name": "Family bookcase",
+            "group": "furniture",
+            "sprite": "bookcase",
+            "w": 2.8054,
+            "h": 3.6,
+            "depth": 0.55,
+            "price": 28,
+            "comfort": 1,
+            "warmth": 0,
+            "function": "reading",
+            "story": "A few books still have railway tickets between the pages."
+          }
+        },
+        {
+          "id": "ldesk",
+          "type": "desk",
+          "x": 16,
+          "y": 10,
+          "definition": {
+            "name": "Writing desk",
+            "group": "furniture",
+            "sprite": "desk",
+            "w": 2.5572,
+            "h": 2.28,
+            "depth": 0.9,
+            "price": 26,
+            "function": "writing",
+            "comfort": 1,
+            "warmth": 0,
+            "story": "For a letter you have been meaning to write."
+          }
+        },
+        {
+          "id": "lsofa",
+          "type": "sofa",
+          "x": 9,
+          "y": 14,
+          "definition": {
+            "name": "Rust linen sofa",
+            "group": "furniture",
+            "sprite": "sofa",
+            "w": 3.4524,
+            "h": 2.1,
+            "depth": 1.1,
+            "price": 32,
+            "comfort": 3,
+            "warmth": 1,
+            "story": "Faded in exactly the places people like to sit."
+          }
+        },
+        {
+          "id": "lrug",
+          "type": "rug",
+          "x": 15,
+          "y": 15,
+          "definition": {
+            "name": "Persian hearth rug",
+            "group": "furniture",
+            "sprite": "rug",
+            "w": 7.6698,
+            "h": 3,
+            "depth": 0,
+            "price": 30,
+            "floor": true,
+            "comfort": 1,
+            "warmth": 2,
+            "story": "Carried home from a journey nobody quite remembers."
+          }
+        },
+        {
+          "id": "lchair",
+          "type": "armchair",
+          "x": 23,
+          "y": 14,
+          "definition": {
+            "name": "Cream reading chair",
+            "group": "furniture",
+            "sprite": "armchair",
+            "w": 1.877,
+            "h": 2.22,
+            "depth": 0.8,
+            "price": 18,
+            "comfort": 2,
+            "warmth": 1,
+            "story": "Arthur says it is the best chair in New Hampshire."
+          }
+        },
+        {
+          "id": "lexit",
+          "type": "door",
+          "x": 18,
+          "y": 19.5,
+          "fixed": true,
+          "action": "lobby",
+          "definition": {
+            "name": "Old oak door",
+            "group": "furniture",
+            "sprite": "door",
+            "w": 2.2354,
+            "h": 3.36,
+            "depth": 0,
+            "price": 20,
+            "wall": true,
+            "story": "The brass has been polished by generations of hands."
+          }
+        }
+      ],
+      "player": {
+        "x": 780.7999267578125,
+        "y": 512.7999877929688,
+        "width": 102.4000244140625,
+        "height": 179.20001220703125,
+        "top": 512.7999877929688,
+        "right": 883.199951171875,
+        "bottom": 692,
+        "left": 780.7999267578125
+      },
+      "scroll": [
+        0,
+        0
+      ],
+      "interactions": [
+        {
+          "id": "lexit",
+          "reachable": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "All ten indoor maps (six guest rooms, lobby, kitchen, dining and actually restored library). The garden is the eleventh hotel-area map and was separately reviewed."
+}

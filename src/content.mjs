@@ -39,17 +39,44 @@ export const itemDefs = {
  berrytea:{name:'Berry tea',icon:'tea',description:'A little tart, just right for rain.'},
  pancakes:{name:'Sunday pancakes',icon:'soup',description:'For mornings that can wait.'}
 };
+// Each new staple has its own authored icon. The old inventory ids remain valid.
+export const kitchenStaples={
+ butter:{name:'Unsalted butter',icon:'butter',description:'A cool paper-wrapped block for pastry, toast and the bottom of the soup pan.'},
+ egg:{name:'Farm eggs',icon:'egg',description:'Brown eggs from a local farm; counted before the bowl comes out.'},
+ sugar:{name:'Granulated sugar',icon:'sugar',description:'Plain white sugar, kept dry for cakes and fruit fillings.'},
+ salt:{name:'Pantry salt',icon:'salt',description:'A small kitchen measure. Seasoning is part of the meal, not its whole character.'},
+ onion:{name:'Yellow onions',icon:'onion',description:'For the slow beginning of a broth, a bean pot or a savory tart.'},
+ carrot:{name:'Carrots',icon:'carrot',description:'Earth on the roots, sweetness in the soup.'},
+ yeast:{name:'Baker’s yeast',icon:'yeast',description:'A small packet for bread and the patient rise of cinnamon rolls.'},
+ bakingpowder:{name:'Baking powder',icon:'bakingpowder',description:'Measured leavening for biscuits, pancakes and the morning doughnut batch.'},
+ blacktea:{name:'Black tea leaves',icon:'blacktea',description:'Dried tea leaves for Clara’s pot; milk is offered alongside.'},
+ oil:{name:'Cooking oil',icon:'oil',description:'A modest bottle for the griddle and the vegetable pan.'},
+ cheese:{name:'Cheddar',icon:'cheese',description:'A firm local cheese for polenta, toast and a late sandwich.'},
+ fish:{name:'White fish fillets',icon:'fish',description:'A counted portion from the fishmonger, ready for the kitchen’s same-day service.'},
+ rice:{name:'Short-grain rice',icon:'rice',description:'Dry rice for a sustaining plate beside fish and vegetables.'},
+ ginger:{name:'Fresh ginger',icon:'ginger',description:'A small knobbly root for the winter gingerbread tin.'},
+ cider:{name:'Apple cider',icon:'cider',description:'Pressed apple cider from the orchard, used in dough as well as in a glass.'},
+ leek:{name:'Leeks',icon:'leek',description:'White stalks and folded green leaves for the coastal barley soup.'}
+};
+Object.assign(itemDefs,kitchenStaples);
+// New hotels can make their first soup, tea and crumble without an obligatory
+// shopping detour. Existing saves keep their actual pantry and may buy staples.
+export const pantryStarter={butter:3,egg:4,sugar:3,salt:2,onion:5,carrot:4,yeast:2,bakingpowder:2,blacktea:3,oil:2,cheese:2,rice:2,ginger:1,leek:2};
 export const recipes = [
- {id:'soup',name:'Garden soup',origin:'Mabel’s kitchen',ingredients:{potato:2,herbs:1},portions:3,price:5,minutes:25},
- {id:'pie',name:'Apple crumble',origin:'The family cookbook',ingredients:{apple:2,flour:1},portions:2,price:6,minutes:30},
- {id:'tea',name:'Afternoon tea',origin:'Clara’s little ritual',ingredients:{herbs:1,milk:1},portions:2,price:3,minutes:10},
- {id:'bread',name:'Warm bread',origin:'Mabel’s kitchen',ingredients:{flour:2,milk:1},portions:3,price:3,minutes:30},
- {id:'pancakes',name:'Sunday pancakes',origin:'The family cookbook',ingredients:{flour:1,milk:1,apple:1},portions:3,price:4,minutes:20},
- {id:'stew',name:'Mountain stew',origin:'Agnes · The White Mountains',ingredients:{potato:2,alpine:1},portions:3,price:8,minutes:35,unlock:'mountainRecipe'},
- {id:'foreststew',name:'Woodland supper',origin:'Ben · The Forgotten Railway',ingredients:{mushroom:1,potato:1,herbs:1},portions:3,price:7,minutes:25,unlock:'forestRecipe'},
- {id:'berrytea',name:'Wild berry tea',origin:'Ben · The Forgotten Railway',ingredients:{berry:1,herbs:1},portions:2,price:4,minutes:10,unlock:'forestRecipe'}
+ {id:'soup',name:'Garden soup',origin:'Mabel’s kitchen',category:'soup',station:'range',ingredients:{potato:2,herbs:1,onion:1,carrot:1},portions:3,price:5,minutes:25,steps:['Soften the onion and carrot.','Simmer the potatoes in water, then finish with garden herbs.']},
+ {id:'pie',name:'Apple crumble',origin:'The family cookbook',category:'baking',station:'oven',ingredients:{apple:2,flour:1,butter:1,sugar:1},portions:4,price:5,minutes:40,steps:['Slice the apples into the baking dish.','Rub butter into flour and sugar; cover the fruit and bake.']},
+ {id:'tea',name:'Afternoon tea',origin:'Clara’s little ritual',category:'hot-drink',station:'kettle',ingredients:{blacktea:1,milk:1},portions:2,price:3,minutes:8,steps:['Warm the pot and steep the black tea.','Bring two cups and a small jug of milk.']},
+ {id:'bread',name:'Warm bread',origin:'The family cookbook',category:'baking',station:'oven',ingredients:{flour:2,yeast:1,salt:1},portions:6,price:3,minutes:75,steps:['Mix flour, water, yeast and salt; knead and let the dough rise.','Shape the loaf, bake, and leave it to rest before slicing.']},
+ {id:'pancakes',name:'Sunday pancakes',origin:'The family cookbook',category:'breakfast',station:'griddle',ingredients:{flour:1,milk:1,egg:1,bakingpowder:1,apple:1},portions:3,price:5,minutes:20,steps:['Fold chopped apple into a milk-and-egg batter.','Cook small pancakes on the warm griddle.']},
+ {id:'stew',name:'Mountain stew',origin:'Agnes · The White Mountains',category:'main',station:'range',ingredients:{potato:2,alpine:1,onion:1,carrot:1},portions:4,price:8,minutes:45,unlock:'mountainRecipe',steps:['Start a pot of onion, carrot and potatoes.','Simmer until tender and add Agnes’s alpine thyme.']},
+ {id:'foreststew',name:'Woodland supper',origin:'Ben · The Forgotten Railway',category:'main',station:'range',ingredients:{mushroom:1,potato:1,herbs:1,onion:1,butter:1},portions:3,price:7,minutes:35,unlock:'forestRecipe',steps:['Brown the identified mushrooms and onions in butter.','Add potatoes and water; finish the pot with herbs.']},
+ {id:'berrytea',name:'Wild berry tea',origin:'Ben · The Forgotten Railway',category:'hot-drink',station:'kettle',ingredients:{berry:1,herbs:1},portions:2,price:4,minutes:12,unlock:'forestRecipe',steps:['Warm the berries in water.','Steep the herbs, strain the infusion and pour two cups.']}
 ];
 export const furnitureDefs = {
+ panrail:{"name":"Copper pans and herbs","group":"kitchen-v4","sprite":"panrail","wall":true,"price":22,"comfort":0,"warmth":0,"story":"Mabel ties a new knot in the string for every summer she stays."},
+ sink:{"name":"Enamel sink","group":"kitchen-v4","sprite":"sink","wall":false,"price":22,"comfort":0,"warmth":0,"story":"The cold tap sings in the key of the upstairs landing."},
+ produce:{"name":"Market crates","group":"kitchen-v4","sprite":"produce","wall":false,"price":22,"comfort":0,"warmth":0,"story":"The farmer always brings back the same basket, each time with a different handle."},
+ trolley:{"name":"Blue china trolley","group":"kitchen-v4","sprite":"trolley","wall":false,"price":22,"comfort":0,"warmth":0,"story":"One wheel clicks at every turn. The guests on the first floor can tell the time by it."},
  coffeetable:{name:'Afternoon tea table',group:'details',sprite:'coffeetable',w:2.3,h:1.8,depth:.8,price:18,comfort:1,function:'dining',story:'A pot of tea, two cups, no particular hurry.'},
  stool:{name:'Maplewood stool',group:'details',sprite:'stool',w:1,h:1.2,depth:.5,price:7,comfort:1,story:'Small enough to pull up to any table.'},
  painting:{name:'A Maplewood autumn',group:'details',sprite:'painting',w:2.4,h:1.7,depth:0,wall:true,price:20,comfort:1,story:'An unnamed painter paid for three nights with this.'},
@@ -67,6 +94,7 @@ export const furnitureDefs = {
  sidetable:{name:'A reader’s side table',group:'details',sprite:'sidetable',w:1.4,h:1.7,depth:.6,price:10,comfort:1,function:'reading',story:'Put your book down. It will wait.'},
  windowbench:{name:'Burgundy window seat',group:'details',sprite:'windowbench',w:3,h:1.5,depth:.8,price:22,comfort:3,warmth:1,story:'To watch the weather go by.'},
  counter:{name:'Reception counter',group:'furniture',sprite:'counter',w:4.2,h:3.1,depth:1.2,price:80,comfort:0,warmth:0,story:'Names written here become part of the house.'},
+ prepbench:{name:'Kitchen preparation bench',group:'kitchen-v4',sprite:'prep-table',w:3.9674,h:2,depth:.9,price:28,comfort:0,warmth:0,function:'cooking',story:'Flour in the grain, a bowl within reach, and room for another pair of hands.'},
  fireplace:{name:'Stone hearth',group:'furniture',sprite:'fireplace',w:3.7,h:4,depth:1.2,price:65,comfort:1,warmth:4,story:'The first fire your grandfather lit still feels present.'},
  window:{name:'Autumn window',group:'furniture',sprite:'window',w:2.5,h:3.1,depth:0,price:22,wall:true,story:'The maple outside is older than the hotel.'},
  bookcase:{name:'Family bookcase',group:'furniture',sprite:'bookcase',w:2.8,h:3.4,depth:.65,price:28,comfort:1,warmth:0,function:'reading',story:'A few books still have railway tickets between the pages.'},
@@ -105,15 +133,67 @@ export const letters = {
 };
 export const stock = [
  {id:'apple',amount:5,price:3},{id:'potato',amount:5,price:3},{id:'herbs',amount:3,price:3},
- {id:'flour',amount:5,price:4},{id:'milk',amount:4,price:4},{id:'timber',amount:4,price:6}
+ {id:'flour',amount:5,price:4},{id:'milk',amount:4,price:4},{id:'timber',amount:4,price:6},
+ {id:'butter',amount:4,price:5},{id:'egg',amount:6,price:4},{id:'sugar',amount:5,price:4},{id:'salt',amount:6,price:2},
+ {id:'onion',amount:5,price:3},{id:'carrot',amount:5,price:3},{id:'yeast',amount:3,price:3},{id:'bakingpowder',amount:4,price:3},
+ {id:'blacktea',amount:4,price:4},{id:'oil',amount:4,price:4},{id:'cheese',amount:3,price:5},{id:'fish',amount:3,price:8},
+ {id:'rice',amount:5,price:4},{id:'ginger',amount:3,price:3},{id:'cider',amount:3,price:5},{id:'leek',amount:4,price:3},
+ {id:'berry',amount:3,price:4,unlockAny:['forestRecipe'],perDay:2},
+ {id:'mushroom',amount:3,price:5,unlockAny:['forestRecipe','completed_venice'],perDay:2},
+ {id:'alpine',amount:2,price:5,unlockAny:['mountainRecipe'],perDay:2}
 ];
 
+// Forty recipes are deliberately authored meals, not a regional ingredient
+// alternated with a generic starch. Water and the kitchen's ordinary pans are
+// implicit; all listed ingredients are actual inventory transactions.
+export const regionalRecipeData={
+ vienna:{category:'baking',station:'oven',ingredients:{litfood_vienna:1,flour:1,butter:1,sugar:1},portions:4,price:6,minutes:50,steps:['Roll the pastry thin and spread the apricot filling.','Fold, brush with butter and bake; cut four slices for the table.']},
+ maine:{category:'soup',station:'range',ingredients:{litfood_maine:1,potato:1,onion:1,milk:1,butter:1},portions:4,price:8,minutes:40,steps:['Soften the onion in butter and simmer the diced potatoes.','Add the clams and milk to make a gentle coastal chowder.']},
+ writers:{category:'baking',station:'oven',ingredients:{litfood_writers:1,flour:2,yeast:1,butter:1,sugar:1,milk:1},portions:6,price:5,minutes:85,steps:['Mix and raise a soft milk dough.','Spread with butter, cinnamon and sugar; roll and slice.','Bake a tray of six rolls for the morning.']},
+ cider:{category:'baking',station:'range',ingredients:{litfood_cider:1,cider:1,flour:1,egg:1,bakingpowder:1,oil:1},portions:6,price:4,minutes:40,steps:['Reduce a little apple cider and mix it into the dough.','Shape and fry small doughnuts.','Brush the warm batch with orchard honey.']},
+ bells:{category:'baking',station:'oven',ingredients:{litfood_bells:1,flour:1,ginger:1,butter:1,egg:1},portions:6,price:4,minutes:45,steps:['Stir molasses and grated ginger into the butter-and-egg mixture.','Fold in flour, bake a dark loaf and cut it for sharing.']},
+ west:{category:'main',station:'range-and-oven',ingredients:{litfood_west:1,litfood_ranch:1,flour:1,milk:1,egg:1,onion:1},portions:4,price:6,minutes:55,steps:['Simmer the white beans with onion.','Bake a milk-and-cornmeal bread.','Serve a square beside a full ladle of beans.']},
+ eden:{category:'baking',station:'oven',ingredients:{litfood_eden:2,flour:1,butter:1,sugar:1,bakingpowder:1},portions:4,price:6,minutes:45,steps:['Spoon sliced peaches into the dish.','Lay soft biscuit dough over the fruit and bake a golden top.']},
+ ranch:{name:'Skillet biscuits and beans',category:'main',station:'range-and-oven',ingredients:{litfood_ranch:1,flour:1,butter:1,milk:1,bakingpowder:1,onion:1},portions:4,price:6,minutes:50,steps:['Set the beans and onion to simmer.','Cut cold butter into a milk biscuit dough.','Bake in the skillet and serve the biscuits beside the bean pot.']},
+ harbor:{category:'light-meal',station:'griddle',ingredients:{litfood_harbor:1,bread:1,oil:1},portions:2,price:6,minutes:15,steps:['Toast slices from a prepared loaf.','Warm the sardines with a little oil and spoon them over the bread.']},
+ estate:{category:'baking',station:'oven',ingredients:{litfood_estate:1,flour:1,butter:1,sugar:1,egg:1},portions:6,price:6,minutes:55,steps:['Rub lemon zest into the sugar and cream it with butter.','Add eggs and flour, bake, and finish with lemon juice.']},
+ motor:{category:'baking',station:'oven',ingredients:{litfood_motor:2,flour:1,butter:1,sugar:1},portions:4,price:6,minutes:50,steps:['Make a plain butter pastry.','Fill it with cherries and sugar, cover, and bake until the fruit bubbles.']},
+ desert:{category:'savory-baking',station:'oven',ingredients:{litfood_desert:1,flour:1,potato:1,onion:1,oil:1},portions:4,price:6,minutes:45,steps:['Cook a potato-and-onion filling with cumin.','Fold the filling into small pastry rounds.','Crimp the edges and bake four empanadas.']},
+ concrete:{category:'light-meal',station:'griddle',ingredients:{litfood_concrete:1,bread:1,onion:1,butter:1},portions:2,price:6,minutes:15,steps:['Soften the sliced onion.','Toast a buttered cheese-and-onion sandwich on the griddle.']},
+ openroad:{category:'breakfast',station:'griddle',ingredients:{litfood_openroad:1,flour:1,milk:1,egg:1,bakingpowder:1},portions:3,price:6,minutes:20,steps:['Whisk a plain milk-and-egg batter.','Cook small stacks on the griddle and bring the maple syrup to the table.']},
+ university:{category:'baking',station:'oven',ingredients:{litfood_university:1,flour:1,butter:1,sugar:1},portions:6,price:3,minutes:30,steps:['Rub the butter into oats, flour and sugar.','Press small rounds onto a tray and bake the reading-room biscuits.']},
+ wilderness:{category:'main',station:'range',ingredients:{litfood_wilderness:1,rice:1,onion:1,carrot:1,herbs:1,oil:1},portions:4,price:7,minutes:65,steps:['Prepare the soaked beans with onion, carrot and herbs.','Cook the rice separately.','Set a bowl of beans beside the rice without pretending the work took no time.']},
+ milltown:{category:'main',station:'range',ingredients:{litfood_milltown:1,potato:1,onion:1,oil:1},portions:4,price:6,minutes:35,steps:['Soften the onion and diced potato.','Add the sliced okra and simmer a thick vegetable stew.']},
+ paris:{category:'savory-baking',station:'oven',ingredients:{litfood_paris:2,flour:1,butter:1,milk:1,egg:1},portions:4,price:7,minutes:55,steps:['Cook the onions slowly until sweet.','Fill a butter-pastry shell with onion and a milk-and-egg custard.','Bake and let the tart settle before cutting.']},
+ country:{category:'soup',station:'range',ingredients:{litfood_country:2,potato:1,onion:1,butter:1},portions:4,price:6,minutes:30,steps:['Soften the onion in butter and simmer a potato for body.','Add the peas near the end and blend a bright garden soup.']},
+ manor:{category:'baking',station:'oven',ingredients:{litfood_manor:1,flour:1,butter:1,sugar:1,egg:1},portions:6,price:5,minutes:50,steps:['Cream butter and sugar, then fold in eggs and flour.','Stir through the caraway seeds and bake a plain afternoon cake.']},
+ sanatorium:{category:'soup',station:'range',ingredients:{litfood_sanatorium:1,potato:1,onion:1,milk:1,herbs:1},portions:3,price:7,minutes:40,steps:['Simmer peeled chestnuts with potato and onion.','Blend the pot, loosen with milk, and finish with a little thyme.']},
+ venice:{category:'main',station:'range',ingredients:{litfood_venice:1,mushroom:1,butter:1,cheese:1},portions:3,price:8,minutes:35,steps:['Stir the polenta into a soft porridge.','Brown the mushrooms in butter.','Fold cheese into the polenta and spoon the mushrooms over it.']},
+ island:{category:'main',station:'range-and-griddle',ingredients:{litfood_island:1,flour:1,butter:1,onion:1,carrot:1,herbs:1},portions:4,price:7,minutes:50,steps:['Set an onion-and-carrot broth to simmer.','Mix oats, flour and butter into a simple dough.','Cook the oatcakes on the griddle and serve beside the broth.']},
+ caribbean:{category:'main',station:'range',ingredients:{litfood_caribbean:1,fish:1,onion:1,oil:1,salt:1},portions:3,price:9,minutes:35,steps:['Cook the village rice in a covered pot.','Pan-cook the fish with onion and a little salt.','Bring rice and fish to the table together.']},
+ festival:{category:'main',station:'range',ingredients:{litfood_festival:1,potato:1,onion:1,egg:2,oil:1},portions:4,price:7,minutes:35,steps:['Soften the potato, onion and sweet peppers.','Fold them into beaten eggs and cook a thick Spanish tortilla.','Rest before slicing for the café table.']},
+ manhattan:{category:'light-meal',station:'griddle',ingredients:{litfood_manhattan:1,litfood_concrete:1,butter:1},portions:2,price:6,minutes:12,steps:['Cut the sourdough and butter its outer sides.','Griddle the cheddar sandwich until the center melts.']},
+ newfoundland:{category:'main',station:'range',ingredients:{litfood_newfoundland:1,potato:2,onion:1,milk:1,butter:1},portions:4,price:9,minutes:80,steps:['Rinse and soak the salt cod for the kitchen batch.','Poach the prepared cod; cook potatoes and onion separately.','Fold the fish and vegetables together with warm milk and butter.']},
+ wyoming:{category:'baking',station:'oven',ingredients:{litfood_wyoming:1,flour:1,butter:1,bakingpowder:1},portions:6,price:4,minutes:25,steps:['Cut cold butter into the flour and leavening.','Fold in buttermilk, cut the biscuits and bake a tray of six.']},
+ ashenroad:{category:'main',station:'range',ingredients:{litfood_ashenroad:1,onion:1,carrot:1,potato:1,herbs:1},portions:4,price:5,minutes:40,steps:['Rinse the lentils and start them in water with onion and carrot.','Add diced potato and herbs, leaving enough broth for another bowl.']},
+ prague:{category:'main',station:'range',ingredients:{litfood_prague:1,potato:2,egg:1,salt:1},portions:4,price:7,minutes:40,steps:['Mash the cooked potatoes and let them cool.','Work in rye flour, egg and salt.','Shape small dumplings and poach them gently.']},
+ lisbon:{category:'hot-drink',station:'kettle',ingredients:{litfood_lisbon:1,litfood_writers:1},portions:2,price:4,minutes:8,steps:['Brew the roasted coffee in fresh water.','Add a small measure of cinnamon and pour two cups. No flour belongs in this pot.']},
+ suffolk:{category:'soup',station:'range',ingredients:{litfood_suffolk:1,leek:2,carrot:1,onion:1,butter:1},portions:4,price:7,minutes:55,steps:['Wash and soften the leeks with onion and carrot.','Add pearl barley and water; simmer until the grains are tender.']}
+};
+const sharedIngredientSuppliers={
+ litfood_writers:['completed_writers','completed_lisbon'],
+ litfood_ranch:['completed_ranch','completed_west'],
+ litfood_concrete:['completed_concrete','completed_manhattan']
+};
+const regionalSupplyPrices={vienna:6,maine:9,writers:4,cider:5,bells:5,west:5,eden:6,ranch:5,harbor:7,estate:5,motor:6,desert:4,concrete:7,openroad:6,university:4,wilderness:5,milltown:5,paris:3,country:5,manor:4,sanatorium:7,venice:5,island:4,caribbean:5,festival:5,manhattan:5,newfoundland:8,wyoming:5,ashenroad:4,prague:4,lisbon:7,suffolk:4};
 // Original regional content extends the same inventory, furniture and guest systems.
 for(const [i,r] of literaryRegions.entries()){
  const story=literaryStories[r.id];
- itemDefs[r.ingredientId]={name:r.ingredient,icon:['maine','harbor','caribbean','newfoundland'].includes(r.id)?'soup':['cider','eden','motor','estate'].includes(r.id)?'apple':'herbs',description:`From ${r.zh}. ${r.host} taught you this recipe; see “${story.title}”.`};
- itemDefs[r.recipeId]={name:r.recipe,icon:r.id==='lisbon'?'tea':'soup',description:`A recipe learned in ${r.zh}. Cook and serve it by the portion at the hotel.`};
- recipes.push({id:r.recipeId,name:r.recipe,origin:`${r.host} · ${r.name}`,ingredients:{[r.ingredientId]:1,[['flour','potato','milk'][i%3]]:1},portions:3,price:6+i%4,minutes:20+i%3*5,unlock:`recipe_${r.id}`});
+ const meal=regionalRecipeData[r.id];
+ itemDefs[r.ingredientId]={name:r.ingredient,icon:['maine','harbor','caribbean','newfoundland'].includes(r.id)?'soup':['cider','eden','motor','estate'].includes(r.id)?'apple':'herbs',description:`A counted pantry ingredient introduced through ${r.zh}. A returned supplier can deliver it in small daily lots.`};
+ itemDefs[r.recipeId]={name:meal.name||r.recipe,icon:r.id==='lisbon'?'tea':'soup',description:`${meal.steps.join(' ')} Learned in ${r.zh}; a recipe for the game, not a passage from the source book.`};
+ recipes.push({id:r.recipeId,name:meal.name||r.recipe,origin:`${r.host} · ${r.name}`,...meal,unlock:`recipe_${r.id}`});
+ stock.push({id:r.ingredientId,amount:3,price:regionalSupplyPrices[r.id],unlockAny:sharedIngredientSuppliers[r.ingredientId]||[`completed_${r.id}`],perDay:2,sourceRegion:r.id});
  const w=['university','milltown','paris','country','lisbon'].includes(r.id)?3.1:['wilderness','manhattan'].includes(r.id)?1.3:2.3;
  const h=['vienna','maine','sanatorium'].includes(r.id)?2.8:['university','milltown','paris','lisbon'].includes(r.id)?2.5:2.2;
  furnitureDefs[r.furnitureId]={name:r.souvenir,group:r.keepsakeGroup,sprite:r.sprite,w,h,depth:['estate','motor','manhattan','wilderness','prague'].includes(r.id)?.45:1,comfort:['vienna','maine','country','sanatorium'].includes(r.id)?3:1,warmth:['west','ashenroad'].includes(r.id)?3:1,function:['writers','university','paris','lisbon'].includes(r.id)?'writing':['openroad','festival'].includes(r.id)?'music':'memory',price:0,unique:true,unlock:`completed_${r.id}`,story:`“${story.title}”\nBrought home after your encounter with ${r.host}. ${r.practice}.`};
@@ -131,8 +211,9 @@ characters.push(...supportingCast.map(c=>({...c,sprite:'guest0'})));
 
 // Raster aspect ratios and physical collision depths are separate quantities.
 // A quill above a desk or a tabletop bell must not gain a person-sized footprint.
-const calibratedDepth={coffeetable:.65,stool:.45,painting:0,clock:.5,flowers:0,luggage:.4,keyrack:0,oillamp:.15,breakfast:0,sconce:0,plantstand:.45,umbrellas:.35,diningchair:.6,piano:1.1,sidetable:.45,windowbench:.65,counter:1.1,fireplace:1.1,window:0,bookcase:.55,sofa:1.1,armchair:.8,bed:1.8,door:0,diningtable:1.1,stove:1,pantry:.65,fern:.45,rug:0,braidedrug:0,desk:.9,lamp:.15,chair:.85,photo:0,
+const calibratedDepth={coffeetable:.65,stool:.45,painting:0,clock:.5,flowers:0,luggage:.4,keyrack:0,oillamp:.15,breakfast:0,sconce:0,plantstand:.45,umbrellas:.35,diningchair:.6,piano:1.1,sidetable:.45,windowbench:.65,counter:1.1,prepbench:.9,fireplace:1.1,window:0,bookcase:.55,sofa:1.1,armchair:.8,bed:1.8,door:0,diningtable:1.1,stove:1,pantry:.65,fern:.45,rug:0,braidedrug:0,desk:.9,lamp:.15,chair:.85,photo:0,
  lit_vienna:.55,lit_maine:.75,lit_writers:.15,lit_cider:.65,lit_bells:0,lit_west:.15,lit_eden:.7,lit_ranch:0,lit_harbor:.35,lit_estate:.15,lit_motor:.15,lit_desert:.15,lit_concrete:.2,lit_openroad:.3,lit_university:.65,lit_wilderness:0,lit_milltown:1.1,lit_paris:.9,lit_country:.7,lit_manor:0,lit_sanatorium:1,lit_venice:0,lit_island:.55,lit_caribbean:.15,lit_festival:.3,lit_manhattan:0,lit_newfoundland:.8,lit_wyoming:0,lit_ashenroad:.4,lit_prague:0,lit_lisbon:.7,lit_suffolk:0};
+Object.assign(calibratedDepth,{panrail:0,sink:.75,produce:.83,trolley:.72});
 for(const [type,hint]of Object.entries(furnitureScaleHints))Object.assign(furnitureDefs[type],{w:hint.targetW,h:hint.targetH,depth:calibratedDepth[type]});
 const supportingIndexes={};
 for(const c of characters){

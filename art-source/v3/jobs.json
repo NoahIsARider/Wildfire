@@ -3112,5 +3112,103 @@
     "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-652a2006-bbc8-48d3-b2e5-8f671a1003eb.png",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "kitchen-prep-v4",
+    "group": "kitchen-v4",
+    "names": [
+      "prep-table"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": true,
+    "prompt": "ONE isolated independent furniture sprite for Wildfire, a mature European hand-inked literary hotel game, style matching the attached approved hotel reference only. A practical rustic kitchen preparation bench: wide sturdy honey-brown butcher-block wooden worktop, open lower shelf with two wicker baskets, a folded cream kitchen towel, a small plain mixing bowl, one rolling pin, a cutting board with two carrots and a sprig of herbs. Clearly a COOK'S working bench. ABSOLUTELY NO ledger, open book, ink pen, lamp, desk bell, reception fittings, office drawers, cash register or dining place setting. No people. Fixed elevated 2D RPG view: front face visible, upper surface visible, parallel horizontal edges, no diamond isometric perspective. Width about twice total visible height; this table will stand at about waist height beside an adult. Mature irregular dark ink contours, subtly stepped pixel grain, muted warm ochre wood/cream/olive accents, uncluttered readable silhouette, clean transparent outside. Whole object including feet fully within frame with ample transparent margins. No floor patch, no backdrop, no text, no UI, no shadow cast outside its own small footprint, no decorative frame. This is a reusable object sprite, never a whole scene.",
+    "hint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-ea57de6b-a2d4-4072-a71b-19a2bde1c383.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-ea57de6b-a2d4-4072-a71b-19a2bde1c383.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "pantry-icons-v4",
+    "group": "icons",
+    "names": [
+      "butter",
+      "egg",
+      "sugar",
+      "salt",
+      "onion",
+      "carrot",
+      "yeast",
+      "bakingpowder",
+      "blacktea",
+      "oil",
+      "cheese",
+      "fish",
+      "rice",
+      "ginger",
+      "cider",
+      "leek"
+    ],
+    "cols": 4,
+    "rows": 4,
+    "transparent": true,
+    "prompt": "Production inventory icon atlas for Wildfire, exactly FOUR columns by FOUR rows, SIXTEEN separate equal cells. Transparent background with alpha0 in all empty margins and between all cells; no white canvas, no colored atmospheric haze. One complete distinct object/group isolated per cell, ample margins, no neighboring overlap. Mature European hand-ink storybook game style, subtly irregular pixel-cluster outlines, muted cream/ochre/olive/rust pigments, simple readable silhouettes at32px. Fixed small 3/4 top-down object view. Row1 left to right: a wrapped pat of yellow butter on plain unfolded cream paper; two brown eggs; a small open paper sugar bag with visible white sugar crystals; a short cream ceramic salt shaker. Row2: one golden onion; a small bundle of orange carrots with leafy tops; a flat sealed plain brown yeast sachet with absolutely no writing; a short open silver baking-powder tin with a little white powder visible. Row3: an open kraft pouch of dark loose black tea leaves; a slender olive-green cooking-oil bottle; a small orange cheddar wedge; two pale raw white-fish fillets on a small plain dish. Row4: a small bowl of uncooked individual rice grains; a knobbly ginger root; one amber-brown apple cider bottle with a tiny simple apple symbol but no letters; two slender white-and-green leeks. NO labels, no words, no alphabet letters, no numbers, no frames, no grid lines, no UI panels, no plate decorations, no giant shadows or floor patch, no people. Keep ingredients credible, recognizable and useful in a cooking game, distinct silhouettes not sixteen identical packages.",
+    "hint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-71143122-c336-4a40-9e10-de053be1a4cc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-71143122-c336-4a40-9e10-de053be1a4cc.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "tide-v5",
+    "group": "ground-shores-v4",
+    "names": [
+      "tide"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-e684459b-f96d-4c31-9c04-1d5886ac5d3c.png",
+    "prompt": "Irregular tidal coves with broken ivory foam and petrol water on transparent sand, using quiet-water as reference.",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "strand-v5",
+    "group": "strand",
+    "names": [
+      "palm",
+      "twins",
+      "skiff",
+      "drift"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-c6b40bd0-b341-471d-ac1d-2ba07e1ed608.png",
+    "prompt": "Hand inked Caribbean fishing village palms, worn skiff and dune grasses, independent sprites.",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "scullery-v5",
+    "group": "kitchen-v4",
+    "names": [
+      "panrail",
+      "sink",
+      "produce",
+      "trolley"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-27f587c5-a218-43f8-8c0e-a04424c14a2a.png",
+    "prompt": "Four hand inked sprites based on the kitchen gameplay capture, herb shelf, enamel sink, market crates and tea trolley.",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

@@ -1,0 +1,437 @@
+{
+  "scenes": [
+    {
+      "place": "maine",
+      "samples": [
+        {
+          "x": 25.92665745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.197707458563542,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563543,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.141774999999992,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "harbor",
+      "samples": [
+        {
+          "x": 25.926982458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.19868245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.35988245856354,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.14177499999999554,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "island",
+      "samples": [
+        {
+          "x": 25.87303245856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.14310745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563544,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.14144999999999186,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "caribbean",
+      "samples": [
+        {
+          "x": 25.926657458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.251657458563546,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.360207458563554,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.1414499999999812,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "newfoundland",
+      "samples": [
+        {
+          "x": 25.926657458563543,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.197382458563542,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.36020745856354,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.1414499999999954,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "suffolk",
+      "samples": [
+        {
+          "x": 25.926657458563547,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.19770745856356,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        },
+        {
+          "x": 26.359882458563565,
+          "y": 14.5,
+          "direction": "east"
+        }
+      ],
+      "shoreClearance": 0.14177499999997067,
+      "originalTideSha256": "d6423a3f501d83651a56c12550ea79cf7e088ecf5902d805cdc03ce0ff48d3ec",
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "errors": []
+}

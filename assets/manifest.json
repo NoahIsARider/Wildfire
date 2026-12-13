@@ -2560,6 +2560,54 @@
     ]
   },
   {
+    "path": "assets/app/wildfire-64.png",
+    "source": "art-source/branding/wildfire-icon-master.png",
+    "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+    "operation": "format-export",
+    "size": [
+      64,
+      64
+    ],
+    "direction": "keeper-portrait-and-wildfire",
+    "note": "Standard icon size export only; illustration and alpha authored by AI."
+  },
+  {
+    "path": "assets/app/wildfire-192.png",
+    "source": "art-source/branding/wildfire-icon-master.png",
+    "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+    "operation": "format-export",
+    "size": [
+      192,
+      192
+    ],
+    "direction": "keeper-portrait-and-wildfire",
+    "note": "Standard icon size export only; illustration and alpha authored by AI."
+  },
+  {
+    "path": "assets/app/wildfire-256.png",
+    "source": "art-source/branding/wildfire-icon-master.png",
+    "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+    "operation": "format-export",
+    "size": [
+      256,
+      256
+    ],
+    "direction": "keeper-portrait-and-wildfire",
+    "note": "Standard icon size export only; illustration and alpha authored by AI."
+  },
+  {
+    "path": "assets/app/wildfire-512.png",
+    "source": "art-source/branding/wildfire-icon-master.png",
+    "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+    "operation": "format-export",
+    "size": [
+      512,
+      512
+    ],
+    "direction": "keeper-portrait-and-wildfire",
+    "note": "Standard icon size export only; illustration and alpha authored by AI."
+  },
+  {
     "path": "assets/v3/tiles/oak.png",
     "source": "art-source/v3/tiles.png",
     "cell": 0,
@@ -63844,6 +63892,526 @@
       256,
       2157,
       481
+    ]
+  },
+  {
+    "path": "assets/v3/kitchen-v4/prep-table.png",
+    "source": "art-source/v3/kitchen-prep-v4.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1462,
+      737
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "kitchen-prep-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "b6b235e7b0511a46406f758e04ee1926a88838f15eb15f9b95b64126cc9c9c4d",
+    "sourceRect": [
+      156,
+      111,
+      1618,
+      848
+    ]
+  },
+  {
+    "path": "assets/v3/icons/butter.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      295,
+      245
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      16,
+      53,
+      311,
+      298
+    ]
+  },
+  {
+    "path": "assets/v3/icons/egg.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      241,
+      201
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      358,
+      85,
+      599,
+      286
+    ]
+  },
+  {
+    "path": "assets/v3/icons/sugar.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      231,
+      270
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      677,
+      36,
+      908,
+      306
+    ]
+  },
+  {
+    "path": "assets/v3/icons/salt.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      169,
+      223
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      1022,
+      63,
+      1191,
+      286
+    ]
+  },
+  {
+    "path": "assets/v3/icons/onion.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      208,
+      265
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      53,
+      335,
+      261,
+      600
+    ]
+  },
+  {
+    "path": "assets/v3/icons/carrot.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      283,
+      297
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      332,
+      320,
+      615,
+      617
+    ]
+  },
+  {
+    "path": "assets/v3/icons/yeast.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 6,
+    "operation": "crop-only",
+    "size": [
+      226,
+      228
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      665,
+      356,
+      891,
+      584
+    ]
+  },
+  {
+    "path": "assets/v3/icons/bakingpowder.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 7,
+    "operation": "crop-only",
+    "size": [
+      202,
+      223
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      1005,
+      365,
+      1207,
+      588
+    ]
+  },
+  {
+    "path": "assets/v3/icons/blacktea.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 8,
+    "operation": "crop-only",
+    "size": [
+      262,
+      268
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      17,
+      642,
+      279,
+      910
+    ]
+  },
+  {
+    "path": "assets/v3/icons/oil.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 9,
+    "operation": "crop-only",
+    "size": [
+      100,
+      290
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      424,
+      624,
+      524,
+      914
+    ]
+  },
+  {
+    "path": "assets/v3/icons/cheese.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 10,
+    "operation": "crop-only",
+    "size": [
+      291,
+      260
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      658,
+      672,
+      949,
+      932
+    ]
+  },
+  {
+    "path": "assets/v3/icons/fish.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 11,
+    "operation": "crop-only",
+    "size": [
+      303,
+      276
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      949,
+      656,
+      1252,
+      932
+    ]
+  },
+  {
+    "path": "assets/v3/icons/rice.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 12,
+    "operation": "crop-only",
+    "size": [
+      266,
+      238
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      18,
+      968,
+      284,
+      1206
+    ]
+  },
+  {
+    "path": "assets/v3/icons/ginger.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 13,
+    "operation": "crop-only",
+    "size": [
+      244,
+      233
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      343,
+      966,
+      587,
+      1199
+    ]
+  },
+  {
+    "path": "assets/v3/icons/cider.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 14,
+    "operation": "crop-only",
+    "size": [
+      241,
+      290
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      708,
+      932,
+      949,
+      1222
+    ]
+  },
+  {
+    "path": "assets/v3/icons/leek.png",
+    "source": "art-source/v3/pantry-icons-v4.png",
+    "cell": 15,
+    "operation": "crop-only",
+    "size": [
+      300,
+      294
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pantry-icons-v4",
+    "extractionVersion": 3,
+    "sourceSha256": "2125ccb13c811819a43446fcbcb005605d063eecfefd72468922ca36354fbd7d",
+    "sourceRect": [
+      949,
+      932,
+      1249,
+      1226
+    ]
+  },
+  {
+    "path": "assets/v3/ground-shores-v4/tide.png",
+    "source": "art-source/v3/tide-v5.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      905,
+      1536
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "tide-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "ee517e3d599fc545935feda19ab4cccbd263aa86128139c9f251dbdab2f99734",
+    "sourceRect": [
+      119,
+      0,
+      1024,
+      1536
+    ]
+  },
+  {
+    "path": "assets/v3/strand/palm.png",
+    "source": "art-source/v3/strand-v5.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      407,
+      582
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "strand-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "0253eb296a4eb2e2d8b1ab97dbb827e26192a25e7ef0ca553158220fbfbe137d",
+    "sourceRect": [
+      123,
+      26,
+      530,
+      608
+    ]
+  },
+  {
+    "path": "assets/v3/strand/twins.png",
+    "source": "art-source/v3/strand-v5.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      469,
+      457
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "strand-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "0253eb296a4eb2e2d8b1ab97dbb827e26192a25e7ef0ca553158220fbfbe137d",
+    "sourceRect": [
+      737,
+      150,
+      1206,
+      607
+    ]
+  },
+  {
+    "path": "assets/v3/strand/skiff.png",
+    "source": "art-source/v3/strand-v5.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      564,
+      257
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "strand-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "0253eb296a4eb2e2d8b1ab97dbb827e26192a25e7ef0ca553158220fbfbe137d",
+    "sourceRect": [
+      27,
+      839,
+      591,
+      1096
+    ]
+  },
+  {
+    "path": "assets/v3/strand/drift.png",
+    "source": "art-source/v3/strand-v5.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      569,
+      319
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "strand-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "0253eb296a4eb2e2d8b1ab97dbb827e26192a25e7ef0ca553158220fbfbe137d",
+    "sourceRect": [
+      657,
+      776,
+      1226,
+      1095
+    ]
+  },
+  {
+    "path": "assets/v3/kitchen-v4/panrail.png",
+    "source": "art-source/v3/scullery-v5.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      574,
+      478
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "scullery-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "2de3c648b6f6370879560312cdbca6d79085ca814a992435fc06a3ef340b870a",
+    "sourceRect": [
+      21,
+      78,
+      595,
+      556
+    ]
+  },
+  {
+    "path": "assets/v3/kitchen-v4/sink.png",
+    "source": "art-source/v3/scullery-v5.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      565,
+      470
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "scullery-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "2de3c648b6f6370879560312cdbca6d79085ca814a992435fc06a3ef340b870a",
+    "sourceRect": [
+      659,
+      92,
+      1224,
+      562
+    ]
+  },
+  {
+    "path": "assets/v3/kitchen-v4/produce.png",
+    "source": "art-source/v3/scullery-v5.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      571,
+      393
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "scullery-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "2de3c648b6f6370879560312cdbca6d79085ca814a992435fc06a3ef340b870a",
+    "sourceRect": [
+      36,
+      775,
+      607,
+      1168
+    ]
+  },
+  {
+    "path": "assets/v3/kitchen-v4/trolley.png",
+    "source": "art-source/v3/scullery-v5.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      548,
+      472
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "scullery-v5",
+    "extractionVersion": 3,
+    "sourceSha256": "2de3c648b6f6370879560312cdbca6d79085ca814a992435fc06a3ef340b870a",
+    "sourceRect": [
+      669,
+      706,
+      1217,
+      1178
     ]
   }
 ]

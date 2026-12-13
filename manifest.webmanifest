@@ -1,1 +1,1 @@
-{"name":"A Hotel for Strangers","short_name":"Strangers","start_url":"/","display":"fullscreen","background_color":"#261a13","theme_color":"#261a13","icons":[{"src":"/assets/items/leaf.png","sizes":"any","type":"image/png"}]}
+{"name":"Wildfire — A Hotel for Strangers","short_name":"Wildfire","start_url":"/","display":"fullscreen","background_color":"#261a13","theme_color":"#261a13","icons":[{"src":"/assets/app/wildfire-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/app/wildfire-512.png","sizes":"512x512","type":"image/png"}]}

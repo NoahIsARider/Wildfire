@@ -1,0 +1,11 @@
+import {writeFile} from 'node:fs/promises';
+import {recipes,itemDefs,stock} from '../src/content.mjs';
+const text=['# Hotel recipe register','','Forty original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility.','','## Prepared dishes','', '| Dish | Kind / station | Actual ingredients | Portions | Game minutes |', '|---|---|---|---|---|'];
+for(const r of recipes)text.push(`| ${r.name} | ${r.category} / ${r.station} | ${Object.entries(r.ingredients).map(([id,n])=>`${n} × ${itemDefs[id].name}`).join('; ')} | ${r.portions} | ${r.minutes} |`);
+text.push('','## Preparation records','');
+for(const r of recipes)text.push(`### ${r.name}`,'',`${r.origin}.`, '',...r.steps.map((step,i)=>`${i+1}. ${step}`),'');
+text.push('## Returning suppliers','','Common staples can be ordered from the pantry. Regional and identified wild ingredients carry explicit unlock requirements and finite daily delivery lots. A returned regional contact opens the ingredient chain required for their recipe; selected shared foods may have more than one qualifying returned contact. Ordering does not grant a recipe, journey completion or a narrative reward.','','| Ingredient | Lot size | Base price | Any qualifying flag | Daily lots |','|---|---|---|---|---|');
+for(const s of stock.filter(s=>s.unlockAny))text.push(`| ${itemDefs[s.id].name} | ${s.amount} | $${s.price} | ${s.unlockAny.join(', ')} | ${s.perDay} |`);
+text.push('','The register describes current content data. Runtime ordering gates, finite stock, first-day supplies, migration and actual icon files must also pass their integration checks before this is called complete.');
+await writeFile('documentation/kitchen-recipe-register.md',text.join('\n')+'\n');
+console.log('Exported '+recipes.length+' authored recipe records');

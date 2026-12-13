@@ -10,6 +10,7 @@ import {supportingPresent,supportingQuote,routeEvidenceProps} from './region-voi
 import {returningVoice} from './returning-voices.mjs';
 import {regionComposition} from './scene-composition.mjs';
 import {groundHTML} from './ground.mjs';
+import {houseGatheringsPanel} from './house-ui.mjs';
 
 const director=new ActorDirector();
 const cameras=Object.freeze({indoor:Object.freeze({scale:1.28,x:-320,y:-140}),outdoor:Object.freeze({scale:.92,x:64,y:-20})});
@@ -26,6 +27,8 @@ const icon=(id,cls='')=>`<img class="${cls}" src="${inventoryPath(id,itemDefs[id
 const portrait=(person,cls='')=>`<img class="${cls}" src="${actorPath(person.id,'south',0,person.portraitGroup||'npcs',person.sprite||person.id)}" alt="" draggable="false">`;
 let readingRegion='mountains';
 let inspectedEvidence=null;
+let houseSection='plan',houseOperation='',houseRecipe='',houseAnswer='',houseAnswerError=false;
+let renderedGathering='';
 let state,saveWarning='',panel=null,tab='',selectedGuest='elias',selectedPerson='clara',letterId='welcome',conversation='',paused=false,arrange=null,ghost=null,path=[],pendingInteraction=null;
 let toastTimer,lastFrame=performance.now(),clockAccumulator=0,autosaveAccumulator=0,walkFrame=0,keys=new Set(),previousFocus=null;
 let startupReady=false;
@@ -62,7 +65,10 @@ function renderTime(){
  $('#date-panel').innerHTML=`${img('ui-icons','calendar','hud-symbol')}<div class="date">${dateText()}</div><div class="time">${timeText()}</div><div class="weather">${state.place==='mountains'?'WINTER · SNOWFALL':'AUTUMN · '+state.weather.toUpperCase()}${panel||arrange||paused?' · PAUSED':''}</div>`;
 }
 function renderHUD(){
- const actions={lobby:[['Arrivals','frontdesk'],['Post','letters'],['Sorrow & Bram','animals']],kitchen:[['Cookbook','recipes'],['Pantry supplies','shop']],dining:[['Serve a meal','serve']]};
+ const gathering=engine.practiceActivityStatus(state),gatherLabel=gathering?`Gathering · until ${Math.floor(gathering.endMinute/60)%12||12}:${String(Math.floor(gathering.endMinute%60)).padStart(2,'0')}`:'House gatherings';
+ renderedGathering=gathering?.id||'';
+ const actions={lobby:[['Arrivals','frontdesk'],['Post','letters'],['Sorrow & Bram','animals'],[gatherLabel,'gatherings']],kitchen:[['Cookbook','recipes'],['Pantry supplies','shop']],dining:[['Serve a meal','serve'],[gatherLabel,'gatherings']],library:[[gatherLabel,'gatherings']]};
+ if(['garden','dining'].includes(state.place)&&state.dogFollowing)(actions[state.place]??=[]).push([engine.walkScene(state).title,'animals']);
  $('#scene-actions').innerHTML=(actions[state.place]||[]).map(([name,dest])=>`<button data-action="open:${dest}">${name}</button>`).join('');
  $('#navigation').innerHTML=nav.map(([label,ic,action])=>`<button data-action="nav:${action}" aria-label="${label}" title="${label}" class="${(state.place===action||panel===action||action==='rooms'&&state.place.startsWith('room'))?'active':''}" ${state.place===action?'aria-current="page"':''}>${icon(ic)}<span>${label}</span></button>`).join('');
  renderTime();
@@ -93,13 +99,21 @@ function objectHTML(obj){
  const d=objectDef(obj.type);if(!d)return '';
  const cls=`object${d.floor?' floor-object':''}${obj.scenery?' scenery':''}${obj.type==='fireplace'?' hearth':''}${arrange?.movingId===obj.id?' selected':''}`;
  const label=obj.label||d.name;
- return `<button class="${cls}" data-object="${esc(obj.id)}" data-label="${esc(label)}" aria-label="${esc(label)}${arrange?' — move furniture':''}" style="left:${obj.x*TILE}px;top:${(obj.y-d.h)*TILE}px;width:${d.w*TILE}px;height:${d.h*TILE}px;z-index:${d.floor?1:Math.round(obj.y*10)+10}">${img(d.group,d.sprite)}${Number.isInteger(obj.room)?`<span class="room-label">${state.rooms[obj.room]?.number||101+obj.room}</span>`:''}</button>`;
+ const layer=d.floor?1:d.wall&&obj.y<=7?65:Math.round(obj.y*10)+10;
+ return `<button class="${cls}" data-object="${esc(obj.id)}" data-label="${esc(label)}" aria-label="${esc(label)}${arrange?' — move furniture':''}" style="left:${obj.x*TILE}px;top:${(obj.y-d.h)*TILE}px;width:${d.w*TILE}px;height:${d.h*TILE}px;z-index:${layer}">${img(d.group,d.sprite)}${Number.isInteger(obj.room)?`<span class="room-label">${state.rooms[obj.room]?.number||101+obj.room}</span>`:''}</button>`;
 }
 let actorPositions=new Map();
 let renderedPeople='';
+function characterSignature(people=currentCharacters()){
+ const attending=new Map(engine.practiceParticipants(state).map(person=>[person.id,person.activityId]));
+ return people.map(c=>c.id+'@'+(attending.get(c.id)||'home')).sort().join('|');
+}
 function currentCharacters(){
  const arriving=new Set(engine.todaysGuests(state).map(g=>g.id)),staying=new Set(state.rooms.filter(r=>r.guest).map(r=>r.guest.id));
+ const attending=new Map(engine.practiceParticipants(state).map(person=>[person.id,person]));
  return characters.filter(c=>{
+  if(attending.has(c.id))return attending.get(c.id).place===state.place;
+  if(engine.isGuestResting(state,c.id))return false;
   if(c.supporting)return supportingPresent(state,c);
   if(c.hotelGuest)return state.place==='lobby'&&(arriving.has(c.id)||staying.has(c.id));
   if(c.route)return c.place===state.place||state.place==='lobby'&&(arriving.has(c.id)||staying.has(c.id));
@@ -126,9 +140,15 @@ function renderWorld(){
   html+=groundHTML(place,state.layouts,interfaceRasters);
  }
  html+=[...scenery(place),...state.layouts[place]].map(objectHTML).join('');
+ const houseEvent=engine.practiceActivityStatus(state);
+ if(houseEvent?.place===place&&houseEvent.recipeId){
+  const table=state.layouts[place].filter(obj=>objectDef(obj.type)?.function==='dining').sort((a,b)=>Math.hypot(a.x-14.5,a.y-12.3)-Math.hypot(b.x-14.5,b.y-12.3))[0];
+  if(table){const def=objectDef(table.type);for(let portion=0;portion<houseEvent.portionsConsumed;portion++)html+=`<img class="house-table-setting" src="${inventoryPath(houseEvent.recipeId)}" alt="A prepared portion for the gathering" style="left:${(table.x+def.w*.38)*TILE+(portion%2)*24}px;top:${(table.y-def.h*.62)*TILE+Math.floor(portion/2)*19}px;z-index:${Math.round(table.y*10)+10}">`;}
+ }
  let migratedCount=0;
- const present=currentCharacters().map(c=>{const migrated=c.place!==place,migration=migrated?migratedCount++:0;return {...c,anchor:migrated?{x:19+(migration%3)*2.5,y:12.5+Math.floor(migration/3)*2}:{x:c.x,y:c.y}};});
- renderedPeople=present.map(c=>c.id).sort().join('|');
+ const activityPlacements=new Map(engine.practiceParticipants(state).map(person=>[person.id,person]));
+ const present=currentCharacters().map(c=>{const visiting=activityPlacements.get(c.id),migrated=c.place!==place,migration=migrated?migratedCount++:0;return {...c,anchor:visiting?{x:visiting.x,y:visiting.y}:migrated?{x:19+(migration%3)*2.5,y:12.5+Math.floor(migration/3)*2}:{x:c.x,y:c.y}};});
+ renderedPeople=characterSignature(present);
  director.sync({place,layouts:state.layouts,characters:present,player:state.player,dogFollowing:state.dogFollowing});
  for(const c of present){
   const pos=director.get(c.id);if(!pos)continue;actorPositions.set(c.id,pos);
@@ -136,7 +156,7 @@ function renderWorld(){
   html+=`<button class="actor" data-person="${c.id}" aria-label="Talk to ${c.name}" style="left:${pos.x*TILE}px;top:${pos.y*TILE}px;z-index:${Math.round(pos.y*10)+11}">${portrait(c)}${urgent||c.route&&!state.literary.progress[c.route]?'<span class="talk-mark">!</span>':''}<span class="actor-name">${esc(c.name)}</span></button>`;
  }
  if(place==='lobby')html+=`<button class="actor animal bear" data-action="pet:bear" aria-label="Care for Bram the bear" style="left:447px;top:755px;z-index:151"><img src="${bearPath(0)}" alt="Sleeping Bram"></button>`;
- if(place==='lobby'||state.dogFollowing)html+=`<button id="dog" class="actor animal" data-action="pet:dog" aria-label="Walk with Sorrow the dog" style="left:570px;top:665px;z-index:145">${icon('dog')}</button>`;
+ if(place==='lobby'||state.dogFollowing)html+=`<button id="dog" class="actor animal" data-action="${engine.walkScene(state).choices?'open:animals':'pet:dog'}" aria-label="Walk with Sorrow the dog" style="left:570px;top:665px;z-index:145">${icon('dog')}</button>`;
  html+=`<div id="player" class="actor" aria-label="You, the hotel keeper"><img src="${actorPath('keeper',state.player.direction,0,'player',state.player.direction+'-0')}" alt=""></div>`;
  $('#world').innerHTML=html;updatePlayer();updateActors(0);
 }
@@ -203,6 +223,7 @@ function apply(result,{refresh=true}={}){
 }
 function closePanel(){releasePerson();panel=null;tab='';$('#modal-layer').hidden=true;keys.clear();previousFocus?.focus?.({preventScroll:true});renderHUD();}
 function show(type,keepTab=false){
+ if(type==='gatherings'&&panel!=='gatherings'){houseAnswer='';houseAnswerError=false;}
  if(arrange)finishArrange();
  if(!panel)previousFocus=document.activeElement;
  panel=type;if(!keepTab)tab='';path=[];pendingInteraction=null;keys.clear();
@@ -310,6 +331,8 @@ function renderPanel(){
  }else if(panel==='animals'){
   heading('The company we keep','BRAM & SORROW','They have made a home here, too.');
   html=`<article class="row">${img('items','bear','row-icon')}<div class="row-main"><h3>Bram</h3><p>A gentle retired bear. Enjoys apples and the warmest part of the rug.</p></div>${btn(state.daily.bear?'Comfortable & fed':'Offer an apple','pet:bear',state.daily.bear||state.place!=='lobby')}</article><article class="row">${img('items','dog','row-icon')}<div class="row-main"><h3>Sorrow</h3><p>A faithful companion. Finds every walk worth taking.</p></div>${btn(state.dogFollowing?'Let him rest':'Come for a walk','pet:dog')}</article>`;
+  const walk=engine.walkScene(state);
+  html+=`<article class="row"><div class="row-main"><h3>${walk.title}${walk.choices?' · 15 min':' '}</h3><p>${walk.text}</p>${walk.echo?'<p>'+walk.echo+'</p>':''}${walk.choices?.map((c,i)=>btn(c,'walk-story:'+i)).join(' ')||''}</div></article>`;
  }else if(panel==='sleep'){
   heading('Let the house rest','ANOTHER DAY KEPT','Tomorrow, someone new will arrive.');
   const income=state.rooms.reduce((n,r)=>n+(r.guest?r.guest.rate:0),0);
@@ -324,6 +347,9 @@ function renderPanel(){
   const obj=state.layouts[state.place].find(o=>o.id===selectedPerson),d=obj&&objectDef(obj.type);if(!d)return closePanel();
   heading(d.name,'AN OBJECT WITH A HISTORY');
   html=`${img(d.group,d.sprite,'ending-photo')}<p class="object-memory">${esc(obj.memory||d.story||'Some things become familiar simply by being here.').replace(/\n/g,'<br>')}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · Makes room for '+d.function:''}</p><div class="actions">${btn('Move this piece',`move:${obj.id}`,obj.fixed||!furnitureDefs[obj.type])}${btn('Put in storage',`store:${obj.id}`,obj.fixed||!furnitureDefs[obj.type],true)}</div>`;
+ }else if(panel==='gatherings'){
+  const view=houseGatheringsPanel(state,{section:houseSection,operationId:houseOperation,recipeId:houseRecipe,answer:houseAnswer,answerError:houseAnswerError});
+  houseOperation=view.operationId;houseRecipe=view.recipeId;heading(view.title,'');html=view.html;
  }else if(panel==='help'){
   heading('Keeper’s guide','');
   html=`<div class="keeper-guide"><div class="guide-motto">Make a little room for everyone.</div><div class="guide-control"><kbd>W A S D</kbd><span>Walk — or click the floor</span></div><div class="guide-control"><kbd>E</kbd><span>Talk · inspect · use</span></div><div class="guide-control"><kbd>B</kbd><span>Move furniture · make it yours</span></div><div class="guide-control"><kbd>J · I · M</kbd><span>Journal · bag · atlas</span></div><div class="guide-control"><kbd>Space</kbd><span>Pause</span></div><div class="guide-control"><kbd>Esc</kbd><span>Close · settings</span></div><div class="guide-start">${icon('key')}<span>Your first day?<br>Give Elias and Ruth a room. Make some tea.</span></div><div class="actions">${btn('Meet the guests','open:frontdesk')}${btn('Keep playing','close',false,true)}</div></div>`;
@@ -442,7 +468,18 @@ document.addEventListener('click',async event=>{
  else if(action==='lit-submit')apply(engine.solveLiteraryWork(state,readingRegion,workPayload(readingRegion,$('#dialog-body'))));
  else if(action==='lit-choice')apply(engine.chooseLiteraryEnding(state,readingRegion,arg));
  else if(action==='lit-practice')apply(engine.activateLiteraryPractice(state,arg));
- else if(action==='lit-evening')apply(engine.hostLiteraryEvening(state));
+ else if(action==='lit-evening'){houseSection='plan';show('gatherings');}
+ else if(action==='house-tab'){houseSection=arg;houseAnswer='';renderPanel();}
+ else if(action==='house-go'){const result=engine.setPlace(state,arg);houseAnswer=result.message;houseAnswerError=!result.ok;apply(result);}
+ else if(action==='house-invite'){const result=engine.invitePracticeGuest(state,arg.replace('~',':'),arg2);houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();}
+ else if(action==='house-wait'){const result=engine.waitForPracticeWindow(state,arg.replace('~',':'));houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();}
+ else if(action==='house-start'){const result=engine.startPracticeActivity(state,arg.replace('~',':'),{recipeId:$('#house-recipe')?.value||houseRecipe});houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();}
+ else if(action==='house-stay'){const result=engine.stayUntilPracticeEnds(state);houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();}
+ else if(action==='house-finish'){const result=engine.finishPracticeActivity(state);houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();}
+ else if(action==='house-quiet'){
+  const minutes=value=>{const [hours,minutes]=String(value||'').split(':').map(Number);return hours*60+minutes;};
+  const result=engine.setGuestQuietHours(state,$('#house-quiet-guest')?.value,minutes($('#house-quiet-start')?.value),minutes($('#house-quiet-end')?.value));houseAnswer=result.message;houseAnswerError=!result.ok;if(!apply(result))renderPanel();
+ }
  else if(action==='lit-home'){show('atlas');tab='home';renderPanel();}
  else if(action==='lit-fragment'){const message=alterDraft(readingRegion,'fragment',Number(arg));if(message)toast(message);renderPanel();}
  else if(action==='lit-order'){alterDraft(readingRegion,arg,Number(arg2));renderPanel();}
@@ -466,7 +503,8 @@ document.addEventListener('click',async event=>{
   const res=engine.talk(state,arg,Number(arg2));conversation=res.message;if(res.ok){selectedPerson=arg;panel='conversation';rerender();if(state.chapterComplete)show('ending');}
  }
  else if(action==='letter'){letterId=arg;if(!state.readLetters.includes(arg))state.readLetters.push(arg);save();show('letter');}
- else if(action==='pet'){apply(engine.pet(state,arg));}
+ else if(action==='walk-story')apply(engine.chooseWalk(state,Number(arg)));
+ else if(action==='pet'){apply(engine.pet(state,arg));if(arg==='dog'&&state.dogFollowing&&engine.walkScene(state).choices)show('animals');}
  else if(action==='travel'){const r=engine.travel(state,arg);if(apply(r)){closePanel();renderWorld();}}
  else if(action==='return'){const r=engine.returnHome(state);if(apply(r)){if(panel)closePanel();renderWorld();}}
  else if(action==='platform')apply(engine.repairPlatform(state));
@@ -494,6 +532,8 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('change',event=>{
  if(!startupReady)return;
+ if(event.target.id==='house-operation'){houseOperation=event.target.value;houseRecipe='';houseAnswer='';renderPanel();}
+ if(event.target.id==='house-recipe'){houseRecipe=event.target.value;renderPanel();}
  if(event.target.id==='delegate'){state.travel.delegated=event.target.checked;save();renderPanel();}
  if(event.target.id==='motion-setting'){state.settings.motion=event.target.checked;renderHUD();save();}
  if(event.target.id==='sound-setting'){if(event.target.checked!==state.settings.sound)toggleSound();renderHUD();}
@@ -561,7 +601,7 @@ function frame(now){
    state.player.direction=Math.abs(dx)>Math.abs(dy)?dx>0?'east':'west':dy>0?'south':'north';walkFrame+=dt*1000;
   }else if(pendingInteraction&&!path.length){const callback=pendingInteraction;pendingInteraction=null;callback();}
   clockAccumulator+=dt;autosaveAccumulator+=dt;
-  if(clockAccumulator>=1){const beforePlace=state.place,beforeDay=state.day;engine.advance(state,clockAccumulator*.7);clockAccumulator=0;renderTime();if(beforePlace!==state.place){renderWorld();renderHUD();}else if(currentCharacters().map(c=>c.id).sort().join('|')!==renderedPeople)renderWorld();if(state.day!==beforeDay){rerender();show('morning');}}
+  if(clockAccumulator>=1){const beforePlace=state.place,beforeDay=state.day;engine.advance(state,clockAccumulator*.7);clockAccumulator=0;renderTime();if(beforePlace!==state.place){renderWorld();renderHUD();}else if(characterSignature()!==renderedPeople)renderWorld();if((engine.practiceActivityStatus(state)?.id||'')!==renderedGathering){renderWorld();renderHUD();save();}if(state.day!==beforeDay){rerender();show('morning');}}
   if(autosaveAccumulator>15){autosaveAccumulator=0;save();}
   updatePlayer();
   const nearest=nearestInteraction();$('#context-hint').hidden=!nearest;if(nearest)$('#context-hint').innerHTML=`<span class="keycap">E</span>${esc(nearest.name)}`;

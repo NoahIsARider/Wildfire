@@ -1,9 +1,11 @@
-import {characters,recipes,itemDefs,furnitureDefs,guestPool,destinations,letters,stock} from './content.mjs';
-import {baseLayouts,objectDef,canStand,walkableTerrain,blockedByObject} from './maps.mjs';
+import {characters,recipes,itemDefs,furnitureDefs,guestPool,destinations,letters,stock,pantryStarter} from './content.mjs';
+import {baseLayouts,libraryLayout,repairUntouchedInteriorDefaults,objectDef,canStand,walkableTerrain,blockedByObject} from './maps.mjs';
 import {supportingPresent,supportingQuote} from './region-voices.mjs';
 import {returningVoice} from './returning-voices.mjs';
 import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
+import {activeHouseRules,activityDefinition,activeHouseActivity,activeHouseParticipants,acceptedPracticeInvitations,practiceInviteeCandidates,invitationReply,houseActivityOptions,houseLedger,guestQuietWindow,guestResting,validateHousePracticeState} from './practice-runtime.mjs';
+export {practiceRuntimeCoverage} from './practice-runtime.mjs';
 export const SAVE_VERSION=1;
 export const clone=value=>structuredClone(value);
 export function safePlayer(place,layouts,preferred={x:18,y:15.5}){
@@ -19,13 +21,13 @@ const ok=(message,extra={})=>({ok:true,message,...extra});
 export function newGame(){
  return {
   version:SAVE_VERSION,day:1,minutes:980,money:250,reputation:3,place:'lobby',player:{x:18,y:13,direction:'south'},
-  inventory:{apple:5,potato:8,herbs:4,flour:6,milk:4,timber:6},furnitureStock:{fern:1,lamp:1,braidedrug:1},
+  inventory:{apple:5,potato:8,herbs:4,flour:6,milk:4,timber:6,...pantryStarter},furnitureStock:{fern:1,lamp:7,flowers:2,braidedrug:1},
   rooms:Array.from({length:6},(_,i)=>({id:i,number:101+i,name:['The Maple Room','The Forest Room','The Reading Room','The Blue Room','The Garden Room','The Attic Room'][i],rate:[22,22,18,12,18,12][i],trait:['view','view','quiet','quiet','garden','affordable'][i],dirty:i===5,repair:i===3,guest:null})),
-  layouts:clone(baseLayouts),flags:{},relationships:Object.fromEntries(characters.map(c=>[c.id,0])),memories:{},
+  layouts:clone(baseLayouts),flags:{kitchenFitted:true},relationships:Object.fromEntries(characters.map(c=>[c.id,0])),memories:{},
   inbox:['welcome'],readLetters:[],journal:[{day:1,text:'The key feels familiar, though I have never held it before. The hotel is mine to look after now.'}],
-  daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[]},
+  daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}},
   history:[],totalGuests:0,totalMeals:0,travel:{delegated:true,coat:false,cold:100},dogFollowing:false,weather:'Clear',season:'Autumn',
-  lastReport:null,chapterComplete:false,settings:{sound:false,motion:true,volume:.35},literary:{language:'en',studied:{},progress:{},policies:{}}
+  lastReport:null,chapterComplete:false,settings:{sound:false,motion:true,volume:.35},literary:{language:'en',studied:{},progress:{},policies:{},house:{invitations:[],activities:[]}}
  };
 }
 export function addItem(s,id,n=1){if(!itemDefs[id]||!Number.isInteger(n)||n<1)throw new Error('Invalid item');s.inventory[id]=(s.inventory[id]||0)+n;}
@@ -52,6 +54,7 @@ export function todaysGuests(s){
 export function advance(s,minutes){
  if(!Number.isFinite(minutes)||minutes<0)return;
  s.minutes+=minutes;
+ settleHouseActivities(s);
  const consent=s.literary?.progress?.motor?.sceneConsent;if(consent?.guestConversation&&(consent.day!==s.day||s.minutes>=consent.untilMinute))consent.guestConversation=false;
  if(s.place==='mountains'){
   s.travel.cold=Math.max(0,s.travel.cold-minutes*(s.travel.coat?.07:.25));
@@ -60,6 +63,7 @@ export function advance(s,minutes){
  if(s.minutes>=1440)nextDay(s);
 }
 export function nextDay(s){
+ settleHouseActivities(s,1440);
  const returningFrom=s.place;
  const income=s.rooms.reduce((n,r)=>n+(r.guest?r.guest.rate:0),0);
  const expenses=6+(s.flags.library?2:0);
@@ -75,7 +79,7 @@ export function nextDay(s){
  s.lastReport={day:s.day,income,expenses,assistance,departures:names};
  s.day++;s.minutes=420;s.place='lobby';s.player={x:18,y:13,direction:'south'};
  if(isJourney(returningFrom))settleLiteraryHome(s,returningFrom);
- s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[]};
+ s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}};
  s.weather=['Clear','Light rain','Clear','Overcast'][s.day%4];
  addItem(s,'milk',2);
  if(s.flags.bridge&&!s.inbox.includes('railway'))s.inbox.push('railway');
@@ -93,9 +97,9 @@ export function checkIn(s,guestId,roomId){
  const props=roomProperties(s,roomId),match=r.trait===g.preference||(g.preference==='writing'&&props.writing)||(g.preference==='warm'&&props.warmth>=4);
  const rate=Math.min(r.rate,g.budget);
  r.guest={id:g.id,name:g.name,nights:g.nights,rate,satisfaction:match?90:65};
- const policies=Object.entries(s.literary?.policies||{}).filter(([,p])=>p.enabled).map(([id])=>id);
- if(policies.some(id=>['motor','paris','country','wyoming','prague'].includes(id))){r.guest.private=true;remember(s,g.id,'The desk respects the guest’s chosen name, correspondence and sharing permissions.');}
- if(policies.some(id=>['vienna','maine','sanatorium','festival'].includes(id))){r.guest.quietHours=true;r.guest.satisfaction=Math.min(100,r.guest.satisfaction+4);}
+ const rules=activeHouseRules(s);
+ if(rules.correspondenceMode){r.guest.private=true;r.guest.correspondenceMode=rules.correspondenceMode;remember(s,g.id,rules.correspondenceMode==='no-confirmation'?'The desk will not confirm your stay or disclose your address.':'The desk will not confirm your stay; any reply remains your own choice.');}
+ if(rules.ordinaryRestBooking){r.guest.memorialAttendanceRequired=false;remember(s,g.id,'Your room is a place to rest; no exhibit or memorial attendance is required.');}
  s.daily.checked++;s.totalGuests++;s.reputation=Math.min(5,s.reputation+(match?.12:.04));
  s.history.push({day:s.day,type:'checkin',guest:g.id,room:roomId});
  s.relationships[g.id]=(s.relationships[g.id]||0)+1;
@@ -139,11 +143,18 @@ export function serve(s,id){
  for(const room of s.rooms)if(room.guest)room.guest.satisfaction=Math.min(100,room.guest.satisfaction+4);
  s.reputation=Math.min(5,s.reputation+.03);advance(s,10);return ok(`Served ${r.name.toLowerCase()}. +$${r.price}. Someone asks for the recipe.`);
 }
+export function supplyAvailability(s,id){
+ const def=stock.find(x=>x.id===id);if(!def)return {available:false,price:0,remaining:0,locked:true,reason:'This item is not for sale.'};
+ const price=Math.max(1,def.price-activeHouseRules(s).supplyDiscount),locked=!!def.unlockAny?.length&&!def.unlockAny.some(key=>s.flags[key]);
+ const remaining=def.perDay?Math.max(0,def.perDay-(s.daily.supplyOrders?.[id]||0)):null;
+ const reason=locked?'Meet a supplying household on a literary journey first.':remaining===0?'Today’s small delivery has been sold. Try again tomorrow.':s.money<price?'There is not enough in the till.':'';
+ return {available:!reason,price,remaining,locked,reason};
+}
 export function buySupply(s,id){
- const def=stock.find(x=>x.id===id);if(!def)return fail('This item is not for sale.');
- const cooperation=['west','cider','wilderness','ashenroad'].some(id=>s.literary?.policies[id]?.enabled),price=Math.max(1,def.price-(cooperation?1:0));
- if(s.money<price)return fail('There is not enough in the till.');
- s.money-=price;addItem(s,id,def.amount);return ok(`${def.amount} ${itemDefs[id].name.toLowerCase()} added to the pantry.${cooperation?' Cooperative order: $1 saved.':''}`);
+ const def=stock.find(x=>x.id===id),offer=supplyAvailability(s,id);if(!offer.available)return fail(offer.reason);
+ s.money-=offer.price;addItem(s,id,def.amount);
+ if(def.perDay){s.daily.supplyOrders??={};s.daily.supplyOrders[id]=(s.daily.supplyOrders[id]||0)+1;}
+ return ok(`${def.amount} ${itemDefs[id].name.toLowerCase()} added to the pantry.${offer.price<def.price?' Cooperative order: $1 saved.':''}`);
 }
 export function buyFurniture(s,id){
  const d=furnitureDefs[id];if(!d||d.unique||d.wall||id==='counter'||id==='fireplace'||d.unlock&&!s.flags[d.unlock])return fail('That piece is not available yet.');
@@ -152,6 +163,7 @@ export function buyFurniture(s,id){
 }
 export function talk(s,id,choice=0){
  const c=characters.find(c=>c.id===id);if(!c)return fail('Nobody is here just now.');
+ if(guestResting(s,id))return fail('Their agreed quiet window is still open. Leave the conversation for later.');
  if(c.supporting&&!supportingPresent(s,c))return fail('This person is not present for a conversation.');
  const returned=allLiteraryRegions.find(r=>r.characterId===id&&s.literary.progress[r.id]?.stage==='complete'&&['lobby','kitchen','dining','library'].includes(s.place));
  const spoken=returned?returningVoice(s,returned.id):c.supporting?supportingQuote(s,c):c.quote;
@@ -172,6 +184,16 @@ export function talk(s,id,choice=0){
  }
  if(id==='elias'&&s.flags.photoDisplayed){s.flags.eliasReturned=true;s.chapterComplete=true;log(s,'Elias recognized the photograph. The silence that followed was a comfortable one.');return ok('“She kept the kettle,” Elias says. “Of course she did.” For a while, neither of you says anything. There is still tea to make.');}
  advance(s,8);return ok(choice===0?spoken:'You sit together without filling every silence. That seems to be enough.');
+}
+import {checkWalk,walkScene} from './sorrow.mjs';
+export {walkScene};
+export function chooseWalk(s,index){
+ const scene=walkScene(s);
+ if(!scene.choices||![0,1].includes(index))return fail('Come back with Sorrow at the appointed place.');
+ (s.sorrowWalk??=[]).push({day:s.day,choice:index});
+ log(s,scene.title+' · '+scene.results[index]);
+ advance(s,15);
+ return ok(scene.results[index]);
 }
 export function pet(s,animal){
  if(animal==='dog'){
@@ -272,11 +294,12 @@ export function renovate(s){
  const additions=[{id:'library1',type:'bookcase',x:15,y:6.3},{id:'library2',type:'desk',x:17,y:9.5}];
  // Reserve a separate reading room so player layouts are never overwritten.
  s.money-=60;consume(s,{timber:4});s.flags.library=true;
- s.layouts.library=[{id:'lwindow',type:'window',x:14,y:5.8},{id:'lbooks1',type:'bookcase',x:7,y:7},{id:'lbooks2',type:'bookcase',x:11,y:7},{id:'lbooks3',type:'bookcase',x:23,y:7},{id:'ldesk',type:'desk',x:16,y:10},{id:'lsofa',type:'sofa',x:9,y:14},{id:'lrug',type:'rug',x:15,y:15},{id:'lchair',type:'armchair',x:23,y:14},{id:'lexit',type:'door',x:18,y:19.5,fixed:true,action:'lobby'}];
+ s.layouts.library=clone(libraryLayout);
  advance(s,90);log(s,'Opened the old library. The house has another place to be quiet together.');return ok('The library is open. Visit it from the front desk.');
 }
 export function buyCoat(s){if(s.travel.coat)return fail('Your warm coat is already packed.');if(s.money<12)return fail('A warm coat costs $12.');s.money-=12;s.travel.coat=true;return ok('Warm coat packed. Mountain weather will be much easier now.');}
 export function validateSave(value){
+ if(value)checkWalk(value);
  if(!value||value.version!==SAVE_VERSION||!Number.isInteger(value.day)||value.day<1||!Number.isFinite(value.money)||value.money<0||!Number.isFinite(value.minutes)||value.minutes<0||value.minutes>=1440)throw new Error('Invalid save header');
  if(!value.inventory||Object.entries(value.inventory).some(([id,n])=>!itemDefs[id]||!Number.isInteger(n)||n<0||n>99999))throw new Error('Invalid inventory');
  if(!Array.isArray(value.rooms)||value.rooms.length!==6||value.rooms.some((r,i)=>r.id!==i||!Number.isFinite(r.rate)||r.rate<0||r.guest&&(!guestPool.some(g=>g.id===r.guest.id)||!Number.isInteger(r.guest.nights)||r.guest.nights<1||!Number.isFinite(r.guest.rate)||r.guest.rate<0)))throw new Error('Invalid rooms');
@@ -299,6 +322,7 @@ export function validateSave(value){
  const bounded=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
  if(!bounded(value.reputation,0,5)||!Number.isInteger(value.totalGuests)||value.totalGuests<0||!Number.isInteger(value.totalMeals)||value.totalMeals<0)throw new Error('Invalid progression');
  if(!['checked','cooked','served'].every(k=>Number.isInteger(value.daily[k])&&value.daily[k]>=0)||!value.daily.talked.every(id=>characters.some(c=>c.id===id))||!value.daily.gathered.every(k=>typeof k==='string'))throw new Error('Invalid daily activities');
+ if(value.daily.supplyOrders!==undefined&&(!value.daily.supplyOrders||typeof value.daily.supplyOrders!=='object'||Array.isArray(value.daily.supplyOrders)||Object.entries(value.daily.supplyOrders).some(([id,n])=>!stock.find(d=>d.id===id&&d.perDay)||!Number.isInteger(n)||n<0||n>stock.find(d=>d.id===id).perDay)))throw new Error('Invalid daily supply orders');
  if(!Array.isArray(value.readLetters)||value.readLetters.some(k=>!letters[k])||value.journal.length>150||value.journal.some(j=>!j||!Number.isInteger(j.day)||typeof j.text!=='string'||j.text.length>3000))throw new Error('Invalid journal');
  if(Object.entries(value.memories).some(([id,m])=>!characters.some(c=>c.id===id)&&!guestPool.some(g=>g.id===id)||!Array.isArray(m)||m.some(text=>typeof text!=='string'||text.length>3000)))throw new Error('Invalid memories');
  if(Object.values(value.relationships).some(n=>!Number.isInteger(n)||n<0)||!bounded(value.travel.cold,0,100)||typeof value.travel.delegated!=='boolean'||typeof value.travel.coat!=='boolean')throw new Error('Invalid relationships or travel');
@@ -306,6 +330,7 @@ export function validateSave(value){
  if(value.history.length>100000||value.history.some(h=>!h||!Number.isInteger(h.day)||!['checkin','meal'].includes(h.type)))throw new Error('Invalid history');
  const fresh=newGame();
  const s={...fresh,...clone(value),settings:{...fresh.settings,...value.settings},layouts:{...fresh.layouts,...clone(value.layouts)},literary:value.literary?clone(value.literary):fresh.literary};
+ s.daily.supplyOrders??={};
  // Update only authored immovable fixtures. Player furniture, including old
  // movable default props, retains its saved identity, position and memories.
  for(const [place,objects]of Object.entries(fresh.layouts)){
@@ -317,8 +342,25 @@ export function validateSave(value){
   }
   if(isJourney(place))s.layouts[place]=layout.filter(obj=>!(obj.fixed&&['regional-bench','regional-keepsake','regional-plant'].includes(obj.id)&&!objects.some(o=>o.id===obj.id)));
  }
+ repairUntouchedInteriorDefaults(s.layouts,s.furnitureStock);
+ if(!s.flags.kitchenFitted){
+  const kitchen=s.layouts.kitchen;
+  for(const obj of fresh.layouts.kitchen.filter(o=>o.id.startsWith('k-'))){
+   if(kitchen.some(o=>o.id===obj.id))continue;
+   const d=objectDef(obj.type);
+   const crowded=kitchen.some(o=>{
+    const t=objectDef(o.type);
+    return !t.floor&&obj.x<o.x+t.w&&obj.x+d.w>o.x&&obj.y>o.y-t.h&&obj.y-d.h<o.y;
+   });
+   if(!crowded&&kitchen.length<180&&canPlace(s,'kitchen',obj.type,obj.x,obj.y).ok)kitchen.push(clone(obj));
+   else s.furnitureStock[obj.type]=Math.min(99999,(s.furnitureStock[obj.type]||0)+1);
+  }
+  s.flags.kitchenFitted=true;
+ }
  migrateLiteraryLanguage(s);
  validateLiteraryState(s.literary);
+ validateHousePracticeState(s);
+ settleHouseActivities(s);
  if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);
  return s;
 }
@@ -436,14 +478,103 @@ export function activateLiteraryPractice(s,id){
  log(s,`${enabled?'Adopted ':'Paused '}hotel hospitality practice: ${r.practice}.`);return ok(enabled?'Practice active; its provenance and the choice are preserved together.':'Practice paused. The story and objects remain.');
 }
 export function hostLiteraryEvening(s){
- if(!['lobby','dining','library'].includes(s.place))return fail('Arrange the gathering in a hotel common space.');
- if(!['estate','openroad','university','lisbon'].some(id=>s.literary?.policies[id]?.enabled))return fail('Bring home and activate a reading or music practice first.');
- if(s.daily.literaryEvening)return fail('One gathering has already been held today. Leave guests some quiet.');
- const guests=s.rooms.filter(r=>r.guest);if(!guests.length)return fail('Welcome at least one guest before arranging a voluntary gathering.');
- const meal=recipes.find(r=>(s.inventory[r.id]||0)>0);if(!meal)return fail('Prepare a portion of food for participants to share.');
- consume(s,{[meal.id]:1});s.daily.literaryEvening=true;s.money+=Math.min(12,guests.length*4);s.reputation=Math.min(5,s.reputation+.08);
- for(const room of guests)remember(s,room.guest.id,'The hotel offered a reading or music gathering that guests could leave early.');
- advance(s,45);log(s,'A gathering in the common room did not require everyone to speak. Some left early and still kept a memory.');return ok('Gathering recorded. A food portion was consumed and guests kept a memory.');
+ const option=practiceOptions(s).find(option=>['reading','early-music','late-music'].includes(option.kind));
+ if(!option)return fail('Bring home a reading or music arrangement before opening House gatherings.');
+ return startPracticeActivity(s,option.operationId,{});
+}
+
+function ensureHouseLedger(s){return s.literary.house??={invitations:[],activities:[]};}
+function trimHouseLedger(s){
+ const ledger=ensureHouseLedger(s);
+ if(ledger.activities.length>80)ledger.activities=ledger.activities.slice(-80);
+ const retained=new Set(ledger.activities.map(a=>a.id));
+ ledger.invitations=ledger.invitations.filter(i=>i.usedBy?retained.has(i.usedBy):i.day>=s.day-1);
+}
+function finishHouseRecord(s,event,minute){
+ if(event.status!=='active')return;
+ const finished=Math.max(event.startMinute,Math.min(event.endMinute,minute));
+ event.status=finished>=event.endMinute?'completed':'ended-early';event.finishedMinute=finished;event.memoriesRecorded=true;
+ for(const id of event.participants){
+  const left=event.departures.find(d=>d.id===id)?.minute??event.endMinute,attended=Math.min(finished,left)-event.startMinute;
+  if(attended<10)continue;
+  const text=left<event.endMinute?'You kept a place at the gathering and accepted an early departure without asking for a reason.':event.kind==='walk-in-meal'||event.kind==='meal-allocation'?'You offered a real meal without requiring a room booking or a hardship story.':event.kind==='reading'?'You made time for reading without a score, a required speech or a demand to publish.':'You kept the common table open without assigning anyone a compulsory turn as host.';
+  remember(s,id,text);s.relationships[id]=(s.relationships[id]||0)+1;
+ }
+ log(s,`${event.label}: ${event.status==='completed'?'the agreed time ended':'the gathering ended early'}. ${event.participants.length} accepted invitation${event.participants.length===1?'':'s'}; ${event.portionsConsumed} prepared portion${event.portionsConsumed===1?'':'s'} shared. No admission income was collected.`);
+}
+function settleHouseActivities(s,minute=s.minutes){
+ for(const event of s.literary?.house?.activities||[])if(event.status==='active'&&(event.day<s.day||minute>=event.endMinute))finishHouseRecord(s,event,event.endMinute);
+}
+export function practiceOptions(s){return houseActivityOptions(s);}
+export function practiceInvitees(s,operationId){return practiceInviteeCandidates(s,operationId,todaysGuests(s));}
+export function practiceActivityStatus(s){const event=activeHouseActivity(s);return event?clone(event):null;}
+export function practiceActivityHistory(s){return clone(houseLedger(s).activities.slice(-12).reverse());}
+export function practiceParticipants(s){return clone(activeHouseParticipants(s));}
+export function isGuestResting(s,id){return guestResting(s,id);}
+
+export function invitePracticeGuest(s,operationId,guestId){
+ if(!['lobby','kitchen','dining','library'].includes(s.place))return fail('Ask from a common space in the hotel.');
+ const definition=activityDefinition(s,operationId);if(!definition)return fail('This chosen practice does not offer a house gathering.');
+ const option=practiceOptions(s).find(o=>o.operationId===operationId);
+ if(option.sessionsUsed>=definition.limit)return fail('The available sessions for this practice are used today.');
+ if(activeHouseActivity(s))return fail('Let the gathering in progress finish before asking about another session.');
+ if(s.minutes<definition.window[0]-120||s.minutes+definition.minutes+5>definition.window[1])return fail('Ask closer to the displayed gathering window, with enough time left to join.');
+ const candidate=practiceInvitees(s,operationId).find(c=>c.id===guestId);if(!candidate)return fail('That person is not a current guest, waiting traveler or invited local neighbor.');
+ const existing=houseLedger(s).invitations.find(i=>i.operationId===operationId&&i.day===s.day&&i.guestId===guestId&&!i.usedBy&&i.response!=='withdrawn');
+ if(existing)return fail(existing.response==='declined'?'They have declined this invitation today. Leave the choice with them.':'Their answer is already recorded for this session.');
+ if(acceptedPracticeInvitations(s,operationId).length>=definition.capacity)return fail('The available places have accepted invitations. Keep the table within its stated capacity.');
+ const reply=invitationReply(s,definition,candidate),invitation={id:'invite-'+crypto.randomUUID(),operationId,guestId,day:s.day,askedMinute:s.minutes,expiresMinute:definition.window[1],response:reply.accepted?'accepted':'declined',stayMinutes:reply.stayMinutes,text:reply.text};
+ ensureHouseLedger(s).invitations.push(invitation);trimHouseLedger(s);advance(s,5);
+ log(s,`${candidate.name} ${reply.accepted?'accepted':'declined'} the invitation to ${definition.label.toLowerCase()}.`);
+ return ok(`${candidate.name}: ${reply.text}`,{accepted:reply.accepted,invitationId:invitation.id});
+}
+export function waitForPracticeWindow(s,operationId){
+ const option=practiceOptions(s).find(o=>o.operationId===operationId);if(!option)return fail('Choose an active gathering practice.');
+ if(!option.places.includes(s.place))return fail('Wait in the room where the gathering will happen.');
+ if(activeHouseActivity(s))return fail('A gathering is already using the common room.');
+ const minute=Math.max(s.minutes,option.earliestMinute);
+ if(minute+option.minutes>option.window[1])return fail('There is not enough time left in this gathering window.');
+ if(minute===s.minutes)return fail('The announced time has already arrived.');
+ advance(s,minute-s.minutes);return ok('The announced time has arrived. The accepted invitations remain optional.');
+}
+export function startPracticeActivity(s,operationId,{recipeId}={}){
+ settleHouseActivities(s);
+ const option=practiceOptions(s).find(o=>o.operationId===operationId);if(!option)return fail('That completed choice does not offer this gathering.');
+ if(!option.ready)return fail(option.reasons[0]);
+ const eligible=new Set(practiceInvitees(s,operationId).map(c=>c.id)),invitations=acceptedPracticeInvitations(s,operationId);
+ if(invitations.some(i=>!eligible.has(i.guestId)))return fail('One invited person is no longer available here. Ask for a fresh arrangement.');
+ if(invitations.some(i=>{const q=guestQuietWindow(s,i.guestId);return q&&s.minutes<q.endMinute&&s.minutes+option.minutes>q.startMinute;}))return fail('An accepted invitation now overlaps a protected quiet hour. Keep that hour clear.');
+ const meal=option.food?recipes.find(r=>r.id===(recipeId||option.prepared.find(meal=>meal.enough)?.id)&&(s.inventory[r.id]||0)>=option.portionsRequired):null;
+ if(option.food&&!meal)return fail(`Choose ${option.portionsRequired} prepared portion${option.portionsRequired===1?'':'s'} of one recipe. Raw ingredients are not a shared meal.`);
+ const event={id:'gathering-'+crypto.randomUUID(),operationId,route:option.route,kind:option.kind,label:option.label,place:s.place,day:s.day,startMinute:s.minutes,endMinute:s.minutes+option.minutes,status:'active',participants:invitations.map(i=>i.guestId),invitationIds:invitations.map(i=>i.id),departures:invitations.map(i=>({id:i.guestId,minute:Math.min(s.minutes+option.minutes,s.minutes+i.stayMinutes)})),recipeId:meal?.id||null,portionsConsumed:meal?option.portionsRequired:0,revenue:0,memoriesRecorded:false};
+ if(meal){consume(s,{[meal.id]:option.portionsRequired});s.daily.served+=option.portionsRequired;s.totalMeals+=option.portionsRequired;}
+ for(const invitation of invitations)invitation.usedBy=event.id;
+ ensureHouseLedger(s).activities.push(event);trimHouseLedger(s);s.daily.literaryEvening=true;
+ log(s,`${option.label} began in ${s.place==='dining'?'the dining hall':'the library'}. The room is reserved until ${Math.floor(event.endMinute/60)}:${String(Math.floor(event.endMinute%60)).padStart(2,'0')}.`);
+ return ok(`${option.label} has begun. ${meal?`${option.portionsRequired} prepared portion${option.portionsRequired===1?' is':'s are'} on the table. `:''}Close the panel to spend the agreed time together; guests may leave when they said they would.`,{activityId:event.id});
+}
+export function finishPracticeActivity(s){
+ const event=activeHouseActivity(s);if(!event)return fail('There is no gathering in progress.');
+ if(s.place!==event.place)return fail('Return to the gathering room before bringing it to a close.');
+ finishHouseRecord(s,event,s.minutes);return ok('The gathering is closed. Accepted departures need no explanation; food already served stays served.');
+}
+export function stayUntilPracticeEnds(s){
+ const event=activeHouseActivity(s);if(!event)return fail('There is no gathering in progress.');
+ if(s.place!==event.place)return fail('Return to the gathering room to spend the agreed time there.');
+ advance(s,event.endMinute-s.minutes);return ok('You stayed until the agreed end. Those who left earlier were free to go.');
+}
+export function setGuestQuietHours(s,guestId,startMinute,endMinute){
+ if(!['lobby','dining','library'].includes(s.place))return fail('Arrange a quiet hour from a hotel common space.');
+ if(!activeHouseRules(s).guestQuietSelection)return fail('Bring home the guest-selected quiet-hour arrangement first.');
+ const room=s.rooms.find(r=>r.guest?.id===guestId);if(!room)return fail('Ask a guest who is currently staying in the hotel.');
+ const guest=guestPool.find(g=>g.id===guestId);
+ if(!['quiet','writing'].includes(guest?.preference))return fail('“Thank you, but I do not need a reserved quiet hour today.”');
+ if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<Math.ceil(s.minutes+5)||startMinute<540||endMinute>1260||endMinute-startMinute<30||endMinute-startMinute>120)return fail('Offer a future quiet window of thirty to one hundred twenty minutes, between 9 AM and 9 PM.');
+ if(room.guest.quietWindow?.day===s.day)return fail('Their quiet window is already agreed for today. Keep that promise rather than moving it for an event.');
+ if(activeHouseActivity(s)?.participants.includes(guestId))return fail('Let the current gathering end before agreeing a different quiet period.');
+ room.guest.quietWindow={day:s.day,startMinute,endMinute};room.guest.quietHours=true;room.guest.satisfaction=Math.min(100,room.guest.satisfaction+4);
+ remember(s,guestId,'You asked about a quiet window and kept its start and end in the diary.');advance(s,5);
+ return ok(`${room.guest.name} accepts the quiet window. Invitations during it will wait; nothing is required in return.`);
 }
 function migrateLiteraryLanguage(s){
  if(s.literary.language==='en')return;
@@ -485,5 +616,5 @@ function validateLiteraryState(value){
   if(p.stage==='complete'&&(!Number.isInteger(p.completedDay)||!Number.isInteger(p.mailDay)||!Number.isInteger(p.returnDay)))throw new Error('Invalid literary dates');
   if(p.work&&(p.read.length!==3||p.work.kind!==story.work.kind||typeof p.work.record!=='string'||p.work.record!==literaryWorkRecord(story.work,p.work.answer)))throw new Error('Invalid literary work');
  }
- for(const [id,p]of Object.entries(value.policies))if(!regionById[id]||typeof p?.enabled!=='boolean'||value.progress[id]?.stage!=='complete')throw new Error('Invalid hotel practice');
+ for(const [id,p]of Object.entries(value.policies))if(!regionById[id]||typeof p?.enabled!=='boolean'||value.progress[id]?.stage!=='complete'||p.choice!==undefined&&p.choice!==value.progress[id].choice)throw new Error('Invalid hotel practice');
 }

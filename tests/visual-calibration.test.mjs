@@ -7,7 +7,7 @@ import {baseLayouts,objectDef,canStand,findInteractionPath} from '../src/maps.mj
 import {newGame,validateSave} from '../src/engine.mjs';
 
 test('all furniture uses the inspected raster aspect and independent bounded depth',()=>{
- assert.equal(Object.keys(furnitureScaleHints).length,66);
+ assert.equal(Object.keys(furnitureScaleHints).length,71);
  for(const [type,hint]of Object.entries(furnitureScaleHints)){
   const d=furnitureDefs[type];assert.equal(d.w,hint.targetW,type);assert.equal(d.h,hint.targetH,type);
   assert.ok(Math.abs(d.w/d.h-hint.sourceSize.w/hint.sourceSize.h)<.001,type+' aspect');

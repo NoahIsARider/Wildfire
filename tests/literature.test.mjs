@@ -102,7 +102,19 @@ for(const region of allLiteraryRegions){
  }
  test(`${region.zh}: recipe can actually be cooked and reward furnished with its history`,()=>{
   const s=prepare(region.id),choice=literaryStories[region.id].choices[0];resolve(s,region.id,choice.id);
-  e.setPlace(s,'kitchen');const cooked=e.cook(s,region.recipeId);assert.ok(cooked.ok,cooked.message);assert.ok(s.inventory[region.recipeId]>0);
+  e.setPlace(s,'kitchen');
+  // The returned contact supplies actual missing ingredients. A recipe using a
+  // prepared loaf first makes that loaf; no all-food fixture or free stock is
+  // injected to conceal a broken regional supply chain.
+  function prepareIngredients(recipe){
+   for(const [id,amount]of Object.entries(recipe.ingredients))while((s.inventory[id]||0)<amount){
+    const component=recipes.find(r=>r.id===id);
+    if(component){prepareIngredients(component);const batch=e.cook(s,id);assert.ok(batch.ok,batch.message);}
+    else{const order=e.buySupply(s,id);assert.ok(order.ok,region.id+'/'+id+': '+order.message);}
+   }
+  }
+  prepareIngredients(recipes.find(r=>r.id===region.recipeId));
+  const cooked=e.cook(s,region.recipeId);assert.ok(cooked.ok,cooked.message);assert.ok(s.inventory[region.recipeId]>0);
   e.setPlace(s,'lobby');const before=s.furnitureStock[region.furnitureId]||0;
   assert.ok(before>=1,region.id+' reward');
   const placed=e.placeFurniture(s,region.furnitureId,region.furnitureId==='photo'?21.5:22,region.furnitureId==='photo'?5.8:15);assert.ok(placed.ok,placed.message);
@@ -136,9 +148,9 @@ test('Malformed literary choices, records and active policies are rejected befor
  const s=prepare('vienna');resolve(s,'vienna','shared');
  for(const change of [v=>v.literary.progress.vienna.choice='unknown',v=>v.literary.progress.vienna.read=[0,0,1],v=>v.literary.progress.vienna.work.record=null,v=>v.literary.progress.vienna.stage='invented',v=>v.literary.policies.vienna={enabled:'yes'}]){const copy=e.clone(s);change(copy);assert.throws(()=>e.decodeSave(e.encodeSave(copy)));}
 });
-test('Literature has actual hospitality consequences: purchasing, quiet hours, privacy and events',()=>{
+test('Literature has choice-aware purchasing, private correspondence and an actual timed reading',()=>{
  const coop=prepare('west');resolve(coop,'west','cooperative');e.activateLiteraryPractice(coop,'west');const funds=coop.money;e.buySupply(coop,'apple');assert.equal(coop.money,funds-2);
  const privateState=prepare('motor');resolve(privateState,'motor','private');e.activateLiteraryPractice(privateState,'motor');assert.ok(e.checkIn(privateState,'elias',0).ok);assert.equal(privateState.rooms[0].guest.private,true);
- const quiet=prepare('vienna');resolve(quiet,'vienna','shared');e.activateLiteraryPractice(quiet,'vienna');assert.ok(e.checkIn(quiet,'ruth',0).ok);assert.ok(quiet.rooms[0].guest.quietHours);
- const evening=prepare('university');resolve(evening,'university','hour');e.activateLiteraryPractice(evening,'university');e.checkIn(evening,'ruth',0);e.setPlace(evening,'kitchen');e.cook(evening,'soup');e.setPlace(evening,'dining');const portions=evening.inventory.soup;assert.ok(e.hostLiteraryEvening(evening).ok);assert.equal(evening.inventory.soup,portions-1);assert.ok(!e.hostLiteraryEvening(evening).ok);
+ const shared=prepare('vienna');resolve(shared,'vienna','shared');e.activateLiteraryPractice(shared,'vienna');assert.ok(e.checkIn(shared,'ruth',0).ok);assert.notEqual(shared.rooms[0].guest.quietHours,true,'An open common-table rota is not a guest-selected quiet window.');
+ const evening=prepare('university');resolve(evening,'university','hour');e.activateLiteraryPractice(evening,'university');e.checkIn(evening,'ruth',0);e.nextDay(evening);e.advance(evening,570);e.setPlace(evening,'kitchen');assert.ok(e.cook(evening,'soup').ok);e.setPlace(evening,'dining');assert.ok(e.invitePracticeGuest(evening,'university:hour','ruth').accepted);const portions=evening.inventory.soup;assert.ok(e.hostLiteraryEvening(evening).ok);assert.equal(evening.inventory.soup,portions-1);assert.equal(e.practiceActivityStatus(evening).status,'active');assert.ok(!e.hostLiteraryEvening(evening).ok);e.advance(evening,45);assert.equal(e.practiceActivityStatus(evening),null);assert.equal(e.practiceActivityHistory(evening)[0].status,'completed');
 });

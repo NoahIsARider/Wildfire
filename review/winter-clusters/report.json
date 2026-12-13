@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {
+      "place": "mountains",
+      "trees": 17,
+      "clumps": 7,
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "sanatorium",
+      "trees": 14,
+      "clumps": 5,
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    },
+    {
+      "place": "manhattan",
+      "trees": 6,
+      "clumps": 3,
+      "actualSourceApproach": true,
+      "viewports": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Real game images, actual source approach/action and unmodified raster tree sprites at proportional scales."
+}

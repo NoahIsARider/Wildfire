@@ -1,0 +1,67 @@
+{
+  "source": "art-source/branding/wildfire-icon-master.png",
+  "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+  "ico": "assets/app/wildfire.ico",
+  "windowsSizes": [
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    128,
+    256
+  ],
+  "pngExports": [
+    {
+      "path": "assets/app/wildfire-64.png",
+      "source": "art-source/branding/wildfire-icon-master.png",
+      "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+      "operation": "format-export",
+      "size": [
+        64,
+        64
+      ],
+      "direction": "keeper-portrait-and-wildfire",
+      "note": "Standard icon size export only; illustration and alpha authored by AI."
+    },
+    {
+      "path": "assets/app/wildfire-192.png",
+      "source": "art-source/branding/wildfire-icon-master.png",
+      "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+      "operation": "format-export",
+      "size": [
+        192,
+        192
+      ],
+      "direction": "keeper-portrait-and-wildfire",
+      "note": "Standard icon size export only; illustration and alpha authored by AI."
+    },
+    {
+      "path": "assets/app/wildfire-256.png",
+      "source": "art-source/branding/wildfire-icon-master.png",
+      "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+      "operation": "format-export",
+      "size": [
+        256,
+        256
+      ],
+      "direction": "keeper-portrait-and-wildfire",
+      "note": "Standard icon size export only; illustration and alpha authored by AI."
+    },
+    {
+      "path": "assets/app/wildfire-512.png",
+      "source": "art-source/branding/wildfire-icon-master.png",
+      "sourceSha256": "cedfca1c0399368030922543d52cd0edc2cce1c820ea08eb2f0feadef8cfa7f2",
+      "operation": "format-export",
+      "size": [
+        512,
+        512
+      ],
+      "direction": "keeper-portrait-and-wildfire",
+      "note": "Standard icon size export only; illustration and alpha authored by AI."
+    }
+  ],
+  "operation": "Format conversion and standard size resampling only; no procedural artwork."
+}

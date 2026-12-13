@@ -661,6 +661,21 @@ export const facadeScaleHints = {
   }
 };
 export const furnitureScaleHints = {
+  panrail:{"targetW":2.3416317991631797,"targetH":1.95,"targetWorldWidth":117.081589958159,"targetWorldHeight":97.5,"adultHeightRatio":0.6964285714285715,"sourcePath":"assets/v3/kitchen-v4/panrail.png","sourceSize":{"w":574,"h":478},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
+  sink:{"targetW":2.6687234042553194,"targetH":2.22,"targetWorldWidth":133.43617021276597,"targetWorldHeight":111.00000000000001,"adultHeightRatio":0.7928571428571429,"sourcePath":"assets/v3/kitchen-v4/sink.png","sourceSize":{"w":565,"h":470},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
+  produce:{"targetW":2.469974554707379,"targetH":1.7,"targetWorldWidth":123.49872773536896,"targetWorldHeight":85,"adultHeightRatio":0.6071428571428572,"sourcePath":"assets/v3/kitchen-v4/produce.png","sourceSize":{"w":571,"h":393},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
+  trolley:{"targetW":2.3220338983050848,"targetH":2,"targetWorldWidth":116.10169491525424,"targetWorldHeight":100,"adultHeightRatio":0.7142857142857143,"sourcePath":"assets/v3/kitchen-v4/trolley.png","sourceSize":{"w":548,"h":472},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
+  "prepbench": {
+    "targetW": 3.9674,
+    "targetH": 2,
+    "targetWorldWidth": 198.37,
+    "targetWorldHeight": 100,
+    "adultHeightRatio": 0.714,
+    "sourcePath": "assets/v3/kitchen-v4/prep-table.png",
+    "sourceSize": {"w": 1462, "h": 737},
+    "confidence": "high",
+    "notes": "Original preparation bench with bowl, rolling pin, carrots and under-shelf baskets; no reception stationery. Full silhouette includes the raised bowl; preserve 1462/737 aspect beside a 140-world-pixel adult."
+  },
   "coffeetable": {
     "targetW": 2.0448,
     "targetH": 1.76,

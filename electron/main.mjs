@@ -25,7 +25,7 @@ function failure(){return {ok:false,error:'Progress could not be saved. Please e
 function openExternal(url){if(isAllowedExternalURL(url))void shell.openExternal(url).catch(()=>{});}
 
 async function createWindow(){
- window=new BrowserWindow({title:'A Hotel for Strangers',width:1600,height:1000,minWidth:960,minHeight:600,backgroundColor:'#222722',show:false,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'electron','preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webviewTag:false,allowRunningInsecureContent:false}});
+ window=new BrowserWindow({title:'A Hotel for Strangers',icon:path.join(bundle,'assets','app','wildfire.ico'),width:1600,height:1000,minWidth:960,minHeight:600,backgroundColor:'#222722',show:false,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'electron','preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webviewTag:false,allowRunningInsecureContent:false}});
  window.webContents.setWindowOpenHandler(({url})=>{if(isTrustedRendererURL(window.webContents.getURL()))openExternal(url);return {action:'deny'};});
  window.webContents.on('will-navigate',(event,url)=>{event.preventDefault();if(isTrustedRendererURL(window.webContents.getURL()))openExternal(url);});
  window.webContents.on('will-attach-webview',event=>event.preventDefault());

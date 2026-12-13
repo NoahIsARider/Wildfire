@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Actual cookbook cooks three real soup portions from the pantry",
+    "Dining hall opens the dedicated handwritten gathering panel",
+    "The guest gives an explicit visible acceptance",
+    "Start consumes a real prepared portion and does not collect fictitious admission income",
+    "Starting creates an active timed session rather than instant completion",
+    "Closing the panel lets the normal game clock advance",
+    "The accepted participant is visible once in the actual dining hall",
+    "The served portion uses its actual illustrated food sprite on the gathering table",
+    "Reload preserves the running gathering and never charges the meal twice",
+    "Stay until the end advances the agreed remaining time and settles the session",
+    "The diary exposes actual completion and food accounting",
+    "A neighbor actually visits the gathering room after accepting",
+    "A visiting neighbor is not duplicated in the garden",
+    "The neighbor leaves after the twenty minutes she actually accepted",
+    "A departed neighbor resumes her ordinary place",
+    "Gathering panel remains within a 900 by 600 viewport",
+    "The visible quiet-hours form records the guest’s accepted exact start and end",
+    "A resting guest actually leaves public wandering during the protected hour",
+    "The music start control respects the performer’s fifteen-minute notice",
+    "The accepting pianist moves near the actual piano, without a duplicated performer",
+    "No browser runtime errors in the full invitation, food, attendance, departure and reload flow"
+  ],
+  "errors": [],
+  "fixture": "Funded completed-encounter save imported through the normal game UI; cooking and every activity action use visible controls."
+}

@@ -1,0 +1,15 @@
+{
+  "source": "assets\\v3\\ground-shores-v4\\tide.png",
+  "sourceDimensions": [
+    905,
+    1536
+  ],
+  "alphaThreshold": 64,
+  "playRowsChecked": 653,
+  "maximumAbsoluteWorldError": 6.6850828729282465,
+  "maximumSeaSideWorldError": 6.077348066298412,
+  "collisionInsetWorldPixels": 6,
+  "rowsWithOpaqueTideAtLastLegalFloor": 0,
+  "examples": [],
+  "method": "Original PNG alpha read only, compared with independently calculated source-row mapping; no canvas, painting, resampling or output image."
+}

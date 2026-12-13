@@ -1,6 +1,7 @@
 // Terrain art is raster-only. This module places original AI images; it never
 // paints pixels, generates a texture, or changes the authoritative terrain.
 import {TILE} from './content.mjs';
+import {tide,shoreX} from './tide.mjs';
 import {regionById} from './literary-world.mjs';
 import {objectDef,tileAt,canStand,findPath,isOutdoor} from './maps.mjs';
 import {assetPath} from './art.mjs';
@@ -44,6 +45,7 @@ function patchStaysOnLand(place,p,w,h,angle){
  const nx=Math.max(1,Math.ceil(halfX*2/12)),ny=Math.max(1,Math.ceil(halfY*2/12));
  for(let iy=0;iy<=ny;iy++)for(let ix=0;ix<=nx;ix++){
   const x=-halfX+ix/nx*halfX*2,y=-halfY+iy/ny*halfY*2;
+  if(regionById[place]?.coast&&!regionById[place].urban&&p.x+x/TILE>=shoreX(p.y+y/TILE)-.15)return false;
   if(tileAt(place,Math.floor(p.x+x/TILE),Math.floor(p.y+y/TILE))==='water')return false;
  }
  return true;
@@ -87,6 +89,7 @@ export function groundPlan(place,layouts){
  for(let i=0;i<anchors.length;i++){
   const [x,y]=anchors[i];if(tileAt(place,Math.floor(x),Math.floor(y))==='water')continue;
   if(!canStand(place,layouts,x,y))continue;
+  if(profile.coastal&&!patchStaysOnLand(place,{x,y},82,61,i%2?-13:9))continue;
   add(accents[i%accents.length],x,y,profile.winter?44:82,profile.winter?27:61,i%2?-13:9);
  }
  if(entry&&entryObject&&!profile.paved){
@@ -108,6 +111,9 @@ export function groundHTML(place,layouts,sessionRasters=new Map()){
  // Every water cell samples one continuous larger raster. No 50px water repeat,
  // colored substitute, clipping mask, or change to the collision data.
  const water=art(assetPath('ground-v4','quiet-water'));
+ if(profile.coastal&&!profile.urban){
+  html+=`<div class="surface ground-water-field" style="left:${tide.left}px;top:${tide.top}px;width:1800px;height:${tide.height}px;background-image:url('${art(assetPath('ground-shores-v4','tide'))}'),url('${water}');background-size:${tide.width}px ${tide.height}px,1250px 1400px;background-position:0 0,550px 0;background-repeat:no-repeat"></div>`;
+ }else{
  if(profile.coastal)html+=`<div class="surface ground-water-field" style="left:1350px;top:-1600px;width:1450px;height:3000px;background-image:url('${water}');background-size:350px 350px;background-position:-1350px 1600px"></div>`;
  if(place==='mountains'||place==='railway'){
   const x=place==='mountains'?1050:1100;
@@ -124,6 +130,7 @@ export function groundHTML(place,layouts,sessionRasters=new Map()){
  for(let y=1;y<20;y++)for(let x=0;x<32;x++)if((tileAt(place,x,y)==='water')!==(tileAt(place,x,y-1)==='water')){
   const flip=tileAt(place,x,y)==='water'?1:-1;
   html+=`<div class="ground-bank ground-bank-horizontal" style="left:${(x+.5)*TILE-7.5}px;top:${y*TILE-25}px;width:15px;height:50px;background-image:url('${art(assetPath('ground-shores-v4',profile.shore))}');background-size:15px 320px;background-position:0 ${-x*TILE}px;transform:rotate(90deg) scaleX(${flip})"></div>`;
+ }
  }
  for(const p of plan.patches){
   const opacity=['path','threshold'].includes(p.role)?((profile.winter||profile.coastal)? .28 : .4):1;

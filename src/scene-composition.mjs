@@ -42,6 +42,37 @@ const authored={
 };
 
 const point=([x,y])=>({x,y});
+// Winter trees are authored clumps with gaps and changing depth, rather than a
+// repeated hedge along every edge. They reuse independent raster trees at
+// uniform scales; no pixels, terrain or collision are generated here.
+const winterTreeGroups={
+ mountains:[
+  ['west-ridge',[[-6.7,4.7,'snowpine_old'],[-2.8,3.2,'snowpine'],[1.4,5.4,'snowpine_young']]],
+  ['upper-slope',[[8.1,2.1,'snowpine_old'],[12.2,4.4,'snowpine'],[15.9,2.8,'snowpine_young']]],
+  ['east-slope',[[25.1,3.4,'snowpine_young'],[29.8,5.1,'snowpine_old']]],
+  ['west-thicket',[[-6.1,11.3,'snowpine_old'],[-2.9,13.8,'snowpine_young'],[-5.3,16.1,'snowpine_sapling']]],
+  ['lower-west',[[-6.4,23.1,'snowpine'],[-3.2,20.2,'snowpine_young']]],
+  ['east-bank',[[30.2,10.1,'snowpine'],[33.1,13.7,'snowpine_young']]],
+  ['lower-east',[[31.4,22.7,'snowpine_old'],[29.7,19.3,'snowpine_sapling']]]
+ ],
+ sanatorium:[
+  ['distant-ridge',[[-5.9,4.6,'snowpine_old'],[-1.6,2.4,'snowpine_young'],[8.8,3.1,'snowpine'],[13.1,5.2,'snowpine_young'],[23.6,2.6,'snowpine_old']]],
+  ['western-grove',[[-5.8,10.7,'snowpine'],[-3.5,14.1,'snowpine_young'],[-6.6,17.6,'snowpine_old']]],
+  ['lower-west',[[-4.8,23.2,'snowpine_young'],[-7.6,20.4,'snowpine_sapling']]],
+  ['eastern-grove',[[30.1,8.9,'snowpine_old'],[33.8,12.2,'snowpine_young']]],
+  ['lower-east',[[30.6,20.8,'snowpine'],[34.3,23.7,'snowpine_sapling']]]
+ ],
+ // A winter street has planted pockets, not the same alpine forest enclosure.
+ manhattan:[
+  ['street-west',[[-5.5,9.7,'snowpine_young'],[-2.6,6.8,'snowpine_sapling']]],
+  ['street-east',[[30.5,8.1,'snowpine_young'],[33.3,11.9,'snowpine_sapling']]],
+  ['lower-corner',[[-5.4,21.4,'snowpine'],[30.9,22.8,'snowpine_young']]]
+ ]
+};
+export const snowyVegetationPlaces=Object.freeze(Object.keys(winterTreeGroups));
+export function winterScenery(place){
+ return (winterTreeGroups[place]||[]).flatMap(([clump,trees])=>trees.map(([x,y,type],index)=>({id:`winter-${clump}-${index}`,type,x,y,fixed:true,scenery:true,clump})));
+}
 export const regionCompositionIds=Object.freeze(Object.keys(authored));
 export function regionComposition(id){
  const layout=authored[id],hint=facadeScaleHints[id];

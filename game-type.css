@@ -50,3 +50,6 @@
 #dialog[data-panel=person] .guest-portrait,#dialog[data-panel=conversation] .guest-portrait{width:110px;height:165px}
 #dialog[data-panel=person] .guest-layout p:not(.quote),#dialog[data-panel=conversation] .guest-layout p:not(.quote){display:none}
 @media(max-width:700px){.guide-control{gap:12px}.guide-control kbd{width:125px}.guide-control span{font-size:18px}.setting-line input[type=range]{width:145px}#dialog[data-panel=settings],#dialog[data-panel=help]{padding:21px 20px}.keeper-guide .actions{flex-wrap:wrap}}
+
+#dialog[data-panel=animals] .small-button{padding-inline:26px}
+#dialog[data-panel=animals] [data-action^="walk-story"]{display:inline-block;width:46%;margin:10px 2% 0 0;padding-inline:6%}

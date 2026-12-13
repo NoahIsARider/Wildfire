@@ -1,0 +1,55 @@
+{
+  "executable": "release/desktop/Wildfire-win32-x64/Wildfire.exe",
+  "executableSha256": "c93b10b97730f539f5e1b5347c0f76dab2b674050af227d68ec8b86c3eb0b81f",
+  "icon": "assets/app/wildfire.ico",
+  "iconSha256": "a07d5d01a7c0c70550232b571ef831ae7fd434a9de422050179a59644a9e35b1",
+  "frames": [
+    {
+      "width": 16,
+      "height": 16,
+      "sha256": "1477b5446d433b1d52f46239912809212d4f3bc02b1e8a84c178c164632e2942"
+    },
+    {
+      "width": 20,
+      "height": 20,
+      "sha256": "245c94f4e8c54a69151c73b336563e337d082236d68fca0010a0dd139dcdd0e9"
+    },
+    {
+      "width": 24,
+      "height": 24,
+      "sha256": "72081fa50ce51baee2f4811b510e2569e1e9a36ec670402bdf7483ffc7fd4b4e"
+    },
+    {
+      "width": 32,
+      "height": 32,
+      "sha256": "73631ccfde64dd516567c20ff768ab5486acf982869ff1ec1e116698bd381c98"
+    },
+    {
+      "width": 40,
+      "height": 40,
+      "sha256": "718cc285da82f920448516a39f445426f139f60a4953aedd643ada217e51ce27"
+    },
+    {
+      "width": 48,
+      "height": 48,
+      "sha256": "d446992f2eff584fc992d86ecab2b95c5e3eda4a4394ec934950320d3b950919"
+    },
+    {
+      "width": 64,
+      "height": 64,
+      "sha256": "8651f7a9c9d5bece120fe964cb8de32ac64bc28a8cda1805ac1ebb6ec8be176f"
+    },
+    {
+      "width": 128,
+      "height": 128,
+      "sha256": "bef579e8f6120b1991fbbf68161d2cd9420cc7c01a107505c05542fb93619931"
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "sha256": "4a5b6a016ca40f19f12a72457f31fc018cc81e9fbb037971c9bc80e40d1533f4"
+    }
+  ],
+  "passed": true,
+  "method": "Read actual Windows PE icon resources and compare each embedded PNG byte hash with the ICO export."
+}

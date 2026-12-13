@@ -26,6 +26,11 @@ Actual gameplay captures at 1600 × 1000, taken from development saves. Furnitur
 | ![A fishing cottage beside warm sand and blue water](documentation/screenshots/caribbean.png) | ![A snow-covered lodge and river crossing in the White Mountains](documentation/screenshots/mountains.png) |
 | After Hemingway’s *The Old Man and the Sea*: skill and dignity reach beyond what can be weighed. | A winter invitation, an old photograph, and a conversation to carry home. |
 
+| Mabel’s kitchen | The Scottish island |
+|---|---|
+| ![A working kitchen with a wooden preparation bench](documentation/screenshots/kitchen.png) | ![An island house at the water’s edge](documentation/screenshots/island.png) |
+| An ordinary workday, with room for a second pair of hands. | Virginia Woolf’s *To the Lighthouse* inspired a question here. Who gets to say what an afternoon meant to everyone else? |
+
 <details>
 <summary>The forgotten railway</summary>
 
@@ -36,6 +41,14 @@ An original journey after Denis Johnson’s *Train Dreams*: notice the lives and
 </details>
 
 ## A hotel for readers
+
+In **Room Zero**, an original three-day story, a dog brings back the key to a room that no longer exists. Ask Sorrow to come for a walk at the front desk, then follow him into the garden. Where you leave the key changes the next conversation. What you do with a folded note decides where you meet again.
+
+The story takes a cue from the unruly household of John Irving’s *The Hotel New Hampshire*. A building can lose a room while the people who lived there keep making space for it. The keeper, the woman at the gate and their exchange are original to this game.
+
+![Sorrow brings a key to the keeper in the garden. The player can leave it at the desk or tie it to the gate.](documentation/screenshots/room-zero.png)
+
+Back at the hotel, **House gatherings** lets you put a promise into practice. Invite a reader, wait for a musician’s answer, or watch a guest quietly slip out before the end. The diary keeps a record of who came.
 
 The literary journeys return to hospitality, loneliness, work, memory and belonging. Books shape the questions the keeper encounters; original characters answer them through small practical choices, meals, letters and objects brought home.
 
@@ -146,6 +159,8 @@ Routes are compact original chapters. The broader production plan still includes
 The precise intended text of *The Black Ball* remains provisional. Its snowy lodge story is explicitly original and is not attributed to Lorca’s surviving manuscript.
 
 ## Develop and verify
+
+This is a Windows playtest build. The [delivery audit](review/audits/full-delivery-gap-audit.md) records the larger design goals still open. See the [gatherings guide](documentation/house-gatherings-runtime.md) for the activities included in this build.
 
 ```sh
 pnpm install --frozen-lockfile
