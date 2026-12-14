@@ -8,6 +8,16 @@ Some people come to stay. Some come to begin again.
 
 A literary hotel in a small New England town, October 1975. Six guest rooms, one kitchen, a bear asleep by the hearth and a dog who follows you out to the garden. Guests arrive wanting a view, a desk, quiet, warmth or a bed they can afford. You decide which room to give them and what to cook.
 
+## Play it
+
+Download **Wildfire-0.3.0-win64.zip** from the [releases page](https://github.com/NoahIsARider/Wildfire/releases/tag/v0.3.0), extract it, and run `Wildfire.exe`. Windows 10 and 11, 64-bit, no installer and no runtime. The window sizes itself to your display.
+
+To run the web build instead, extract **Wildfire-0.3.0.zip** and serve the folder over HTTP:
+
+    python -m http.server 8080
+
+then open http://localhost:8080/ . Opening `index.html` straight from disk will not work, because the game loads ES modules and a service worker.
+
 ## What you can do in this build
 
 - **Run the house.** Six rooms with their own rates, traits, repairs and cleaning. Assign a traveller to the room that suits them, serve meals at a price, settle the night, and read the morning's takings.
