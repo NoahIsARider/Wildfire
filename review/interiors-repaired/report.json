@@ -395,8 +395,8 @@
         {
           "id": "plant3",
           "type": "fern",
-          "x": 12,
-          "y": 16.2,
+          "x": 13.4,
+          "y": 15.8,
           "definition": {
             "name": "Potted fern",
             "group": "furniture",
@@ -667,16 +667,16 @@
         {
           "id": "worktable",
           "type": "prepbench",
-          "x": 15,
-          "y": 11.4,
+          "x": 14.1,
+          "y": 11.8,
           "action": "recipes",
           "definition": {
             "name": "Kitchen preparation bench",
             "group": "kitchen-v4",
             "sprite": "prep-table",
-            "w": 3.9674,
-            "h": 2,
-            "depth": 0.9,
+            "w": 5.157666214382632,
+            "h": 2.6,
+            "depth": 1.15,
             "price": 28,
             "comfort": 0,
             "warmth": 0,
@@ -808,6 +808,82 @@
             "depth": 0.5,
             "price": 25,
             "story": "It has been five minutes slow for forty years."
+          }
+        },
+        {
+          "id": "k-panrail",
+          "type": "panrail",
+          "x": 8.81,
+          "y": 5.52,
+          "definition": {
+            "name": "Copper pans and herbs",
+            "group": "kitchen-v4",
+            "sprite": "panrail",
+            "wall": true,
+            "price": 22,
+            "comfort": 0,
+            "warmth": 0,
+            "story": "Mabel ties a new knot in the string for every summer she stays.",
+            "w": 2.3416317991631797,
+            "h": 1.95,
+            "depth": 0
+          }
+        },
+        {
+          "id": "k-sink",
+          "type": "sink",
+          "x": 17.15,
+          "y": 8.1,
+          "definition": {
+            "name": "Enamel sink",
+            "group": "kitchen-v4",
+            "sprite": "sink",
+            "wall": false,
+            "price": 22,
+            "comfort": 0,
+            "warmth": 0,
+            "story": "The cold tap sings in the key of the upstairs landing.",
+            "w": 2.6687234042553194,
+            "h": 2.22,
+            "depth": 0.75
+          }
+        },
+        {
+          "id": "k-produce",
+          "type": "produce",
+          "x": 7.35,
+          "y": 13.4,
+          "definition": {
+            "name": "Market crates",
+            "group": "kitchen-v4",
+            "sprite": "produce",
+            "wall": false,
+            "price": 22,
+            "comfort": 0,
+            "warmth": 0,
+            "story": "The farmer always brings back the same basket, each time with a different handle.",
+            "w": 2.469974554707379,
+            "h": 1.7,
+            "depth": 0.83
+          }
+        },
+        {
+          "id": "k-trolley",
+          "type": "trolley",
+          "x": 22,
+          "y": 11,
+          "definition": {
+            "name": "Blue china trolley",
+            "group": "kitchen-v4",
+            "sprite": "trolley",
+            "wall": false,
+            "price": 22,
+            "comfort": 0,
+            "warmth": 0,
+            "story": "One wheel clicks at every turn. The guests on the first floor can tell the time by it.",
+            "w": 2.6703389830508475,
+            "h": 2.3,
+            "depth": 0.72
           }
         }
       ],

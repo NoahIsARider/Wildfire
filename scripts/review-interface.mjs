@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {chromium} from '@playwright/test';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5201';await import('./serve.mjs');
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(executable)?{executablePath:executable}:{}),args:['--no-proxy-server']});
@@ -11,7 +12,7 @@ await mkdir('review/interface',{recursive:true});
 try{
  for(const viewport of [{width:1600,height:1000},{width:900,height:600}]){
   const context=await browser.newContext({viewport}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:5201/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+  await page.goto('http://127.0.0.1:5201/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
   check(await page.evaluate(()=>['400','700'].every(weight=>[...document.fonts].some(f=>f.family==='WildfireHand'&&f.weight===weight&&f.status==='loaded'))),'Both handwritten weights are loaded before play at '+viewport.width);
   // After startup, these controls must remain usable without another art request.
   let requestedAgain=0;

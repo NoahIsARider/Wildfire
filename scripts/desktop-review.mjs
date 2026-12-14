@@ -7,6 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {enterHotel} from './review-common.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const executable=path.resolve(process.argv[2]||path.join(root,'release','desktop','Wildfire-win32-x64','Wildfire.exe'));
@@ -28,7 +29,7 @@ async function launch(directory){
  page=await running.firstWindow({timeout:60000});page.setDefaultTimeout(20000);
  page.on('pageerror',error=>report.errors.push(error.message));
  await page.waitForFunction(()=>!!globalThis.hotel,null,{timeout:60000});
- await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:60000});
  const paths=await running.evaluate(({app})=>({packaged:app.isPackaged,appPath:app.getAppPath(),userData:app.getPath('userData'),electron:process.versions.electron,chromium:process.versions.chrome}));
  assert.equal(paths.packaged,true,'Review must launch the packaged executable');

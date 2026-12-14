@@ -7,13 +7,14 @@ import {writeFile} from 'node:fs/promises';
 import {newGame,encodeSave,safePlayer} from '../src/engine.mjs';
 import {allLiteraryRegions} from '../src/literary-world.mjs';
 import {tileAt} from '../src/maps.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5204';await import('./serve.mjs');
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(executable)?{executablePath:executable}:{}),args:['--no-proxy-server']});
 const page=await browser.newPage({viewport:{width:1600,height:1000}}),scenes=[],failures=[],errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 try{
- await page.goto('http://127.0.0.1:5204/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5204/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const place of ['garden',...allLiteraryRegions.map(r=>r.id)]){
   const state=newGame();state.place=place;state.settings.motion=false;state.player=safePlayer(place,state.layouts,{x:19,y:16});
   await page.locator('#import-file').setInputFiles({name:'ground-safety.json',mimeType:'application/json',buffer:Buffer.from(encodeSave(state))});

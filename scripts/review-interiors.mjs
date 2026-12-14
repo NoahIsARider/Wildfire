@@ -4,6 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import * as engine from '../src/engine.mjs';
 import {objectDef,canStand,findInteractionPath} from '../src/maps.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5224';await import('./serve.mjs');
 const stage=process.argv.includes('--baseline')?'baseline':process.argv.includes('--final')?'final':'repaired';
 const output=`review/interiors-${stage}`;await mkdir(output,{recursive:true});
@@ -13,7 +14,7 @@ const page=await browser.newPage({viewport:{width:1600,height:1000}}),scenes=[],
 page.on('pageerror',error=>errors.push(error.message));
 const places=['lobby','kitchen','dining',...Array.from({length:6},(_,i)=>'room'+i),'library'];
 try{
- await page.goto('http://127.0.0.1:5224/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5224/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const place of places){
   const state=engine.newGame();state.money=1000;state.inventory.timber=20;
   assert.equal(engine.renovate(state).ok,true,'Library is actually restored through its rule');

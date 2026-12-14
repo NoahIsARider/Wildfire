@@ -4,6 +4,7 @@ import {existsSync} from 'node:fs';
 import {chromium} from '@playwright/test';
 import * as engine from '../src/engine.mjs';
 import {literaryStories} from '../src/literary-stories.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5211';await import('./serve.mjs');
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(executable)?{executablePath:executable}:{}),args:['--no-proxy-server']});
@@ -19,7 +20,7 @@ function fixture(route,choice,minute){
 }
 async function load(state){await page.locator('#import-file').setInputFiles({name:'gatherings-review.json',mimeType:'application/json',buffer:Buffer.from(engine.encodeSave(state))});await page.waitForFunction(expected=>window.hotel.snapshot().place===expected,state.place);}
 try{
- await page.goto('http://127.0.0.1:5211/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5211/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  await load(fixture('university','hour',990));
  await page.locator('#navigation [data-action="nav:kitchen"]').click();await page.locator('#scene-actions [data-action="open:recipes"]').click();await page.locator('#dialog [data-action="cook:soup"]').click();
  check((await snapshot()).inventory.soup===3,'Actual cookbook cooks three real soup portions from the pantry');await page.locator('#dialog-header .close').click();await page.locator('#navigation [data-action="nav:dining"]').click();

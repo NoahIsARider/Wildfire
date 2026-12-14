@@ -130,3 +130,11 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
 #opening .opening-foot{position:absolute;left:7%;bottom:5%;margin:0;font-family:WildfireHand,Georgia,serif;font-size:19px;letter-spacing:1.4px;color:#e6c79a;text-shadow:0 1px 2px #1a1108,0 0 12px #1a1108}
 @media(max-width:1100px){#opening .opening-plate{width:84%;left:7%;top:12%}#opening .opening-title{font-size:74px}#opening .opening-button{font-size:21px;padding:16px 26px}}
 @media(prefers-reduced-motion:reduce){#opening .opening-art{animation:none}}
+
+/* The button art carries its own inner rule, so labels need a wider seat than
+   the text box alone would suggest. Measured overflow stayed at zero while the
+   words still crowded the frame in captures. */
+#top-tools button{padding-inline:24px}
+#top-tools [data-action="open:town"]{padding-inline:26px}
+#scene-actions button{height:auto;min-height:40px;padding:10px 22px}
+#dialog .small-button,.town-layout .small-button,.tabs button{padding-inline:22px}

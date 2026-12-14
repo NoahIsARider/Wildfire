@@ -4,6 +4,7 @@ import {existsSync} from 'node:fs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {newGame,encodeSave} from '../src/engine.mjs';
 import {calendarFor} from '../src/town.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT=process.env.PORT||'5212';await import('./serve.mjs');
 const directory='review/town';await mkdir(directory,{recursive:true});
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
@@ -17,7 +18,7 @@ const focus=async id=>{await page.locator(`[data-focus="${id}"]`).click();};
 const choice=async(id,value)=>{await page.locator(`[data-town-id="${id}"][data-choice="${value}"]`).click();};
 const importState=async state=>{await page.locator('#import-file').setInputFiles({name:'town-review.json',mimeType:'application/json',buffer:Buffer.from(encodeSave(state))});await page.waitForFunction(day=>hotel.snapshot().day===day,state.day);};
 try{
- await page.goto(`http://127.0.0.1:${process.env.PORT}/`,{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto(`http://127.0.0.1:${process.env.PORT}/`,{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  await openTown();
  assert.deepEqual(await page.locator('[data-town-tab]').evaluateAll(els=>els.map(el=>el.dataset.townTab)),['neighbors','promises','projects']);pass('All three actual Town tabs exist');
  const before=await snapshot();await page.waitForTimeout(1200);assert.equal((await snapshot()).minutes,before.minutes);pass('Town reading pauses the simulation clock');

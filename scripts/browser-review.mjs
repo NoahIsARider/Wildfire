@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {enterHotel} from './review-common.mjs';
 const previewOnly=process.argv.includes('--preview-only');
 if(!previewOnly){process.env.PORT='5192';await import('./serve.mjs');}
 await mkdir('review',{recursive:true});
@@ -11,7 +12,7 @@ const page=await browser.newPage({viewport:{width:1600,height:1000},deviceScaleF
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+JSON.stringify(m.location()));});
 page.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push('Request failed: '+r.url()+' '+r.failure()?.errorText);});
 await page.goto(previewOnly?'http://127.0.0.1:5196/':'http://127.0.0.1:5192/',{waitUntil:'networkidle'});
-await page.locator('#loading').waitFor({state:'hidden',timeout:30000});
+await page.locator('#loading').waitFor({state:'hidden',timeout:30000});await enterHotel(page);
 await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
 await page.screenshot({path:'review/01-lobby.png'});
 if(previewOnly){await page.screenshot({path:'review/final-preview.png'});console.log(JSON.stringify({previewReady:true,title:await page.title(),place:await page.evaluate(()=>window.hotel.snapshot().place),errors}));await browser.close();process.exit(errors.length?1:0);}

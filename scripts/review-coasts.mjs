@@ -7,6 +7,7 @@ import {allLiteraryRegions} from '../src/literary-world.mjs';
 import {newGame,encodeSave,safePlayer} from '../src/engine.mjs';
 import {baseLayouts,canStand} from '../src/maps.mjs';
 import {shoreX} from '../src/tide.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5211';await import('./serve.mjs');
 const directory='review/natural-coasts';await mkdir(directory,{recursive:true});
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
@@ -15,7 +16,7 @@ const page=await browser.newPage({viewport:{width:1600,height:1000}}),scenes=[],
 page.on('pageerror',e=>errors.push(e.message));
 const originalHash=createHash('sha256').update(await readFile('assets/v3/ground-shores-v4/tide.png')).digest('hex');
 try{
- await page.goto('http://127.0.0.1:5211/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5211/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const region of allLiteraryRegions.filter(r=>r.coast&&!r.urban)){
   const state=newGame();state.place=region.id;state.settings.motion=false;state.minutes=970;
   const entry={x:shoreX(14.5)-.9,y:14.5};assert.ok(canStand(region.id,state.layouts,entry.x,entry.y));state.player={...entry,direction:'east'};

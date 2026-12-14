@@ -6,6 +6,7 @@ import {newGame,safePlayer,encodeSave} from '../src/engine.mjs';
 import {baseLayouts} from '../src/maps.mjs';
 import {winterScenery,snowyVegetationPlaces} from '../src/scene-composition.mjs';
 import {regionById} from '../src/literary-world.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5210';await import('./serve.mjs');
 const directory='review/winter-clusters';await mkdir(directory,{recursive:true});
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
@@ -13,7 +14,7 @@ const browser=await chromium.launch({headless:true,...(existsSync(executable)?{e
 const page=await browser.newPage({viewport:{width:1600,height:1000}}),scenes=[],errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 try{
- await page.goto('http://127.0.0.1:5210/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5210/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const place of snowyVegetationPlaces){
   const state=newGame();state.place=place;state.player=safePlayer(place,state.layouts);state.minutes=950;state.settings.motion=false;
   await page.locator('#import-file').setInputFiles({name:'snow-cluster-review.json',mimeType:'application/json',buffer:Buffer.from(encodeSave(state))});

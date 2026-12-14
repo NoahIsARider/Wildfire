@@ -4,6 +4,7 @@ import {existsSync} from 'node:fs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import * as engine from '../src/engine.mjs';
 import {groundPlan} from '../src/ground.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5202';await import('./serve.mjs');
 const output=process.env.GROUND_REVIEW_DIR||'review/ground-v4';
 await mkdir(output,{recursive:true});
@@ -13,7 +14,7 @@ const page=await browser.newPage({viewport:{width:1600,height:1000}}),scenes=[],
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
 try{
- await page.goto('http://127.0.0.1:5202/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5202/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const place of ['university','caribbean','mountains','railway','garden']){
   const state=engine.newGame();state.place=place;state.player=engine.safePlayer(place,state.layouts,{x:19,y:16});state.settings.motion=false;state.minutes=950;
   await page.locator('#import-file').setInputFiles({name:'ground-review.json',mimeType:'application/json',buffer:Buffer.from(engine.encodeSave(state))});

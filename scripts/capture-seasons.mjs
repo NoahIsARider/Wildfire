@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import {existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import * as engine from '../src/engine.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5248';await import('./serve.mjs');
 const exe=process.env.PLAYWRIGHT_EXECUTABLE||'C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const browser=await chromium.launch({headless:true,...(existsSync(exe)?{executablePath:exe}:{}),args:['--no-proxy-server']});
@@ -18,7 +19,7 @@ try{
   await page.screenshot({path:'documentation/screenshots/'+name+'.png'});
  };
  await capture('arrival');resume();
- await page.locator('#loading').waitFor({state:'hidden',timeout:15000});
+ await page.locator('#loading').waitFor({state:'hidden',timeout:15000});await enterHotel(page);
  await page.locator('[data-action="open:town"]').click({timeout:3000});
  await capture('town');
  await page.keyboard.press('Escape');

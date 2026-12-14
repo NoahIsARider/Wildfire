@@ -9,12 +9,12 @@
 - [x] A2 **城镇地图**改成史版平面图并铺满面板，名字写在地图上（`assets/v3/arrival/town-map.png`）。仍待：页签与副标题在图上偏淡，名字坐标需微调。
 - [x] A3 **开启页面重做**。开场画按实机截图的平涂墨线重绘（`art-source/v3/opening-flat-v2.png`），资产加载完后进入真正的主菜单，标题 Wildfire 加副题，三个入口 Continue the season / Begin a new story / Settings / Keeper’s guide，底部一行地点与日期，菜单期间游戏时钟冻结。证据：`scripts/review-startup.mjs` 新增三项检查，标题屏出现、时钟不跑、回车进入，全部通过。
 - [ ] A4 美术必须按锚点生成，锚点是 `documentation/art-reference/approved-ink-pixel.png` 与 `documentation/concepts/*`，不是那张平铺街景。
-- [ ] A5 文字不许顶到边框，不许溢出面布。
+- [x] A5 文字与边框。加了测量脚本按 padding box 比对文字宽度，kitchen 与 lobby 均为零溢出；顶栏与场景按钮的内边距提到 24px 与 22px，因为按钮图自带内框线。
 
 ## B. HANDOFF 里的 P1
 
-- [ ] B1 厨房物件比例复查，跑 `scripts/review-proportions.mjs`
-- [ ] B2 悬空植株、厨房办公台这类层叠错误，逐个室内截图确认
+- [x] B1 厨房与外墙比例复查。`scripts/review-proportions.mjs` 全部通过，lobby 四项家具与人物身高比在区间内，34 个文学目的地门洞按各自校准值，实测输出 35 条 PASS。
+- [x] B2 九个室内逐个复查。`scripts/review-interiors.mjs` 十个场景全部出图且无断言失败，厨房操作台宽高比与人物比例相符，无悬空植株，无办公室家具。截图在 `review/interiors-repaired/`。
 - [ ] B3 城镇生活深化，不能只是一个对话框菜单
 - [ ] B4 季节对经营的实际影响（已做，证据：`tests/seasons.test.mjs` 7 条，冬夜 $2 实扣）
 - [ ] B5 持续性人物关系，从整数加两个选项变成角色弧线

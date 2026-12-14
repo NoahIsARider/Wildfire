@@ -3,6 +3,7 @@ import {chromium} from '@playwright/test';
 import {existsSync} from 'node:fs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import * as engine from '../src/engine.mjs';
+import {enterHotel} from './review-common.mjs';
 process.env.PORT='5203';await import('./serve.mjs');
 const destination='documentation/screenshots';await mkdir(destination,{recursive:true});
 const executable='C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
@@ -10,7 +11,7 @@ const browser=await chromium.launch({headless:true,...(existsSync(executable)?{e
 const page=await browser.newPage({viewport:{width:1600,height:1000}}),errors=[],screens=[];
 page.on('pageerror',e=>errors.push(e.message));
 try{
- await page.goto('http://127.0.0.1:5203/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
+ await page.goto('http://127.0.0.1:5203/',{waitUntil:'domcontentloaded'});await page.locator('#loading').waitFor({state:'hidden',timeout:60000});await enterHotel(page);
  for(const place of ['lobby','kitchen','dining','garden','university','caribbean','mountains','railway','maine','island']){
   const state=engine.newGame();state.place=place;state.player=engine.safePlayer(place,state.layouts,place==='lobby'?{x:18,y:13.5}:{x:20,y:15.5});state.settings.motion=false;state.minutes=970;
   if(['caribbean','maine','island'].includes(place))state.player=engine.safePlayer(place,state.layouts,{x:23,y:15.5});
