@@ -29,9 +29,9 @@ then open http://localhost:8080/ . Opening `index.html` straight from disk will 
 
 ![The front desk at four in the afternoon, a guest waiting and the hearth lit](documentation/screenshots/release-lobby.png)
 
-| The kitchen | The garden beds |
+| The kitchen | The town of Maplewood |
 |---|---|
-| ![A working kitchen with a wooden preparation bench](documentation/screenshots/release-kitchen.png) | ![Four beds, two of them growing](documentation/screenshots/release-garden.png) |
+| ![A working kitchen with a wooden preparation bench](documentation/screenshots/release-kitchen.png) | ![The town as a plat map, with the four neighbours lettered on their own buildings](documentation/screenshots/release-town.png) |
 
 | A gathering on its own day | The lobby |
 |---|---|
