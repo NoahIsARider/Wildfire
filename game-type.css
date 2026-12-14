@@ -192,3 +192,31 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
 body.opening-open #world,body.opening-open #date-panel,body.opening-open #money-panel,
 body.opening-open #top-tools,body.opening-open #location-tag,body.opening-open #context-hint,
 body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #touch-controls{visibility:hidden}
+
+/* One parchment surface. Rounded corners clip the actual image and its fill. */
+#dialog{
+ border:0!important;
+ border-image:none!important;
+ border-radius:24px!important;
+ overflow:hidden;
+ background:var(--art-ui-kit-paper,url('/assets/v3/ui-kit/paper.png')) center/100% 100% no-repeat!important;
+ box-shadow:none!important;
+}
+#dialog[data-panel=town]{
+ background:url('/assets/v3/arrival/town-map.png') center/cover no-repeat!important;
+ border-radius:24px!important;
+}
+.town-street,.town-map-layer{display:none!important}
+#dialog[data-panel=town] .town-sheet,
+#dialog[data-panel=town] .tabs button,
+#dialog[data-panel=town] #dialog-header .sub{text-shadow:0 0 9px #f6ecd2,0 0 18px #f6ecd2}
+#opening{container-type:size}
+#opening .opening-art{animation:none;object-fit:fill}
+#opening .opening-title,#opening .opening-foot{display:none}
+#opening .opening-plate{left:5%;top:67%;width:40%;text-align:center}
+#opening .opening-sub{margin:0;font-size:3.1cqh;line-height:1.2}
+#opening .opening-menu{margin:1.1cqh 0 0;align-items:center;gap:.65cqh}
+#opening .opening-button{width:23cqw;min-width:0;height:5.8cqh;padding:0 2cqw;font-size:min(2.6cqh,1.8cqw);text-align:center}
+#opening .opening-button:focus-visible{outline-offset:3px}
+#loading .loading-plate{bottom:6%;left:10%;width:490px}
+#loading .loading-art{animation:none}

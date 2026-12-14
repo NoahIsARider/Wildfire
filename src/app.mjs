@@ -797,7 +797,7 @@ function townPage(){
    if(!card)return '';
    return `<button class="town-pin" data-action="town-focus" data-focus="${esc(card.id)}" style="left:${x}%;top:${y}%" aria-pressed="${townSection==='neighbors'&&card===current}">${esc(label)}</button>`;
   }).join('');
- const banner=`<div class="town-map-layer" aria-hidden="true"></div><div class="town-pins">${pins}</div>`;
+ const banner=`<div class="town-pins">${pins}</div>`;
  if(townSection==='calendar'){
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const today=calendar.today?festivalCard(calendar.today):`<article class="festival-card"><p class="muted">No gathering falls today. The town keeps six in the year, and none of them are on a clock.</p></article>`;

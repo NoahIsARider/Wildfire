@@ -64420,17 +64420,17 @@
     "cell": 0,
     "operation": "crop-only",
     "size": [
-      1586,
+      1585,
       992
     ],
     "direction": "approved-ink-pixel-v3",
     "job": "night-v6",
     "extractionVersion": 3,
-    "sourceSha256": "dfe0d327f233f388be0a050c2675ce6e43042acc02a143797e3cd106719c9fe8",
+    "sourceSha256": "2d0d777d24aa55b0c617944e8359168155775e18d6c960e1fa1b4db4cb1b5f69",
     "sourceRect": [
       0,
       0,
-      1586,
+      1585,
       992
     ]
   },
