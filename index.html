@@ -5,6 +5,7 @@
  <meta name="theme-color" content="#261a13">
  <meta name="description" content="A warm, quietly melancholic hotel management adventure. Welcome a stranger. Make a little room.">
  <title>A Hotel for Strangers</title>
+ <link rel="preload" as="image" href="/assets/v3/arrival/night.png">
  <link rel="icon" type="image/png" sizes="64x64" href="/assets/app/wildfire-64.png"><link rel="manifest" href="/manifest.webmanifest">
  <link rel="stylesheet" href="/styles.css">
  <link rel="stylesheet" href="/ui-refresh.css">
@@ -23,7 +24,7 @@
   </aside>
   <div id="date-panel" class="paper-panel" aria-label="Time and weather"></div>
   <div id="money-panel" class="paper-panel" aria-label="Hotel funds"></div>
-  <div id="top-tools"><button data-action="pause" aria-label="Pause time" title="Pause time [Space]">Pause</button><button data-action="sound" aria-label="Enable sound" title="Ambient sound">Sound off</button><button data-action="open:settings" aria-label="Open settings">Settings</button></div>
+  <div id="top-tools"><button data-action="open:town" hidden>Town</button><button data-action="pause" aria-label="Pause time" title="Pause time [Space]">Pause</button><button data-action="sound" aria-label="Enable sound" title="Ambient sound">Sound off</button><button data-action="open:settings" aria-label="Open settings">Settings</button></div>
   <div id="location-tag" class="wood-panel"></div>
   <section id="business-strip" class="wood-panel" aria-label="Today’s hotel operations"></section>
   <aside id="tasks" class="paper-panel" aria-label="Today’s small kindnesses"></aside>
@@ -33,7 +34,7 @@
   <div id="context-hint" hidden></div>
   <div id="arrange-bar" class="paper-panel" hidden></div>
   <div id="touch-controls" aria-label="Movement controls"><button data-dir="north" aria-label="Walk up">↑</button><button data-dir="west" aria-label="Walk left">←</button><button data-action="interact" aria-label="Interact">E</button><button data-dir="east" aria-label="Walk right">→</button><button data-dir="south" aria-label="Walk down">↓</button></div>
-  <div id="loading" class="wood-panel"><img src="/assets/items/leaf.png" alt=""><h2>Putting the kettle on…</h2><p>Some people come to stay.<br>Some come to begin again.</p></div>
+  <div id="loading" role="status" aria-live="polite"><img src="/assets/v3/arrival/night.png" alt="Wildfire"><h2>A Hotel for Strangers</h2><p>Opening the guest book…</p></div>
  </main>
  <div id="modal-layer" hidden><section id="dialog" class="paper-panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><header id="dialog-header"></header><div id="dialog-body"></div></section></div>
  <div id="toast" class="wood-panel" role="status" aria-live="polite" hidden></div>

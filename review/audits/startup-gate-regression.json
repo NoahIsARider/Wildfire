@@ -1,4 +1,5 @@
 {
+  "failureAsset": "assets/v3/ui-kit/slot.png",
   "checks": [
     "A failed critical raster retains the visible retry screen",
     "Keyboard shortcuts cannot open menus, pause or arrange while startup is incomplete",

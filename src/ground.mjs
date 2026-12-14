@@ -17,8 +17,8 @@ const materials={
  lavendersnow:['winter-snow',400,'pressed-snow']
 };
 const pointFor=obj=>obj.approach||{x:obj.x+objectDef(obj.type).w/2,y:obj.y+.3};
-export function groundProfile(place){
- const ground=place==='mountains'?'lavendersnow':place==='railway'?'forest':regionById[place]?.ground||'meadow';
+export function groundProfile(place,season){
+ const ground=place==='mountains'||place==='garden'&&season==='Winter'?'lavendersnow':place==='railway'?'forest':regionById[place]?.ground||'meadow';
  const [material,repeat,trail]=ground==='forest'?['forest-loam',350,'packed-dirt']:materials[ground]||materials.meadow;
  const coastal=!!regionById[place]?.coast;
  const shore=coastal?(regionById[place]?.urban?'quay':'surf'):place==='mountains'?'snow-bank':'stream-bank';
@@ -50,9 +50,9 @@ function patchStaysOnLand(place,p,w,h,angle){
  }
  return true;
 }
-export function groundPlan(place,layouts){
+export function groundPlan(place,layouts,season){
  if(!isOutdoor(place))return null;
- const profile=groundProfile(place),objects=layouts[place]||[],patches=[],paths=[];
+ const profile=groundProfile(place,season),objects=layouts[place]||[],patches=[],paths=[];
  const add=(id,x,y,w,h,angle=0,role='detail')=>patches.push({id,x:x*TILE,y:y*TILE,w,h,angle,role,art:assetPath('ground-details-v4',id)});
  const entryObject=objects.find(o=>o.action==='return'||o.action==='lobby');
  const entry=nearestFloor(place,layouts,entryObject?pointFor(entryObject):{x:18,y:17.5});
@@ -84,7 +84,7 @@ export function groundPlan(place,layouts){
  }
  // Clusters belong at thresholds and garden/forest edges. The central walking
  // lane stays quiet; no uniform scatter or simulation collision is introduced.
- const accents=profile.winter?['rail-ballast']:profile.coastal?['shells']:profile.urban?['moss-stones','stone-crack']:['oak-leaves','grass-tuft','beech-litter'];
+ const accents=profile.winter?(place==='garden'?['snow-steps-v']:['rail-ballast']):profile.coastal?['shells']:place==='garden'&&season&&season!=='Autumn'?['grass-tuft']:profile.urban?['moss-stones','stone-crack']:['oak-leaves','grass-tuft','beech-litter'];
  const anchors=place==='garden'?[[6.4,8.1],[7.1,12],[11.4,16.9],[26.5,8],[27.5,16.8]]:[[6.3,14.2],[6.8,17.3],[27.2,14.1],[27.7,17.4],[11.5,17.6]];
  for(let i=0;i<anchors.length;i++){
   const [x,y]=anchors[i];if(tileAt(place,Math.floor(x),Math.floor(y))==='water')continue;
@@ -101,8 +101,8 @@ export function groundPlan(place,layouts){
  return {profile,patches,paths};
 }
 
-export function groundHTML(place,layouts,sessionRasters=new Map()){
- const plan=groundPlan(place,layouts);if(!plan)return '';
+export function groundHTML(place,layouts,sessionRasters=new Map(),season){
+ const plan=groundPlan(place,layouts,season);if(!plan)return '';
  const {profile}=plan;
  const art=source=>sessionRasters.get(source)||source;
  const backdrop=art(profile.courtyard?assetPath('ground-v4','olive-grass'):profile.art),repeat=profile.courtyard?400:profile.repeat;
@@ -111,7 +111,11 @@ export function groundHTML(place,layouts,sessionRasters=new Map()){
  // Every water cell samples one continuous larger raster. No 50px water repeat,
  // colored substitute, clipping mask, or change to the collision data.
  const water=art(assetPath('ground-v4','quiet-water'));
- if(profile.coastal&&!profile.urban){
+ if(place==='garden'){
+  // The water stays inside the existing three-tile no-walk square. Its stone rim overlaps dry ground.
+  const pond=art(assetPath('garden-season',profile.winter?'ice':'pool'));
+  html+=`<img alt="" class="ground-decal" src="${pond}" style="left:335px;top:691px;width:180px;height:auto">`;
+ }else if(profile.coastal&&!profile.urban){
   html+=`<div class="surface ground-water-field" style="left:${tide.left}px;top:${tide.top}px;width:1800px;height:${tide.height}px;background-image:url('${art(assetPath('ground-shores-v4','tide'))}'),url('${water}');background-size:${tide.width}px ${tide.height}px,1250px 1400px;background-position:0 0,550px 0;background-repeat:no-repeat"></div>`;
  }else{
  if(profile.coastal)html+=`<div class="surface ground-water-field" style="left:1350px;top:-1600px;width:1450px;height:3000px;background-image:url('${water}');background-size:350px 350px;background-position:-1350px 1600px"></div>`;

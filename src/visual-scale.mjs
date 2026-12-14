@@ -664,17 +664,18 @@ export const furnitureScaleHints = {
   panrail:{"targetW":2.3416317991631797,"targetH":1.95,"targetWorldWidth":117.081589958159,"targetWorldHeight":97.5,"adultHeightRatio":0.6964285714285715,"sourcePath":"assets/v3/kitchen-v4/panrail.png","sourceSize":{"w":574,"h":478},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
   sink:{"targetW":2.6687234042553194,"targetH":2.22,"targetWorldWidth":133.43617021276597,"targetWorldHeight":111.00000000000001,"adultHeightRatio":0.7928571428571429,"sourcePath":"assets/v3/kitchen-v4/sink.png","sourceSize":{"w":565,"h":470},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
   produce:{"targetW":2.469974554707379,"targetH":1.7,"targetWorldWidth":123.49872773536896,"targetWorldHeight":85,"adultHeightRatio":0.6071428571428572,"sourcePath":"assets/v3/kitchen-v4/produce.png","sourceSize":{"w":571,"h":393},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
-  trolley:{"targetW":2.3220338983050848,"targetH":2,"targetWorldWidth":116.10169491525424,"targetWorldHeight":100,"adultHeightRatio":0.7142857142857143,"sourcePath":"assets/v3/kitchen-v4/trolley.png","sourceSize":{"w":548,"h":472},"confidence":"high","notes":"Full silhouette includes utensils above the work surface."},
+  trolley:{"targetW":2.6703389830508475,"targetH":2.3,"targetWorldWidth":133.51694915254237,"targetWorldHeight":115,"adultHeightRatio":0.8214285714285714,"sourcePath":"assets/v3/kitchen-v4/trolley.png","sourceSize":{"w":548,"h":472},"workingSurfaceY":205,"confidence":"high","notes":"Upper serving-tray front lip is source y205; its height above the wheel baseline is about 65 world pixels, below the cooking surfaces. Teapot and flowers are not the working-height reference."},
   "prepbench": {
-    "targetW": 3.9674,
-    "targetH": 2,
-    "targetWorldWidth": 198.37,
-    "targetWorldHeight": 100,
-    "adultHeightRatio": 0.714,
+    "targetW": 5.157666214382632,
+    "targetH": 2.6,
+    "targetWorldWidth": 257.8833107191316,
+    "targetWorldHeight": 130,
+    "adultHeightRatio": 0.9285714285714286,
     "sourcePath": "assets/v3/kitchen-v4/prep-table.png",
     "sourceSize": {"w": 1462, "h": 737},
+    "workingSurfaceY": 355,
     "confidence": "high",
-    "notes": "Original preparation bench with bowl, rolling pin, carrots and under-shelf baskets; no reception stationery. Full silhouette includes the raised bowl; preserve 1462/737 aspect beside a 140-world-pixel adult."
+    "notes": "Front working lip is source y355, so the bench surface stands about 67 world pixels above its feet beside a 140-world-pixel adult. The bowl and projected tabletop depth are not the working-height reference. Preserve the original 1462/737 aspect."
   },
   "coffeetable": {
     "targetW": 2.0448,

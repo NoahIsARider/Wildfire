@@ -6,6 +6,15 @@ import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 import {activeHouseRules,activityDefinition,activeHouseActivity,activeHouseParticipants,acceptedPracticeInvitations,practiceInviteeCandidates,invitationReply,houseActivityOptions,houseLedger,guestQuietWindow,guestResting,validateHousePracticeState} from './practice-runtime.mjs';
 export {practiceRuntimeCoverage} from './practice-runtime.mjs';
+import {neighborVoice,townAct,seasonFor,settleTown,validateTown} from './town.mjs';
+export {neighborVoice,townOptions} from './town.mjs';
+export function visitTown(s,id,choice){
+ const result=townAct(s,id,choice);
+ if(result.ok){
+  advance(s,result.minutes);
+ }
+ return result;
+}
 export const SAVE_VERSION=1;
 export const clone=value=>structuredClone(value);
 export function safePlayer(place,layouts,preferred={x:18,y:15.5}){
@@ -80,7 +89,13 @@ export function nextDay(s){
  s.day++;s.minutes=420;s.place='lobby';s.player={x:18,y:13,direction:'south'};
  if(isJourney(returningFrom))settleLiteraryHome(s,returningFrom);
  s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}};
- s.weather=['Clear','Light rain','Clear','Overcast'][s.day%4];
+ const previous=s.season;
+ s.season=seasonFor(s.day);
+ s.weather=({Winter:['Frost','Snow','Clear','Overcast'],Spring:['Clear','Showers','Light rain','Mist'],Summer:['Clear','Warm','Clear','Thunder']})[s.season]?.[s.day%4]||['Clear','Light rain','Clear','Overcast'][s.day%4];
+ if(s.season!==previous)log(s,s.season+' in Maplewood. There are new stories on Main Street.');
+ const beforeTown=s.money;
+ settleTown(s);
+ if(s.money!==beforeTown)s.lastReport.townNet=s.money-beforeTown;
  addItem(s,'milk',2);
  if(s.flags.bridge&&!s.inbox.includes('railway'))s.inbox.push('railway');
  if(s.flags.eliasReturned&&!s.inbox.includes('ending'))s.inbox.push('ending');
@@ -166,7 +181,7 @@ export function talk(s,id,choice=0){
  if(guestResting(s,id))return fail('Their agreed quiet window is still open. Leave the conversation for later.');
  if(c.supporting&&!supportingPresent(s,c))return fail('This person is not present for a conversation.');
  const returned=allLiteraryRegions.find(r=>r.characterId===id&&s.literary.progress[r.id]?.stage==='complete'&&['lobby','kitchen','dining','library'].includes(s.place));
- const spoken=returned?returningVoice(s,returned.id):c.supporting?supportingQuote(s,c):c.quote;
+ const spoken=returned?returningVoice(s,returned.id):c.supporting?supportingQuote(s,c):neighborVoice(s,id)||c.quote;
  if(s.daily.talked.includes(id))return ok(choice===1?'A little quiet is welcome.':spoken);
  s.daily.talked.push(id);s.relationships[id]=(s.relationships[id]||0)+1;
  remember(s,id,choice===0?'You took the time to listen.':'You made room for a little quiet.');
@@ -359,6 +374,8 @@ export function validateSave(value){
  }
  migrateLiteraryLanguage(s);
  validateLiteraryState(s.literary);
+ s.season=seasonFor(s.day);
+ validateTown(s);
  validateHousePracticeState(s);
  settleHouseActivities(s);
  if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);

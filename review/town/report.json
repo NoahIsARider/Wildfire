@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "All three actual Town tabs exist",
+    "Town reading pauses the simulation clock",
+    "Actual promise spends 15 minutes and stores a three-day deadline",
+    "Actual work spends its stated time and resolves the promise",
+    "An earned agreement charges the actual joining fee",
+    "Pause and resume change the real agreement",
+    "The unearned first-year grant is locked",
+    "Settings Save and real browser reload preserve exact Town decisions",
+    "Sleeping settles the purchased housekeeping contract on an actual dirty room",
+    "Town dialog fits a 900 by 600 viewport",
+    "A choice below the fold scrolls into view and is playable at 900 by 600",
+    "Valid imported Winter, Spring and Summer saves expose and execute their own seasonal conversation"
+  ],
+  "seasons": [
+    "Winter",
+    "Spring",
+    "Summer"
+  ],
+  "errors": [],
+  "fixtures": "Season dates use valid imported saves; initial promise/agreement/save/sleep use actual fresh UI play."
+}

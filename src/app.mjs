@@ -62,10 +62,13 @@ function placeName(){return regionById[state.place]?.zh||(state.place.startsWith
 function timeText(){const h=Math.floor(state.minutes/60)%24,m=Math.floor(state.minutes%60);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;}
 function dateText(){const date=new Date(Date.UTC(1975,9,13+state.day));return date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});}
 function renderTime(){
- $('#date-panel').innerHTML=`${img('ui-icons','calendar','hud-symbol')}<div class="date">${dateText()}</div><div class="time">${timeText()}</div><div class="weather">${state.place==='mountains'?'WINTER · SNOWFALL':'AUTUMN · '+state.weather.toUpperCase()}${panel||arrange||paused?' · PAUSED':''}</div>`;
+ $('#date-panel').innerHTML=`${img('ui-icons','calendar','hud-symbol')}<div class="date">${dateText()}</div><div class="time">${timeText()}</div><div class="weather">${state.place==='mountains'?'WINTER · SNOWFALL':state.season.toUpperCase()+' · '+state.weather.toUpperCase()}${panel||arrange||paused?' · PAUSED':''}</div>`;
 }
 function renderHUD(){
  const gathering=engine.practiceActivityStatus(state),gatherLabel=gathering?`Gathering · until ${Math.floor(gathering.endMinute/60)%12||12}:${String(Math.floor(gathering.endMinute%60)).padStart(2,'0')}`:'House gatherings';
+ const townButton=$('[data-action="open:town"]');
+ townButton.hidden=!['lobby','garden'].includes(state.place);
+ townButton.textContent='Town · '+state.season;
  renderedGathering=gathering?.id||'';
  const actions={lobby:[['Arrivals','frontdesk'],['Post','letters'],['Sorrow & Bram','animals'],[gatherLabel,'gatherings']],kitchen:[['Cookbook','recipes'],['Pantry supplies','shop']],dining:[['Serve a meal','serve'],[gatherLabel,'gatherings']],library:[[gatherLabel,'gatherings']]};
  if(['garden','dining'].includes(state.place)&&state.dogFollowing)(actions[state.place]??=[]).push([engine.walkScene(state).title,'animals']);
@@ -96,7 +99,11 @@ function renderHUD(){
 }
 function objectHTML(obj){
  if(obj.type==='sleepingbear')return '';
- const d=objectDef(obj.type);if(!d)return '';
+ let d=objectDef(obj.type);if(!d)return '';
+ if(state.place==='garden'&&state.season==='Winter'){
+  const ratio={bench:460/565,berries:543/558,herbbed:532/583}[obj.type];
+  if(ratio)d={...d,group:'garden-season',h:d.w*ratio};
+ }
  const cls=`object${d.floor?' floor-object':''}${obj.scenery?' scenery':''}${obj.type==='fireplace'?' hearth':''}${arrange?.movingId===obj.id?' selected':''}`;
  const label=obj.label||d.name;
  const layer=d.floor?1:d.wall&&obj.y<=7?65:Math.round(obj.y*10)+10;
@@ -137,9 +144,9 @@ function renderWorld(){
   for(const x of [250,1475])html+=`<div class="surface" style="left:${x}px;top:250px;width:25px;height:675px;background-image:url('${assetPath('tiles','stonewall')}');background-size:100px 100px;z-index:195"></div>`;
   html+=`<div class="surface" style="left:250px;top:900px;width:1250px;height:50px;background-image:url('${assetPath('tiles','woodwall')}');background-size:100px 70px;z-index:196"></div>`;
  }else{
-  html+=groundHTML(place,state.layouts,interfaceRasters);
+  html+=groundHTML(place,state.layouts,interfaceRasters,state.season);
  }
- html+=[...scenery(place),...state.layouts[place]].map(objectHTML).join('');
+ html+=[...scenery(place,state.season),...state.layouts[place]].map(objectHTML).join('');
  const houseEvent=engine.practiceActivityStatus(state);
  if(houseEvent?.place===place&&houseEvent.recipeId){
   const table=state.layouts[place].filter(obj=>objectDef(obj.type)?.function==='dining').sort((a,b)=>Math.hypot(a.x-14.5,a.y-12.3)-Math.hypot(b.x-14.5,b.y-12.3))[0];
@@ -222,7 +229,9 @@ function apply(result,{refresh=true}={}){
  return result.ok;
 }
 function closePanel(){releasePerson();panel=null;tab='';$('#modal-layer').hidden=true;keys.clear();previousFocus?.focus?.({preventScroll:true});renderHUD();}
+let townMessage='',townSection='neighbors';
 function show(type,keepTab=false){
+ if(type==='town'){townMessage='';townSection='neighbors';}
  if(type==='gatherings'&&panel!=='gatherings'){houseAnswer='';houseAnswerError=false;}
  if(arrange)finishArrange();
  if(!panel)previousFocus=document.activeElement;
@@ -244,7 +253,10 @@ function roomCard(r,assign=false){
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
- if(['book','literary','literary-return'].includes(panel)){
+ if(panel==='town'){
+  heading('Maplewood',state.season,'Day '+state.day+' · '+dateText()+' · '+state.season+' · '+state.weather+' · $'+state.money.toFixed(2)+' · '+(state.inventory.timber||0)+' timber');
+  html=townPage();
+ }else if(['book','literary','literary-return'].includes(panel)){
   const view=literaturePanel(panel,state,readingRegion);heading(esc(view.title),esc(view.kicker),esc(view.sub));html=view.html;
   const p=state.literary.progress[readingRegion];
   if(panel!=='book'&&state.place===readingRegion&&p?.work){
@@ -309,7 +321,7 @@ function renderPanel(){
   const c=characters.find(c=>c.id===selectedPerson);if(!c)return closePanel();
   heading(c.name,c.role.toUpperCase());
   const present=currentCharacters().some(p=>p.id===c.id);
-  const region=allLiteraryRegions.find(r=>r.characterId===c.id),spoken=c.supporting?supportingQuote(state,c):region&&!isJourney(state.place)?returningVoice(state,region.id)||c.quote:c.quote;
+  const region=allLiteraryRegions.find(r=>r.characterId===c.id),spoken=c.supporting?supportingQuote(state,c):region&&!isJourney(state.place)?returningVoice(state,region.id)||c.quote:engine.neighborVoice(state,c.id)||c.quote;
   html=`<div class="guest-layout">${portrait(c,'guest-portrait')}<div><p class="quote">${String(panel==='conversation'&&conversation?conversation:spoken).split('\n\n').map(p=>`“${esc(p)}”`).join('<br><br>')}</p><p>${c.story}</p><p class="muted">Appreciates: ${c.preference}</p></div></div>`;
   html+=`<div class="actions">${present?btn('Take a moment to listen',`talk:${c.id}:0`):''}${present?btn('Share a comfortable silence',`talk:${c.id}:1`,false,true):''}${c.id==='elias'&&engine.todaysGuests(state).some(g=>g.id==='elias')?btn('Offer a room','guest:elias'):''}${c.id==='theo'&&state.flags.metTheo&&!state.flags.railwayOpen?btn('Repair the platform · $12 + 2 timber','platform'):''}</div>`;
   const memories=state.memories[c.id]||[];if(memories.length)html+=`<p class="note">What stays with them: ${memories.map(esc).join(' ')}</p>`;
@@ -339,7 +351,7 @@ function renderPanel(){
   html=`<p class="quote">The last lamp is still on. It is all right to leave something for tomorrow.</p><div class="stats"><span>Tonight’s rooms<strong>$${income}</strong></span><span>Housekeeping & utilities<strong>$${6+(state.flags.library?2:0)}</strong></span><span>New guests welcomed<strong>${state.daily.checked}</strong></span><span>Meals shared<strong>${state.daily.served}</strong></span></div><p>Guests settle their room bills in the morning. Departing rooms will need cleaning. The dairy will leave fresh milk.</p><div class="actions">${btn('Turn in for the night','sleep')}${btn('Stay a little longer','close',false,true)}</div>`;
  }else if(panel==='morning'){
   const r=state.lastReport;heading('A new morning','THE HOUSE WAKES');
-  html=`<p class="quote">Some rooms are empty again. That is how a hotel makes room for what comes next.</p>${r?`<div class="stats"><span>Room income<strong>+$${r.income}</strong></span><span>Household expenses<strong>−$${r.expenses}</strong></span></div><p>${r.departures.length?esc(r.departures.join(' and '))+' left this morning.':'Everyone staying has another day here.'}${r.assistance?' Clara arranged a $30 community advance.':''}</p>`:''}${state.inbox.some(k=>!state.readLetters.includes(k))?'<p>There is a letter waiting for you.</p>':''}<div class="actions">${btn('Open the day','close')}${btn('Read the post','open:letters',false,true)}</div>`;
+  html=`${r?.townNet?`<p>Town agreements · ${r.townNet>0?'+':'−'}$${Math.abs(r.townNet).toFixed(2)}</p>`:''}<p class="quote">Some rooms are empty again. That is how a hotel makes room for what comes next.</p>${r?`<div class="stats"><span>Room income<strong>+$${r.income}</strong></span><span>Household expenses<strong>−$${r.expenses}</strong></span></div><p>${r.departures.length?esc(r.departures.join(' and '))+' left this morning.':'Everyone staying has another day here.'}${r.assistance?' Clara arranged a $30 community advance.':''}</p>`:''}${state.inbox.some(k=>!state.readLetters.includes(k))?'<p>There is a letter waiting for you.</p>':''}<div class="actions">${btn('Open the day','close')}${btn('Read the post','open:letters',false,true)}</div>`;
  }else if(panel==='ending'){
   heading('A place to return to','A LETTER FROM THE MOUNTAINS · COMPLETE');
   html=`${img('items','photo','ending-photo')}<p class="quote">“She kept the kettle,” Elias says. “Of course she did.”</p><p>You put the photograph where the afternoon light would find it. He stands there for a moment, his suitcase at his feet. Then he asks whether there is a room.</p><p>The hotel has become a record of a journey. Its most important reward is someone coming back.</p><div class="actions">${btn('Put the kettle on','close')}${btn('There are other roads','open:atlas',false,true)}</div><p class="note">This chapter is complete. Your hotel stays open: welcome returning guests, cook, decorate, restore the library, and discover all 34 literary journeys.</p>`;
@@ -456,7 +468,22 @@ document.addEventListener('click',async event=>{
  if(!startupReady)return;
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='lit-book'){readingRegion=arg;show('book');}
+ if(action==='town-focus'){
+  townFocus=el.dataset.focus;townMessage='';renderPanel();
+ }else if(action==='town-tab'){
+  townSection=el.dataset.townTab;townFocus='';townMessage='';renderPanel();
+ }else if(action==='town-choice'){
+  const result=engine.visitTown(state,el.dataset.townId,el.dataset.choice);
+  townMessage=result.message;
+  if(result.ok){
+   const next=engine.townOptions(state).find(c=>c.id.slice(c.id.indexOf(':'))===el.dataset.townId.slice(el.dataset.townId.indexOf(':')));
+   if(next){
+    townFocus=next.id;
+    if(/^(promise|followup):/.test(next.id))townSection='promises';
+   }
+   rerender();
+  }else renderPanel();
+ }else if(action==='lit-book'){readingRegion=arg;show('book');}
  else if(action==='scene-private')apply(engine.requestPrivateConversation(state));
  else if(action==='scene-invite')apply(engine.arrangeQuietVisit(state));
  else if(action==='scene-wait')apply(engine.waitForQuietVisit(state));
@@ -615,8 +642,8 @@ let preloadRunning=false;
 async function preload(){
  if(preloadRunning)return;preloadRunning=true;let ready=false;
  const retry=$('#startup-retry');if(retry)retry.disabled=true;
- $('#loading h2').textContent='Putting the kettle on…';
- $('#loading p').innerHTML='Some people come to stay.<br>Some come to begin again.';
+ $('#loading h2').textContent='A Hotel for Strangers';
+ $('#loading p').textContent='Opening the guest book…';
  try{
   const manifest=await fetch('/assets/manifest.json').then(r=>r.json());
   await Promise.all([document.fonts.load('400 21px WildfireHand'),document.fonts.load('700 22px WildfireHand')]);await document.fonts.ready;
@@ -629,7 +656,8 @@ async function preload(){
    if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid interface art');}
    interfaceRasters.set(source,url);document.documentElement.style.setProperty(`--art-${group}-${id}`,`url("${url}")`);
   }));
-  const terrainResults=await Promise.allSettled(manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png').map(async m=>{
+  $('#loading p').textContent='Finding the road home…';
+  const terrainResults=await Promise.allSettled(manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png'||m.path.startsWith('assets/v3/garden-season/')).map(async m=>{
    const source='/'+m.path;if(interfaceRasters.has(source))return;
    const response=await fetch(source);if(!response.ok)throw new Error('Missing ground art');
    const url=URL.createObjectURL(await response.blob());prepareRaster(url);
@@ -638,6 +666,7 @@ async function preload(){
   }));
   if(terrainResults.some(r=>r.status==='rejected'))throw new Error('Ground art is not ready');
   renderWorld();
+  $('#loading p').textContent='Lighting the windows…';
   const visibleIds=new Set(['keeper','bear',...director.snapshot().actors.map(a=>a.id)]);
   const critical=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
   for(const url of critical)prepareRaster(url);await Promise.all(critical.map(url=>preparedTasks.get(url)));
@@ -659,3 +688,21 @@ async function preload(){
 preload();
 // Read-only diagnostic snapshot for QA and accessible inspection.
 Object.defineProperty(window,'hotel',{value:Object.freeze({snapshot:()=>engine.clone(state),actors:()=>director.snapshot(),get camera(){return {...camera};},get artCacheReady(){return artCacheReady;},get mode(){return {panel,paused,arrange:arrange?{...arrange}:null};}})});
+let townFocus='';
+function townPage(){
+ const all=engine.townOptions(state);
+ const groups=[['neighbors','Neighbors'],['promises','Promises'],['projects','Hotel projects']];
+ const group=id=>id.startsWith('hotel:')?'projects':/^(local|round):/.test(id)?'neighbors':'promises';
+ const cards=all.filter(c=>group(c.id)===townSection);
+ const current=cards.find(c=>c.id===townFocus)||cards[0];
+ const tabs=groups.map(([key,title])=>`<button data-action="town-tab" data-town-tab="${key}" class="${townSection===key?'active':''}">${title} · ${all.filter(c=>group(c.id)===key).length}</button>`).join('');
+ const shortTitle=c=>{
+  const [type,who,season]=c.id.split(':');
+  if(type==='round')return 'Bookshop round';
+  if(type==='hotel')return {'repair-contract':'Maintenance',housekeeping:'Housekeeping','book-exchange':'Book exchange',yearbook:'Yearbook'}[who]||c.title;
+  return type==='local'?c.title.split(' · ')[0]:c.title.split(' ')[0]+' · '+season;
+ };
+ const places=cards.map(c=>`<button class="small-button" data-action="town-focus" data-focus="${esc(c.id)}" aria-pressed="${c===current}">${esc(shortTitle(c))}</button>`).join('');
+ const detail=current?`<h3>${esc(current.title)}</h3><p>${esc(current.text)}</p>${current.choices.map(c=>`<button class="small-button" data-action="town-choice" data-town-id="${esc(current.id)}" data-choice="${esc(c.id)}" ${c.disabled?'disabled':''}>${esc(c.label)}</button>${c.disabled&&c.reason?`<p>${esc(c.reason)}</p>`:''}`).join('')}`:'';
+ return img('arrival','street','town-street','Maplewood Main Street')+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}`+(current?`<div class="town-layout"><nav>${places}</nav><section>${detail}</section></div>`:`<p>${townSection==='neighbors'?'You have made the rounds this season. Check your promises for return visits.':'No promises waiting. Visit a neighbor on Main Street.'}</p>`);
+}

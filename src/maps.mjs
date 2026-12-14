@@ -49,7 +49,9 @@ export const interiorLayoutRepairs={
   {id:'umbrellas',from:{type:'umbrellas',x:27.6,y:17.5},to:{x:19.5,y:17.1}}
  ],
  kitchen:[
-  {id:'worktable',from:{type:'counter',x:15,y:11.4},to:{type:'prepbench'}},
+  {id:'worktable',from:{type:'counter',x:15,y:11.4},to:{type:'prepbench',x:14.1,y:11.8}},
+  {id:'worktable',from:{type:'prepbench',x:15,y:11.4},to:{x:14.1,y:11.8}},
+  {id:'worktable',from:{type:'counter',x:14.1,y:11.8},to:{type:'prepbench'}},
   {id:'pantry1',from:{type:'pantry',x:11.2,y:6.9},to:{y:7.7}},
   {id:'pantry2',from:{type:'pantry',x:24,y:6.9},to:{y:7.7}},
   {id:'kfern',from:{type:'fern',x:27.5,y:7},to:{x:26.7,y:10.5}},
@@ -86,6 +88,10 @@ export const libraryLayout=[
  o('lrug','rug',15,15),o('lchair','armchair',23,14),o('lexit','door',18,19.5,{fixed:true,action:'lobby'})
 ];
 export const outdoorDefs = {
+ blossom:{group:'orchard',sprite:'apple',name:'Apple blossom',w:7*600/580,h:7,depth:0},
+ linden:{group:'orchard',sprite:'linden',name:'Spring linden',w:6*587/585,h:6,depth:0},
+ oak:{group:'orchard',sprite:'oak',name:'Oak',w:7*616/580,h:7,depth:0},
+ pear:{group:'orchard',sprite:'pear',name:'Pear tree',w:6*590/582,h:6,depth:0},
  sleepingbear:{group:'actors/bear',sprite:'sleep-0',w:3.7,h:2.16,depth:1.6,name:'Bram, sleeping'},
  alpineherbs:{group:'items',sprite:'herbs',w:1.1,h:.85,depth:0,name:'Alpine thyme'},
  maple:{group:'outdoors',sprite:'maple',w:8,h:10,depth:.6,name:'Autumn maple'},
@@ -181,8 +187,12 @@ export const tileAt=(place,x,y)=>{
  if(y===11&&x>8&&x<27)return x===17?'gravel':'edge-grasspathh';
  return 'grass';
 };
-export function scenery(place){
+export function scenery(place,season='Autumn'){
  if(!isOutdoor(place))return [];
+ if(place==='garden'&&season!=='Autumn'){
+  const kinds={Winter:['snowpine','snowpine_young'],Spring:['blossom','linden'],Summer:['oak','pear']}[season];
+  if(kinds)return [[-2,5],[1,4],[4,5],[7,3.4],[11,4.2],[17.8,3.3],[21,5],[25,4],[27.5,6],[-3.6,10],[-2.8,13],[-4.2,16],[-2.6,20],[28.8,11],[29.6,14],[28.7,18],[30,21]].map(([x,y],i)=>o('garden-tree-'+i,kinds[i%2],x,y,{fixed:true,scenery:true}));
+ }
  const trees=[];
  const region=regionById[place];
  const winter=place==='mountains'||region?.ground==='lavendersnow';

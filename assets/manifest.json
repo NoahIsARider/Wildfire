@@ -64413,5 +64413,225 @@
       1217,
       1178
     ]
+  },
+  {
+    "path": "assets/v3/arrival/night.png",
+    "source": "art-source/v3/night-v6.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "night-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "dfe0d327f233f388be0a050c2675ce6e43042acc02a143797e3cd106719c9fe8",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/street.png",
+    "source": "art-source/v3/street-v6.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      2172,
+      724
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "street-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "0eef22c6cda79fe2be94fc22641595fa03e148d850ac76344a9bcabe91042cbb",
+    "sourceRect": [
+      0,
+      0,
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "assets/v3/orchard/apple.png",
+    "source": "art-source/v3/orchard-v6.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      600,
+      580
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "orchard-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "ba6deb6fca2002b4bb9ff8a6c063a22a1e7c74f5bd991250398c8b3423150350",
+    "sourceRect": [
+      16,
+      16,
+      616,
+      596
+    ]
+  },
+  {
+    "path": "assets/v3/orchard/linden.png",
+    "source": "art-source/v3/orchard-v6.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      587,
+      585
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "orchard-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "ba6deb6fca2002b4bb9ff8a6c063a22a1e7c74f5bd991250398c8b3423150350",
+    "sourceRect": [
+      649,
+      16,
+      1236,
+      601
+    ]
+  },
+  {
+    "path": "assets/v3/orchard/oak.png",
+    "source": "art-source/v3/orchard-v6.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      616,
+      580
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "orchard-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "ba6deb6fca2002b4bb9ff8a6c063a22a1e7c74f5bd991250398c8b3423150350",
+    "sourceRect": [
+      8,
+      641,
+      624,
+      1221
+    ]
+  },
+  {
+    "path": "assets/v3/orchard/pear.png",
+    "source": "art-source/v3/orchard-v6.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      590,
+      582
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "orchard-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "ba6deb6fca2002b4bb9ff8a6c063a22a1e7c74f5bd991250398c8b3423150350",
+    "sourceRect": [
+      645,
+      636,
+      1235,
+      1218
+    ]
+  },
+  {
+    "path": "assets/v3/garden-season/bench.png",
+    "source": "art-source/v3/frost-v6.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      565,
+      460
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "frost-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "735ac80aa8c664acb4d1de3cdc5d44e13a99ebf323738197ad102fba62f1531f",
+    "sourceRect": [
+      32,
+      98,
+      597,
+      558
+    ]
+  },
+  {
+    "path": "assets/v3/garden-season/herbbed.png",
+    "source": "art-source/v3/frost-v6.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      583,
+      532
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "frost-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "735ac80aa8c664acb4d1de3cdc5d44e13a99ebf323738197ad102fba62f1531f",
+    "sourceRect": [
+      642,
+      47,
+      1225,
+      579
+    ]
+  },
+  {
+    "path": "assets/v3/garden-season/berries.png",
+    "source": "art-source/v3/frost-v6.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      558,
+      543
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "frost-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "735ac80aa8c664acb4d1de3cdc5d44e13a99ebf323738197ad102fba62f1531f",
+    "sourceRect": [
+      34,
+      660,
+      592,
+      1203
+    ]
+  },
+  {
+    "path": "assets/v3/garden-season/ice.png",
+    "source": "art-source/v3/frost-v6.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      596,
+      552
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "frost-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "735ac80aa8c664acb4d1de3cdc5d44e13a99ebf323738197ad102fba62f1531f",
+    "sourceRect": [
+      628,
+      654,
+      1224,
+      1206
+    ]
+  },
+  {
+    "path": "assets/v3/garden-season/pool.png",
+    "source": "art-source/v3/pool-v6.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1148,
+      1080
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "pool-v6",
+    "extractionVersion": 3,
+    "sourceSha256": "424872540c50d359d52b9effbbc9f935b17a4aac5e133db2a8d60f9e7a6b17ab",
+    "sourceRect": [
+      54,
+      81,
+      1202,
+      1161
+    ]
   }
 ]

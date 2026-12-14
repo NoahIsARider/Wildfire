@@ -1,6 +1,6 @@
 # Wildfire
 
-*A Hotel for Strangers*
+![Wildfire at blue hour, with Sorrow and the keeper outside the hotel](documentation/screenshots/arrival.png)
 
 Some people come to stay. Some come to begin again.
 
@@ -11,6 +11,24 @@ This English edition covers **33 literary works and 34 original destination stor
 [Journey index](LITERATURE.md) · [Complete original manuscript](documentation/literary-manuscript.md) · [References](documentation/literary-register.md) · [QA record](documentation/qa-review.md)
 
 ![The hotel lobby: a reading corner, a waiting guest, Sorrow the dog and Bram asleep beside the rug](documentation/screenshots/lobby.png)
+
+## A year on Main Street
+
+From the lobby or garden, open **Town**. Arthur has a book with two owners. Nora has a letter she cannot deliver. Theo wants someone to try the back rail, and June wants to know which plants survived the frost. The first day is Tuesday, October 14, 1975.
+
+![Maplewood and the first conversation at the bookshop](documentation/screenshots/town.png)
+
+Maplewood is an illustrated visit and dialogue menu. Four neighbors each have four seasonal chapters. A promise has a three-day deadline. After two days, return to discuss what belongs in the hotel’s working book. Only agreed practical notes appear on its pages. A missed date can be acknowledged or repaired, and the person you meet at the hotel remembers it.
+
+**Hotel projects** offers maintenance, housekeeping, a bookshop partnership and a bound yearbook. The first two agreements work on vacant rooms, one per service each morning. Each repair uses timber and each cleaning costs a dollar. The bookshop stipend needs two more arrivals and at least a week between payments. The original sixteen chapters play once per save. After keeping a promise to Arthur and returning to him, you can join a weekly lending round.
+
+| Winter | Spring |
+|---|---|
+| ![Snow by the garden pool](documentation/screenshots/garden-winter.png) | ![Apple blossom on the garden path](documentation/screenshots/garden-spring.png) |
+
+![Summer in the hotel garden](documentation/screenshots/garden-summer.png)
+
+The seasons follow the calendar, including February 29, 1976. These garden captures use dated development saves. The opening screenshot holds the asset manifest request briefly so the real loading screen can be inspected.
 
 ## A few places to linger
 

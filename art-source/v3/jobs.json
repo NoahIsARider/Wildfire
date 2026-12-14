@@ -3210,5 +3210,86 @@
     "prompt": "Four hand inked sprites based on the kitchen gameplay capture, herb shelf, enamel sink, market crates and tea trolley.",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "night-v6",
+    "group": "arrival",
+    "names": [
+      "night"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-eb3f8f1d-c1a3-4c26-89e8-e64da9e74154.png",
+    "prompt": "Original New England hotel at blue hour with Wildfire lettering, keeper and dog",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "street-v6",
+    "group": "arrival",
+    "names": [
+      "street"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-9299e75f-39af-4690-b52a-5bc484d705b0.png",
+    "prompt": "Illustrated 1970s main street panorama",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "orchard-v6",
+    "group": "orchard",
+    "names": [
+      "apple",
+      "linden",
+      "oak",
+      "pear"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-52cfaffc-3a96-4c39-aef0-bc167afdf01b.png",
+    "prompt": "Spring apple and linden, summer oak and pear ink sprites",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "frost-v6",
+    "group": "garden-season",
+    "names": [
+      "bench",
+      "herbbed",
+      "berries",
+      "ice"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-98bc86ba-8f56-4c2a-8655-5bbf231946a9.png",
+    "prompt": "Winter garden sprites, bench, herbs, berries and pond",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "pool-v6",
+    "group": "garden-season",
+    "names": [
+      "pool"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": true,
+    "status": "generated",
+    "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2648f-c5cd-7301-8a0d-25414c4e01b6\\exec-f87969f2-adf3-4afb-ae28-0f9d6c5e7699.png",
+    "prompt": "Garden pond with moss stones and water lilies",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]
