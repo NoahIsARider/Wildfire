@@ -160,3 +160,10 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
  background-clip:padding-box!important;
  background-origin:padding-box!important;
 }
+
+/* Text that sits on the town map needs its own halo, or it reads as a smudge. */
+#dialog[data-panel=town] #dialog-header .kicker,
+#dialog[data-panel=town] #dialog-header .sub{color:#4a3a24;text-shadow:0 0 8px #f6ecd2,0 0 16px #f6ecd2,0 1px 0 #f6ecd2}
+#dialog[data-panel=town] .tabs button{color:#4a3a24;text-shadow:0 0 7px #f6ecd2,0 0 14px #f6ecd2}
+#dialog[data-panel=town] .tabs button.active{color:#8c3d18}
+#dialog[data-panel=town] .town-sheet{text-shadow:0 0 9px #f6ecd2}

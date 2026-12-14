@@ -1,16 +1,41 @@
 # Wildfire
 
-![Wildfire at blue hour, with Sorrow and the keeper outside the hotel](documentation/screenshots/arrival.png)
+*A Hotel for Strangers*
+
+![The title screen: the hotel at dusk, the keeper and Sorrow on the path](documentation/screenshots/release-opening.png)
 
 Some people come to stay. Some come to begin again.
 
-A hotel gradually becomes a record of the lives that pass through it. Run six guest rooms, cook, care for a bear and a dog, move the furniture, and bring home recipes, objects and unfinished conversations.
+A literary hotel in a small New England town, October 1975. Six guest rooms, one kitchen, a bear asleep by the hearth and a dog who follows you out to the garden. Guests arrive wanting a view, a desk, quiet, warmth or a bed they can afford. You decide which room to give them and what to cook.
 
-This English edition covers **33 literary works and 34 original destination stories**, including every work in the design document’s appendix. Every route has an encounter, three sources, practical fieldwork, two consequential choices, two corresponding letters and a returning visitor. Source facts, interpretation and original fiction are kept separate.
+## What you can do in this build
 
-[Journey index](LITERATURE.md) · [Complete original manuscript](documentation/literary-manuscript.md) · [References](documentation/literary-register.md) · [QA record](documentation/qa-review.md)
+- **Run the house.** Six rooms with their own rates, traits, repairs and cleaning. Assign a traveller to the room that suits them, serve meals at a price, settle the night, and read the morning's takings.
+- **Walk the hotel and the garden.** Every room is a real place with collision and reachable objects. Move the furniture wherever it fits.
+- **Sit with the town.** Maplewood is a plat map you can read at a glance. Four neighbours have four seasonal chapters each, promises have three-day deadlines, and the hotel can take on maintenance, housekeeping, a bookshop partnership and a yearbook.
+- **Answer the calendar.** Coal is billed on cold nights and fresh produce follows the season. Six gatherings in the year each ask something different of the house, from an honest open day to a table for the whole town on the shortest night.
+- **Work the garden beds.** Sow herbs, potatoes, onions or carrots, water a bed on the day it wants water, and cut what ripens. A bed that missed its water yields less.
+- **Travel for the literature.** 33 works and 34 original destination stories. Each has an encounter, three sources, practical fieldwork, two consequential choices, two letters and a returning visitor. What you choose comes home as a recipe, an object or an unfinished conversation.
 
-![The hotel lobby: a reading corner, a waiting guest, Sorrow the dog and Bram asleep beside the rug](documentation/screenshots/lobby.png)
+![The town of Maplewood as a plat map, with the four neighbours lettered on their buildings](documentation/screenshots/release-town.png)
+
+| The kitchen | The garden beds |
+|---|---|
+| ![A working kitchen with a wooden preparation bench](documentation/screenshots/release-kitchen.png) | ![Four beds, two of them growing](documentation/screenshots/release-garden.png) |
+
+| A gathering on its own day | The lobby |
+|---|---|
+| ![The calendar tab on the night of the snow gathering](documentation/screenshots/release-festival.png) | ![The hotel lobby with the hearth, the reading corner and Bram asleep](documentation/screenshots/release-lobby.png) |
+
+## Not in this build
+
+This release is the hotel and the town as they stand. The following are planned as later content and are not playable here. They are listed so nobody buys this expecting them.
+
+- Fishing, photography and a natural-history collection
+- The twelve building expansions, including the guest wing rooms 107 to 110, the restaurant, the café, the ballroom, the workshop and the mountain annex
+- A walkable town plan. Maplewood is currently an illustrated map and a conversation, not a street you walk down
+- An authored soundtrack. Ambient sound is generated in the browser
+- The broader cast schedules and long relationship arcs
 
 ## A year on Main Street
 
