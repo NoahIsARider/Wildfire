@@ -10,9 +10,9 @@ A literary hotel in a small New England town, October 1975. Six guest rooms, one
 
 ## Play it
 
-Download **Wildfire-0.3.0-win64.zip** from the [releases page](https://github.com/NoahIsARider/Wildfire/releases/tag/v0.3.0), extract it, and run `Wildfire.exe`. Windows 10 and 11, 64-bit, no installer and no runtime. The window sizes itself to your display.
+Download **Wildfire-0.3.1-win64.zip** from the [releases page](https://github.com/NoahIsARider/Wildfire/releases/tag/v0.3.1), extract it, and run `Wildfire.exe`. Windows 10 and 11, 64-bit, no installer and no runtime. The window sizes itself to your display.
 
-To run the web build instead, extract **Wildfire-0.3.0.zip** and serve the folder over HTTP:
+To run the web build instead, extract **Wildfire-0.3.1.zip** and serve the folder over HTTP:
 
     python -m http.server 8080
 
