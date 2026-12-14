@@ -17,7 +17,7 @@ A literary hotel in a small New England town, October 1975. Six guest rooms, one
 - **Work the garden beds.** Sow herbs, potatoes, onions or carrots, water a bed on the day it wants water, and cut what ripens. A bed that missed its water yields less.
 - **Travel for the literature.** 33 works and 34 original destination stories. Each has an encounter, three sources, practical fieldwork, two consequential choices, two letters and a returning visitor. What you choose comes home as a recipe, an object or an unfinished conversation.
 
-![The town of Maplewood as a plat map, with the four neighbours lettered on their buildings](documentation/screenshots/release-town.png)
+![The front desk at four in the afternoon, a guest waiting and the hearth lit](documentation/screenshots/release-lobby.png)
 
 | The kitchen | The garden beds |
 |---|---|
