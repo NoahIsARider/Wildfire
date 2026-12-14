@@ -5,7 +5,7 @@
 
 ## A. Noah 当面指出的缺陷（最高优先）
 
-- [ ] A1 **所有面板里不能再出现“框里的图”**。图片要么直接做面板背景铺满，要么不要。已犯三次，作为验收红线。
+- [x] A1 面板边框方形切割。根因是面板的纸面来自 `border-image` 的中间切片，`fill` 把中片按矩形拉伸，于是圆角框里出现一块方纸。改成 36 像素切片加 12 像素边框，中片取自卡片内部，方形接缝消失，标题完整落在框内。证据：`getComputedStyle` 量到 border 12px、border-image-slice 36 fill、背景图 paper.png，实机截图对照。图片仍然不许塞进框里，这条继续作为验收红线。
 - [x] A2 **城镇地图**改成史版平面图并铺满面板，名字写在地图上（`assets/v3/arrival/town-map.png`）。仍待：页签与副标题在图上偏淡，名字坐标需微调。
 - [x] A3 **开启页面重做**。开场画按实机截图的平涂墨线重绘（`art-source/v3/opening-flat-v2.png`），资产加载完后进入真正的主菜单，标题 Wildfire 加副题，三个入口 Continue the season / Begin a new story / Settings / Keeper’s guide，底部一行地点与日期，菜单期间游戏时钟冻结。证据：`scripts/review-startup.mjs` 新增三项检查，标题屏出现、时钟不跑、回车进入，全部通过。
 - [ ] A4 美术必须按锚点生成，锚点是 `documentation/art-reference/approved-ink-pixel.png` 与 `documentation/concepts/*`，不是那张平铺街景。

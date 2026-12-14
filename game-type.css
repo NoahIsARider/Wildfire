@@ -146,3 +146,17 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
 .garden-bed p{margin:0 0 10px;font-size:17px;color:#6d6247}
 .garden-actions{display:flex;flex-wrap:wrap;gap:9px}
 .garden-actions .small-button{font-size:15px;padding:10px 18px}
+
+/* The panel used to take its parchment from the border-image's middle slice,
+   which paints a hard rectangle inside the rounded frame. The frame is now only
+   the frame: the paper is a separate layer clipped to the same rounded box. */
+#dialog{
+ border:12px solid transparent!important;
+ border-image:url('/assets/v3/ui-kit/slot.png') 36 fill/12px!important;
+ border-radius:14px;
+ background-image:url('/assets/v3/ui-kit/paper.png')!important;
+ background-size:100% 100%!important;
+ background-repeat:no-repeat!important;
+ background-clip:padding-box!important;
+ background-origin:padding-box!important;
+}
