@@ -483,6 +483,10 @@ document.addEventListener('click',async event=>{
    }
    rerender();
   }else renderPanel();
+ }else if(action==='festival'){
+  const result=engine.runFestival(state,el.dataset.festival);
+  townMessage=result.message;
+  if(result.ok)rerender();else renderPanel();
  }else if(action==='lit-book'){readingRegion=arg;show('book');}
  else if(action==='scene-private')apply(engine.requestPrivateConversation(state));
  else if(action==='scene-invite')apply(engine.arrangeQuietVisit(state));
@@ -644,32 +648,48 @@ async function preload(){
  const retry=$('#startup-retry');if(retry)retry.disabled=true;
  $('#loading h2').textContent='A Hotel for Strangers';
  $('#loading p').textContent='Opening the guest book…';
+ let loadTotal=0,loadDone=0;
+ const paintLoad=()=>{
+  const pct=loadTotal?Math.min(100,Math.round(loadDone/loadTotal*100)):0;
+  const bar=$('#loading .loading-track i');if(bar)bar.style.width=pct+'%';
+  const count=$('#loading-count');if(count)count.textContent=loadTotal?`${pct}%`:'Warming the house';
+ };
+ const tick=()=>{loadDone++;paintLoad();};
+ paintLoad();
  try{
   const manifest=await fetch('/assets/manifest.json').then(r=>r.json());
   await Promise.all([document.fonts.load('400 21px WildfireHand'),document.fonts.load('700 22px WildfireHand')]);await document.fonts.ready;
   // Keep unchanged raster bytes in session-local URLs. Hidden CSS backgrounds
   // otherwise revalidate when first shown, leaving a transient invisible menu.
-  await Promise.all([...['slot','paper','button','status','darkslot','event','notice'].map(id=>['ui-kit',id]),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>['ui-icons',id])].map(async([group,id])=>{
-   const source=assetPath(group,id);if(interfaceRasters.has(source))return;
-   const response=await fetch(source);if(!response.ok)throw new Error('Missing interface art');
-   const url=URL.createObjectURL(await response.blob());prepareRaster(url);
-   if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid interface art');}
-   interfaceRasters.set(source,url);document.documentElement.style.setProperty(`--art-${group}-${id}`,`url("${url}")`);
+  const interfaceList=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>['ui-kit',id]),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>['ui-icons',id])];
+  const groundList=manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png'||m.path.startsWith('assets/v3/garden-season/'));
+  const visibleIds=new Set(['keeper','bear',...director.snapshot().actors.map(a=>a.id)]);
+  const criticalList=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
+  loadTotal=interfaceList.length+groundList.length+criticalList.length;loadDone=0;paintLoad();
+  await Promise.all(interfaceList.map(async([group,id])=>{
+   try{
+    const source=assetPath(group,id);if(interfaceRasters.has(source))return;
+    const response=await fetch(source);if(!response.ok)throw new Error('Missing interface art');
+    const url=URL.createObjectURL(await response.blob());prepareRaster(url);
+    if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid interface art');}
+    interfaceRasters.set(source,url);document.documentElement.style.setProperty(`--art-${group}-${id}`,`url("${url}")`);
+   }finally{tick();}
   }));
   $('#loading p').textContent='Finding the road home…';
-  const terrainResults=await Promise.allSettled(manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png'||m.path.startsWith('assets/v3/garden-season/')).map(async m=>{
-   const source='/'+m.path;if(interfaceRasters.has(source))return;
-   const response=await fetch(source);if(!response.ok)throw new Error('Missing ground art');
-   const url=URL.createObjectURL(await response.blob());prepareRaster(url);
-   if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid ground art');}
-   interfaceRasters.set(source,url);
+  const terrainResults=await Promise.allSettled(groundList.map(async m=>{
+   try{
+    const source='/'+m.path;if(interfaceRasters.has(source))return;
+    const response=await fetch(source);if(!response.ok)throw new Error('Missing ground art');
+    const url=URL.createObjectURL(await response.blob());prepareRaster(url);
+    if(!await preparedTasks.get(url)){retryPreparedRasters(url);URL.revokeObjectURL(url);throw new Error('Invalid ground art');}
+    interfaceRasters.set(source,url);
+   }finally{tick();}
   }));
   if(terrainResults.some(r=>r.status==='rejected'))throw new Error('Ground art is not ready');
   renderWorld();
   $('#loading p').textContent='Lighting the windows…';
-  const visibleIds=new Set(['keeper','bear',...director.snapshot().actors.map(a=>a.id)]);
-  const critical=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
-  for(const url of critical)prepareRaster(url);await Promise.all(critical.map(url=>preparedTasks.get(url)));
+  for(const url of criticalList)prepareRaster(url);
+  await Promise.all(criticalList.map(async url=>{await preparedTasks.get(url);tick();}));
   await Promise.all([...new Set([...document.images].map(image=>image.src))].map(src=>new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;})));
   ready=true;
   if('serviceWorker'in navigator&&!window.desktopHotel){
@@ -680,7 +700,8 @@ async function preload(){
   if(!ready){
    $('#loading h2').textContent='The ink needs a moment.';
    $('#loading p').textContent='Some artwork could not load. Shall we try again?';
-   let button=$('#startup-retry');if(!button){button=document.createElement('button');button.id='startup-retry';button.textContent='Try again';button.addEventListener('click',()=>preload());$('#loading').append(button);}button.disabled=false;
+   const count=$('#loading-count');if(count)count.textContent='';
+   let button=$('#startup-retry');if(!button){button=document.createElement('button');button.id='startup-retry';button.textContent='Try again';button.addEventListener('click',()=>preload());($('#loading .loading-plate')||$('#loading')).append(button);}button.disabled=false;
   }
  }
  finally{preloadRunning=false;startupReady=ready;$('#loading').hidden=ready;if(ready&&saveWarning)toast(saveWarning,true);}
@@ -691,11 +712,12 @@ Object.defineProperty(window,'hotel',{value:Object.freeze({snapshot:()=>engine.c
 let townFocus='';
 function townPage(){
  const all=engine.townOptions(state);
- const groups=[['neighbors','Neighbors'],['promises','Promises'],['projects','Hotel projects']];
+ const calendar=engine.festivalStatus(state);
+ const groups=[['neighbors','Neighbors'],['promises','Promises'],['projects','Hotel projects'],['calendar','Calendar']];
  const group=id=>id.startsWith('hotel:')?'projects':/^(local|round):/.test(id)?'neighbors':'promises';
  const cards=all.filter(c=>group(c.id)===townSection);
  const current=cards.find(c=>c.id===townFocus)||cards[0];
- const tabs=groups.map(([key,title])=>`<button data-action="town-tab" data-town-tab="${key}" class="${townSection===key?'active':''}">${title} · ${all.filter(c=>group(c.id)===key).length}</button>`).join('');
+ const tabs=groups.map(([key,title])=>`<button data-action="town-tab" data-town-tab="${key}" class="${townSection===key?'active':''}">${title} · ${key==='calendar'?calendar.upcoming.length:all.filter(c=>group(c.id)===key).length}</button>`).join('');
  const shortTitle=c=>{
   const [type,who,season]=c.id.split(':');
   if(type==='round')return 'Bookshop round';
@@ -704,5 +726,18 @@ function townPage(){
  };
  const places=cards.map(c=>`<button class="small-button" data-action="town-focus" data-focus="${esc(c.id)}" aria-pressed="${c===current}">${esc(shortTitle(c))}</button>`).join('');
  const detail=current?`<h3>${esc(current.title)}</h3><p>${esc(current.text)}</p>${current.choices.map(c=>`<button class="small-button" data-action="town-choice" data-town-id="${esc(current.id)}" data-choice="${esc(c.id)}" ${c.disabled?'disabled':''}>${esc(c.label)}</button>${c.disabled&&c.reason?`<p>${esc(c.reason)}</p>`:''}`).join('')}`:'';
- return img('arrival','street','town-street','Maplewood Main Street')+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}`+(current?`<div class="town-layout"><nav>${places}</nav><section>${detail}</section></div>`:`<p>${townSection==='neighbors'?'You have made the rounds this season. Check your promises for return visits.':'No promises waiting. Visit a neighbor on Main Street.'}</p>`);
+ const banner=img('arrival','street','town-street','Maplewood Main Street');
+ if(townSection==='calendar'){
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const today=calendar.today?festivalCard(calendar.today):`<article class="festival-card"><p class="muted">No gathering falls today. The town keeps six in the year, and none of them are on a clock.</p></article>`;
+  const soon=calendar.upcoming.map(row=>`<li><strong>${esc(row.name)}</strong> · ${months[row.month-1]} ${row.date} · ${row.inDays===0?'today':`in ${row.inDays} day${row.inDays===1?'':'s'}`} · ${esc(row.place)}${row.ran?' · already kept this year':''}</li>`).join('');
+  return banner+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}${today}<h3 class="calendar-heading">The year ahead</h3><ul class="festival-list">${soon}</ul>`;
+ }
+ return banner+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}`+(current?`<div class="town-layout"><nav>${places}</nav><section>${detail}</section></div>`:`<p>${townSection==='neighbors'?'You have made the rounds this season. Check your promises for return visits.':'No promises waiting. Visit a neighbor on Main Street.'}</p>`);
+}
+function festivalCard(today){
+ const f=engine.festivalInfo?engine.festivalInfo(today.id):null;
+ const body=f?`<p class="kicker">${esc(f.kicker)}</p><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p><p class="festival-work">${esc(f.work.label)}${f.work.money?` · $${f.work.money}`:''}${f.needs.portions?` · ${f.needs.portions} cooked portions`:''}</p>`:`<h3>${esc(today.name)}</h3>`;
+ const action=today.ran?`<p class="muted">This gathering has already been kept this year. It comes round again next year.</p>`:`<button class="small-button" data-action="festival" data-festival="${esc(today.id)}">Keep ${esc(today.name.toLowerCase())}</button>`;
+ return `<article class="festival-card">${body}${action}</article>`;
 }

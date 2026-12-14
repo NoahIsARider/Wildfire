@@ -28,7 +28,45 @@ Maplewood is an illustrated visit and dialogue menu. Four neighbors each have fo
 
 ![Summer in the hotel garden](documentation/screenshots/garden-summer.png)
 
-The seasons follow the calendar, including February 29, 1976. These garden captures use dated development saves. The opening screenshot holds the asset manifest request briefly so the real loading screen can be inspected.
+The seasons follow the calendar, including February 29, 1976. These garden captures use dated development saves. The opening plate holds real progress from decoded rasters.
+
+## What a season actually does
+
+The calendar is not decoration. Each season changes who walks through the door and what the house costs to run.
+
+| | Autumn | Winter | Spring | Summer |
+|---|---|---|---|---|
+| Travellers at the desk | 2 | 1 | 2 | 3 |
+| Coal per occupied room without its own warmth | cold nights | every night | cold nights | none |
+| Herbs · berries · mushrooms per gathering trip | 3 · 3 · 3 | 1 · none · none | 3 · none · none | 2 · 3 · 2 |
+| What the market will not sell | — | berries until the canes fruit | mushrooms until autumn | — |
+
+A room that holds its own warmth — a hearth, a stove, a heavy rug — never bills coal. A guest in a cold room on a cold night loses a little patience rather than the booking, and the morning journal states what the night cost instead of quietly deducting it. Winter travellers arrive wanting warmth and summer travellers arrive wanting the garden.
+
+## Six gatherings in the year
+
+**Calendar** in the Town panel lists what is coming. Each gathering happens on its own date and once a year, so a save can carry several years of them.
+
+| Date | Gathering | What it asks of the hotel |
+|---|---|---|
+| March 15 | Open House | Every room clean and repaired; the town walks through honestly |
+| April 12 | First Blossoms | Hold the garden gate open under the apple trees |
+| June 21 | Longest Evening | One long table on the lawn and two cooked portions |
+| October 5 | Harvest Table | Cook for the town: three portions, and the drink trade pays |
+| November 9 | Maplewood Book Fair | Needs the restored library and eight dollars of plain cards |
+| December 21 | Night of Snow | Four lengths of cedar on the fire and every lamp lit early |
+
+The tables eat real portions out of the pantry, the book fair refuses to run without a library, and a gathering the till cannot afford says so.
+
+![The Calendar tab on December 21st](documentation/screenshots/festival.png)
+
+![What is coming in the year](documentation/screenshots/calendar.png)
+
+## The opening plate
+
+The house lights itself as the game loads. The strip under the title is a horizontal cut of the same blue-hour painting, revealed left to right as the real rasters finish decoding, with the true percentage beside it.
+
+![The opening plate with real loading progress](documentation/screenshots/opening.png)
 
 ## A few places to linger
 

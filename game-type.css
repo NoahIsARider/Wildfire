@@ -72,3 +72,30 @@
 #dialog[data-panel=town] .tabs button{padding-inline:36px}
 #dialog[data-panel=town] .town-layout .small-button{height:auto;min-height:48px;flex-shrink:0}
 #top-tools [data-action="open:town"]{padding-inline:23px}
+#top-tools button{padding-inline:20px}
+#dialog[data-panel=town] .festival-card{border-bottom:1px solid #9b71394d;padding:4px 0 16px;margin:0 0 10px}
+#dialog[data-panel=town] .festival-card h3{font-weight:400;font-size:27px;margin:2px 0 8px}
+#dialog[data-panel=town] .festival-card .kicker{font-size:11px;letter-spacing:2px;color:#8a6234;margin:0 0 7px;text-transform:uppercase}
+#dialog[data-panel=town] .festival-work{font-size:17px;color:#7a4526;white-space:normal}
+#dialog[data-panel=town] .calendar-heading{font-weight:400;font-size:22px;margin:18px 0 4px}
+#dialog[data-panel=town] .festival-list{list-style:none;padding:0;margin:0}
+#dialog[data-panel=town] .festival-list li{font-size:18px;padding:8px 0;border-bottom:1px solid #9b71392e}
+/* The opening plate: a slow push into the artwork, a real asset-count progress
+   line, and a status line that reports what is actually loading. */
+#loading{padding:0;align-items:stretch;justify-content:stretch;text-align:left}
+#loading .loading-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:52% 46%;animation:loading-push 26s ease-out forwards}
+@keyframes loading-push{from{transform:scale(1)}to{transform:scale(1.055)}}
+@keyframes loading-flicker{0%,100%{opacity:.94}42%{opacity:1}67%{opacity:.86}}
+#loading .loading-plate{position:absolute;left:6%;bottom:15%;width:800px;max-width:50%;text-align:left}
+#loading .loading-plate h2{position:static;width:auto;margin:0;font-size:42px;line-height:1.15;color:#ffe6b4;text-align:left}
+#loading .loading-plate p{position:static;width:auto;margin:12px 0 0;font-size:22px;color:#e8cfa4;text-align:left}
+/* The progress strip is the hotel's own lit window row, revealed left to right,
+   so the plate reports real loading while the house appears to light up. */
+#loading .loading-track{--w:340px;position:relative;margin-top:22px;height:34px;width:var(--w);border-bottom:1px solid #c9a86a33}
+#loading .loading-track i{position:absolute;left:0;top:0;bottom:0;overflow:hidden;width:0;transition:width .5s ease-out;
+ background-image:url('/assets/v3/arrival/night.png');background-repeat:no-repeat;background-size:724px auto;background-position:-298px -131px;
+ filter:saturate(1.18) contrast(1.06) brightness(1.1);animation:loading-flicker 3.4s ease-in-out infinite}
+#loading .loading-count{position:static;margin:9px 0 0;font-size:18px;letter-spacing:.4px;color:#d8b88a;text-align:left}
+#loading #startup-retry{position:static;margin:22px 0 0;left:auto;top:auto;width:auto;padding:12px 26px;color:#ffe6b4;text-decoration:underline;background:transparent;border:0;font-size:22px}
+@media(prefers-reduced-motion:reduce){#loading .loading-art{animation:none}#loading .loading-track i{animation:none}}
+@media(max-width:1100px){#loading .loading-plate{width:88%;max-width:88%;left:6%;bottom:12%}#loading .loading-plate h2{font-size:34px}}

@@ -6,8 +6,11 @@ import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 import {activeHouseRules,activityDefinition,activeHouseActivity,activeHouseParticipants,acceptedPracticeInvitations,practiceInviteeCandidates,invitationReply,houseActivityOptions,houseLedger,guestQuietWindow,guestResting,validateHousePracticeState} from './practice-runtime.mjs';
 export {practiceRuntimeCoverage} from './practice-runtime.mjs';
-import {neighborVoice,townAct,seasonFor,settleTown,validateTown} from './town.mjs';
+import {neighborVoice,townAct,seasonFor,settleTown,validateTown,calendarFor} from './town.mjs';
+import {coldNight,heatingBill,forageFor,seasonalGuestIds,marketRefusal,seasonRule} from './seasons.mjs';
+import {festivalById,festivalOn,upcomingFestivals,ranThisYear,validateFestivalRecord} from './festivals.mjs';
 export {neighborVoice,townOptions} from './town.mjs';
+export const festivalInfo=id=>festivalById(id);
 export function visitTown(s,id,choice){
  const result=townAct(s,id,choice);
  if(result.ok){
@@ -35,7 +38,7 @@ export function newGame(){
   layouts:clone(baseLayouts),flags:{kitchenFitted:true},relationships:Object.fromEntries(characters.map(c=>[c.id,0])),memories:{},
   inbox:['welcome'],readLetters:[],journal:[{day:1,text:'The key feels familiar, though I have never held it before. The hotel is mine to look after now.'}],
   daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}},
-  history:[],totalGuests:0,totalMeals:0,travel:{delegated:true,coat:false,cold:100},dogFollowing:false,weather:'Clear',season:'Autumn',
+  history:[],totalGuests:0,totalMeals:0,travel:{delegated:true,coat:false,cold:100},dogFollowing:false,weather:'Clear',season:'Autumn',festivals:{},
   lastReport:null,chapterComplete:false,settings:{sound:false,motion:true,volume:.35},literary:{language:'en',studied:{},progress:{},policies:{},house:{invitations:[],activities:[]}}
  };
 }
@@ -54,7 +57,7 @@ export function roomProperties(s,id){
  return props;
 }
 export function todaysGuests(s){
- let ids=s.day===1?['elias','ruth']:Array.from({length:2},(_,i)=>guestPool[(s.day*2+i)%6].id);
+ let ids=s.day===1?['elias','ruth']:seasonalGuestIds(s.season,s.day);
  if(s.flags.photoDisplayed&&s.day>=s.flags.returnDay&&!s.flags.eliasReturned)ids=['elias',ids.find(x=>x!=='elias')||'iris'];
  const returning=allLiteraryRegions.filter(r=>{const p=s.literary?.progress[r.id];return p?.stage==='complete'&&!p.hosted&&p.returnDay<=s.day&&!s.rooms.some(room=>room.guest?.id===r.characterId)&&!s.history.some(h=>h.day===s.day&&h.type==='checkin'&&h.guest===r.characterId);});
  if(returning.length){const priority=ids[0]==='elias'&&!s.flags.eliasReturned;ids=priority?[ids[0],returning[0].characterId]:[returning[0].characterId,returning[1]?.characterId||ids[0]];}
@@ -75,17 +78,20 @@ export function nextDay(s){
  settleHouseActivities(s,1440);
  const returningFrom=s.place;
  const income=s.rooms.reduce((n,r)=>n+(r.guest?r.guest.rate:0),0);
- const expenses=6+(s.flags.library?2:0);
+ const cold=coldNight(s.season,s.weather);
+ const heat=cold?heatingBill(s.rooms,id=>roomProperties(s,id).warmth,s.season):{bill:0,heated:0,rate:0};
+ const expenses=6+(s.flags.library?2:0)+heat.bill;
  const names=[];
  for(const r of s.rooms){
   if(!r.guest)continue;
   r.guest.nights--;
+  if(cold&&roomProperties(s,r.id).warmth<2&&r.guest.satisfaction>40){r.guest.satisfaction-=3;r.guest.coldNight=true;}
   if(r.guest.nights<=0){names.push(r.guest.name);if(r.guest.id==='elias'&&!s.flags.invitation){s.flags.invitation=true;if(!s.inbox.includes('invitation'))s.inbox.push('invitation');}r.guest=null;r.dirty=true;}
  }
  s.money+=income-expenses;
  let assistance=0;
  if(s.money<10){assistance=30;s.money+=assistance;log(s,'Clara arranged a small community advance. Every house needs a little looking after, too.');}
- s.lastReport={day:s.day,income,expenses,assistance,departures:names};
+ s.lastReport={day:s.day,income,expenses,assistance,heating:heat.bill,heatedRooms:heat.heated,departures:names};
  s.day++;s.minutes=420;s.place='lobby';s.player={x:18,y:13,direction:'south'};
  if(isJourney(returningFrom))settleLiteraryHome(s,returningFrom);
  s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}};
@@ -100,7 +106,8 @@ export function nextDay(s){
  if(s.flags.bridge&&!s.inbox.includes('railway'))s.inbox.push('railway');
  if(s.flags.eliasReturned&&!s.inbox.includes('ending'))s.inbox.push('ending');
  for(const r of allLiteraryRegions){const p=s.literary?.progress[r.id];if(p?.stage==='complete'&&p.mailDay<=s.day&&!s.inbox.includes(`literary_letter_${r.id}`))s.inbox.push(`literary_letter_${r.id}`);}
- log(s,`A new morning. ${names.length?names.join(' and ')+' left quietly. ':''}The dairy left two bottles by the back door.`);
+ log(s,`A new morning. ${names.length?names.join(' and ')+' left quietly. ':''}${seasonRule(s.season).morning} The dairy left two bottles by the back door.`);
+ if(heat.bill)log(s,`The night's coal for ${heat.heated} room${heat.heated===1?'':'s'} came to $${heat.bill}. Rooms that hold their own warmth would not ask.`);
  return s.lastReport;
 }
 export function checkIn(s,guestId,roomId){
@@ -158,12 +165,56 @@ export function serve(s,id){
  for(const room of s.rooms)if(room.guest)room.guest.satisfaction=Math.min(100,room.guest.satisfaction+4);
  s.reputation=Math.min(5,s.reputation+.03);advance(s,10);return ok(`Served ${r.name.toLowerCase()}. +$${r.price}. Someone asks for the recipe.`);
 }
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function cookedPortions(s){
+ let n=0;for(const r of recipes)n+=Math.max(0,s.inventory[r.id]||0);
+ return n;
+}
+function usePortions(s,wanted){
+ let used=[];for(const r of recipes){while(wanted>0&&(s.inventory[r.id]||0)>0){consume(s,{[r.id]:1});used.push(r.name);wanted--;}}
+ return used;
+}
+export function festivalStatus(s){
+ const today=festivalOn(s.day);
+ return {
+  today:today?{id:today.id,name:today.name,ran:ranThisYear(s.festivals,today.id,s.day),place:today.place}:null,
+  upcoming:upcomingFestivals(s.day,3).map(f=>({id:f.id,name:f.name,day:f.day,inDays:f.inDays,ran:ranThisYear(s.festivals,f.id,f.day),place:f.place,month:f.month,date:f.date}))
+ };
+}
+export function runFestival(s,id){
+ const f=festivalById(id);if(!f)return fail('There is no gathering by that name.');
+ const today=festivalOn(s.day);
+ if(today?.id!==id)return fail(`${f.name} falls on ${MONTHS[f.month-1]} ${f.date}. Today is not that day.`);
+ if(ranThisYear(s.festivals,id,s.day))return fail(`${f.name} has already been kept this year. It comes round again next year.`);
+ if(s.place!==f.place)return fail(`${f.name} happens in the ${f.place}. Walk there first.`);
+ if(f.needs.flags?.some(flag=>!s.flags[flag]))return fail('The hotel is not ready for this gathering yet. The library needs restoring first.');
+ if(f.needs.roomsReady&&s.rooms.some(r=>r.dirty||r.repair))return fail('Open House is an honest tour. Clean and repair every room first.');
+ const portions=f.needs.portions||0;
+ if(portions&&cookedPortions(s)<portions)return fail(`The table needs ${portions} cooked portions. The pantry has ${cookedPortions(s)}.`);
+ if(s.money<f.work.money)return fail(`This costs $${f.work.money} and the till holds $${s.money}.`);
+ for(const [item,n]of Object.entries(f.work.items||{}))if((s.inventory[item]||0)<n)return fail(`You need ${n} ${itemDefs[item]?.name.toLowerCase()||item} for this.`);
+ const usedPortions=usePortions(s,portions);
+ s.money-=f.work.money;
+ consume(s,f.work.items||{});
+ for(const [item,n]of Object.entries(f.effects.items||{}))addItem(s,item,n);
+ if(f.effects.money){s.money+=f.effects.money;}
+ s.reputation=Math.min(5,s.reputation+(f.effects.reputation||0));
+ for(const room of s.rooms)if(room.guest)room.guest.satisfaction=Math.min(100,room.guest.satisfaction+(f.effects.satisfaction||0));
+ for(const who of f.effects.memoryFor||[]){(s.relationships[who]=(s.relationships[who]||0)+1);remember(s,who,f.effects.memory);}
+ s.festivals=validateFestivalRecord(s.festivals,s.day);
+ const year=calendarFor(s.day).year;(s.festivals[year]??=[]).push(id);
+ s.history.push({day:s.day,type:'festival',id});
+ log(s,f.effects.log);
+ const table=usedPortions.length?` The table used ${usedPortions.join(', ')}.`:'';
+ advance(s,f.work.minutes);
+ return ok(`${f.name}. ${f.effects.log}${table}`,{festival:id});
+}
 export function supplyAvailability(s,id){
  const def=stock.find(x=>x.id===id);if(!def)return {available:false,price:0,remaining:0,locked:true,reason:'This item is not for sale.'};
  const price=Math.max(1,def.price-activeHouseRules(s).supplyDiscount),locked=!!def.unlockAny?.length&&!def.unlockAny.some(key=>s.flags[key]);
  const remaining=def.perDay?Math.max(0,def.perDay-(s.daily.supplyOrders?.[id]||0)):null;
- const reason=locked?'Meet a supplying household on a literary journey first.':remaining===0?'Today’s small delivery has been sold. Try again tomorrow.':s.money<price?'There is not enough in the till.':'';
- return {available:!reason,price,remaining,locked,reason};
+ const reason=locked?'Meet a supplying household on a literary journey first.':marketRefusal(s.season,id)||(remaining===0?'Today’s small delivery has been sold. Try again tomorrow.':s.money<price?'There is not enough in the till.':'');
+ return {available:!reason,price,remaining,locked,reason,season:s.season};
 }
 export function buySupply(s,id){
  const def=stock.find(x=>x.id===id),offer=supplyAvailability(s,id);if(!offer.available)return fail(offer.reason);
@@ -247,8 +298,11 @@ export function returnHome(s){
 export function gather(s,id){
  const defs={herbs:{place:'garden',item:'herbs',n:3},berry:{place:['garden','railway'],item:'berry',n:3},mushroom:{place:'railway',item:'mushroom',n:3},alpine:{place:'mountains',item:'alpine',n:3}};
  const d=defs[id];if(!d||![d.place].flat().includes(s.place))return fail('You cannot gather that here.');
+ const seasonal=Object.hasOwn(seasonRule(s.season).forage,id)?forageFor(s.season,id):d.n;
+ if(!seasonal)return fail(`${itemDefs[d.item].name} cannot be gathered in ${s.season.toLowerCase()}. Try the pantry, or wait for the season to change.`);
  const key=s.place+':'+id;if(s.daily.gathered.includes(key))return fail('Leave a little to grow. Come back tomorrow.');
- s.daily.gathered.push(key);addItem(s,d.item,d.n);advance(s,15);return ok(`Gathered ${d.n} ${itemDefs[d.item].name.toLowerCase()}.`);
+ s.daily.gathered.push(key);addItem(s,d.item,seasonal);advance(s,15);
+ return ok(`Gathered ${seasonal} ${itemDefs[d.item].name.toLowerCase()}.${seasonal<d.n?' The season is sparing with it.':''}`);
 }
 export function repairBridge(s){
  if(s.place!=='railway')return fail('Visit the old railway bridge.');
@@ -376,6 +430,7 @@ export function validateSave(value){
  validateLiteraryState(s.literary);
  s.season=seasonFor(s.day);
  validateTown(s);
+ s.festivals=validateFestivalRecord(s.festivals,s.day);
  validateHousePracticeState(s);
  settleHouseActivities(s);
  if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);
