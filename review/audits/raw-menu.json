@@ -1,0 +1,90 @@
+{
+ "activeBefore": "BODY",
+ "tabs": [
+  {
+   "txt": "Stone hearth",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 205,
+   "y": 116
+  },
+  {
+   "txt": "Family bookcase",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 58,
+   "y": 161
+  },
+  {
+   "txt": "Family bookcase",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 410,
+   "y": 161
+  },
+  {
+   "txt": "Persian hearth rug",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 109,
+   "y": 500
+  },
+  {
+   "txt": "Cream reading chair",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 134,
+   "y": 371
+  },
+  {
+   "txt": "Cream reading chair",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 333,
+   "y": 371
+  },
+  {
+   "txt": "Cream reading chair",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 134,
+   "y": 544
+  },
+  {
+   "txt": "Cream reading chair",
+   "inOpening": false,
+   "visible": "visible",
+   "x": 333,
+   "y": 544
+  }
+ ],
+ "settings": {
+  "dialogVisible": true,
+  "dialogRect": [
+   475,
+   219.71875,
+   650,
+   560.546875
+  ],
+  "dialogZ": "auto",
+  "layerZ": "2600",
+  "openingZ": "2400",
+  "openingHidden": false,
+  "topAtPoint": "small-button",
+  "title": "Settings"
+ },
+ "afterEscape": {
+  "openingHidden": false,
+  "modalHidden": true,
+  "active": "Settings"
+ },
+ "guide": {
+  "title": "Keeper’s guide",
+  "visible": true
+ },
+ "newStory": {
+  "title": "A different beginning",
+  "visible": true,
+  "openingHidden": true
+ }
+}

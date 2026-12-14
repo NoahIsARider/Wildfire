@@ -1,0 +1,34 @@
+import {chromium} from '@playwright/test';
+import {existsSync} from 'node:fs';
+import {enterHotel} from '../../scripts/review-common.mjs';
+const PORT = process.env.PORT || '5301';
+const SHOTS = 'review/audits/shots';
+const exe = 'C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+const browser = await chromium.launch({headless: true, ...(existsSync(exe) ? {executablePath: exe} : {}), args: ['--no-proxy-server']});
+const page = await browser.newPage({viewport: {width: 1600, height: 1000}, deviceScaleFactor: 3});
+const errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+await page.goto(`http://127.0.0.1:${PORT}/`, {waitUntil: 'domcontentloaded'});
+await page.locator('#loading').waitFor({state: 'hidden', timeout: 120000});
+await enterHotel(page);
+await page.waitForTimeout(500);
+await page.locator('[data-action="open:town"]').click();
+await page.locator('#dialog[data-panel="town"]').waitFor();
+await page.waitForTimeout(800);
+const d = await page.evaluate(() => { const r = document.querySelector('#dialog').getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom}; });
+const c = await page.evaluate(() => { const r = document.querySelector('#dialog-header .close').getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom}; });
+console.log('dialog', d, 'close', c);
+await page.screenshot({path: `${SHOTS}/town-close-button-3x.png`, clip: {x: d.r - 90, y: d.y - 14, width: 100, height: 80}});
+await page.screenshot({path: `${SHOTS}/town-corner-br-3x.png`, clip: {x: d.r - 70, y: d.b - 70, width: 70, height: 70}});
+await page.screenshot({path: `${SHOTS}/town-corner-bl-3x.png`, clip: {x: d.x, y: d.b - 70, width: 70, height: 70}});
+// does the subtitle run under the close button?
+const sub = await page.evaluate(() => {
+  const s = document.querySelector('#dialog-header .sub'); const cl = document.querySelector('#dialog-header .close');
+  const sr = s.getBoundingClientRect(); const cr = cl.getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(s);
+  const rects = [...range.getClientRects()].map(r => ({x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), r: +r.right.toFixed(1), b: +r.bottom.toFixed(1)}));
+  return {subText: s.textContent.trim(), subBox: {x: sr.x, y: sr.y, w: sr.width, h: sr.height, r: sr.right}, closeBox: {x: cr.x, y: cr.y, w: cr.width, h: cr.height, r: cr.right, b: cr.bottom}, lineRects: rects, overlapPx: +(Math.min(sr.right, cr.right) - Math.max(sr.x, cr.x)).toFixed(1)};
+});
+console.log(JSON.stringify(sub, null, 1));
+console.log('ERRORS', JSON.stringify(errors));
+await browser.close();

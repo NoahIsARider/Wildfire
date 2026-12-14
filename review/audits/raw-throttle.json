@@ -1,0 +1,566 @@
+{
+ "frames": [
+  {
+   "shot": "review/audits/shots/10-loading-throttled-early.png",
+   "target": 0,
+   "atShot": {
+    "pct": "Warming the house",
+    "barW": null,
+    "status": "Opening the guest book…",
+    "hidden": false,
+    "shown": true
+   },
+   "afterShot": {
+    "pct": "Warming the house",
+    "barW": 0,
+    "status": "Opening the guest book…",
+    "hidden": false,
+    "shown": true
+   },
+   "elapsed": 446
+  },
+  {
+   "shot": "review/audits/shots/11-loading-throttled-quart.png",
+   "target": 25,
+   "atShot": {
+    "pct": "25%",
+    "barW": 81.7812,
+    "status": "Finding the road home…",
+    "hidden": false,
+    "shown": true
+   },
+   "afterShot": {
+    "pct": "25%",
+    "barW": 85,
+    "status": "Finding the road home…",
+    "hidden": false,
+    "shown": true
+   },
+   "elapsed": 34832
+  },
+  {
+   "shot": "review/audits/shots/12-loading-throttled-half.png",
+   "target": 50,
+   "atShot": {
+    "pct": "50%",
+    "barW": 158.109,
+    "status": "Lighting the windows…",
+    "hidden": false,
+    "shown": true
+   },
+   "afterShot": {
+    "pct": "81%",
+    "barW": 258.688,
+    "status": "Lighting the windows…",
+    "hidden": false,
+    "shown": true
+   },
+   "elapsed": 40144
+  },
+  {
+   "shot": "review/audits/shots/13-loading-throttled-late.png",
+   "target": 75,
+   "atShot": {
+    "pct": "81%",
+    "barW": 260.594,
+    "status": "Lighting the windows…",
+    "hidden": false,
+    "shown": true
+   },
+   "afterShot": {
+    "pct": "100%",
+    "barW": 100,
+    "status": "Lighting the windows…",
+    "hidden": true,
+    "shown": false
+   },
+   "elapsed": 42446
+  },
+  {
+   "shot": "review/audits/shots/14-loading-throttled-final.png",
+   "target": 100,
+   "atShot": {
+    "pct": "100%",
+    "barW": 100,
+    "status": "Lighting the windows…",
+    "hidden": true,
+    "shown": false
+   },
+   "afterShot": {
+    "pct": "100%",
+    "barW": 100,
+    "status": "Lighting the windows…",
+    "hidden": true,
+    "shown": false
+   },
+   "elapsed": 44227
+  }
+ ],
+ "throttledTotalMs": 47074,
+ "slow": [
+  {
+   "t": 1498,
+   "pct": "Warming the house",
+   "barW": null,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 2511,
+   "pct": "Warming the house",
+   "barW": null,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 3524,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 4529,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 5539,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 6549,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 7561,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 8571,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 9581,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 10600,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 11614,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 12631,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 13645,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 14660,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 15676,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 16694,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 17700,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 18709,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 19720,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 20730,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 21744,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 22757,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 23771,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 24790,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 25802,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 26815,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 27831,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 28842,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 29853,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 30860,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 47364,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 48377,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 49390,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 50404,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 51414,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 52421,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 53433,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 54448,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 55457,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 56472,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 57485,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 58498,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 59509,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 60524,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 61529,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 62539,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 63551,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 64557,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 65563,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 66571,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 67587,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 68595,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 69606,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 70622,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 71628,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 72633,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 73647,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  },
+  {
+   "t": 74654,
+   "pct": "Warming the house",
+   "barW": 0,
+   "status": "Opening the guest book…",
+   "hidden": false,
+   "shown": true
+  }
+ ]
+}

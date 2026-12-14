@@ -1,4 +1,4 @@
-import {app,BrowserWindow,ipcMain,protocol,shell,session,dialog} from 'electron';
+import {app,BrowserWindow,ipcMain,protocol,shell,session,dialog,screen} from 'electron';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -25,7 +25,13 @@ function failure(){return {ok:false,error:'Progress could not be saved. Please e
 function openExternal(url){if(isAllowedExternalURL(url))void shell.openExternal(url).catch(()=>{});}
 
 async function createWindow(){
- window=new BrowserWindow({title:'A Hotel for Strangers',icon:path.join(bundle,'assets','app','wildfire.ico'),width:1600,height:1000,minWidth:960,minHeight:600,backgroundColor:'#222722',show:false,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'electron','preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webviewTag:false,allowRunningInsecureContent:false}});
+ // The game is authored at 1600x1000 and letterboxes itself, so the window only has
+// to fit the display. A fixed 1600x1000 opened larger than a laptop screen and cut
+// the bottom buttons off the panel.
+const area=screen.getPrimaryDisplay().workAreaSize;
+const windowWidth=Math.min(1600,Math.max(1280,area.width-80));
+const windowHeight=Math.min(1000,Math.max(720,area.height-80));
+window=new BrowserWindow({title:'A Hotel for Strangers',icon:path.join(bundle,'assets','app','wildfire.ico'),width:windowWidth,height:windowHeight,minWidth:960,minHeight:600,backgroundColor:'#222722',show:false,autoHideMenuBar:true,webPreferences:{preload:path.join(root,'electron','preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webviewTag:false,allowRunningInsecureContent:false}});
  window.webContents.setWindowOpenHandler(({url})=>{if(isTrustedRendererURL(window.webContents.getURL()))openExternal(url);return {action:'deny'};});
  window.webContents.on('will-navigate',(event,url)=>{event.preventDefault();if(isTrustedRendererURL(window.webContents.getURL()))openExternal(url);});
  window.webContents.on('will-attach-webview',event=>event.preventDefault());

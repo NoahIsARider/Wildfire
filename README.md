@@ -35,7 +35,7 @@ then open http://localhost:8080/ . Opening `index.html` straight from disk will 
 
 | A gathering on its own day | The lobby |
 |---|---|
-| ![The calendar tab on the night of the snow gathering](documentation/screenshots/release-festival.png) | ![The hotel lobby with the hearth, the reading corner and Bram asleep](documentation/screenshots/release-lobby.png) |
+| ![The same garden in December, the beds bare under snow](documentation/screenshots/garden-winter.png) | ![The hotel lobby with the hearth, the reading corner and Bram asleep](documentation/screenshots/release-lobby.png) |
 
 ## Not in this build
 

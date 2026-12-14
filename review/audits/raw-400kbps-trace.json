@@ -1,0 +1,2850 @@
+[
+ {
+  "t": 3724,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/game-type.css",
+    "d": 2381,
+    "end": 3077,
+    "sz": 19657,
+    "enc": 19357,
+    "it": "link"
+   },
+   {
+    "n": "/styles.css",
+    "d": 1844,
+    "end": 2540,
+    "sz": 14086,
+    "enc": 13786,
+    "it": "link"
+   },
+   {
+    "n": "/house-ui.css",
+    "d": 1737,
+    "end": 2433,
+    "sz": 2923,
+    "enc": 2623,
+    "it": "link"
+   },
+   {
+    "n": "/ui-refresh.css",
+    "d": 1583,
+    "end": 2279,
+    "sz": 12010,
+    "enc": 11710,
+    "it": "link"
+   },
+   {
+    "n": "/literary.css",
+    "d": 1229,
+    "end": 1925,
+    "sz": 6614,
+    "enc": 6314,
+    "it": "link"
+   },
+   {
+    "n": "/scene-ui.css",
+    "d": 1090,
+    "end": 1786,
+    "sz": 6097,
+    "enc": 5797,
+    "it": "link"
+   }
+  ],
+  "total": 6
+ },
+ {
+  "t": 6747,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/game-type.css",
+    "d": 2381,
+    "end": 3077,
+    "sz": 19657,
+    "enc": 19357,
+    "it": "link"
+   },
+   {
+    "n": "/styles.css",
+    "d": 1844,
+    "end": 2540,
+    "sz": 14086,
+    "enc": 13786,
+    "it": "link"
+   },
+   {
+    "n": "/house-ui.css",
+    "d": 1737,
+    "end": 2433,
+    "sz": 2923,
+    "enc": 2623,
+    "it": "link"
+   },
+   {
+    "n": "/ui-refresh.css",
+    "d": 1583,
+    "end": 2279,
+    "sz": 12010,
+    "enc": 11710,
+    "it": "link"
+   },
+   {
+    "n": "/literary.css",
+    "d": 1229,
+    "end": 1925,
+    "sz": 6614,
+    "enc": 6314,
+    "it": "link"
+   },
+   {
+    "n": "/scene-ui.css",
+    "d": 1090,
+    "end": 1786,
+    "sz": 6097,
+    "enc": 5797,
+    "it": "link"
+   }
+  ],
+  "total": 6
+ },
+ {
+  "t": 9763,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/ui-kit/button.png",
+    "d": 6432,
+    "end": 9515,
+    "sz": 52346,
+    "enc": 52046,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/ui-kit/status.png",
+    "d": 5971,
+    "end": 9053,
+    "sz": 46951,
+    "enc": 46651,
+    "it": "css"
+   },
+   {
+    "n": "/game-type.css",
+    "d": 2381,
+    "end": 3077,
+    "sz": 19657,
+    "enc": 19357,
+    "it": "link"
+   },
+   {
+    "n": "/styles.css",
+    "d": 1844,
+    "end": 2540,
+    "sz": 14086,
+    "enc": 13786,
+    "it": "link"
+   },
+   {
+    "n": "/house-ui.css",
+    "d": 1737,
+    "end": 2433,
+    "sz": 2923,
+    "enc": 2623,
+    "it": "link"
+   },
+   {
+    "n": "/ui-refresh.css",
+    "d": 1583,
+    "end": 2279,
+    "sz": 12010,
+    "enc": 11710,
+    "it": "link"
+   },
+   {
+    "n": "/literary.css",
+    "d": 1229,
+    "end": 1925,
+    "sz": 6614,
+    "enc": 6314,
+    "it": "link"
+   },
+   {
+    "n": "/scene-ui.css",
+    "d": 1090,
+    "end": 1786,
+    "sz": 6097,
+    "enc": 5797,
+    "it": "link"
+   }
+  ],
+  "total": 8
+ },
+ {
+  "t": 12781,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/items/leaf.png",
+    "d": 11930,
+    "end": 12627,
+    "sz": 96069,
+    "enc": 95769,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/ui-kit/darkslot.png",
+    "d": 7906,
+    "end": 10989,
+    "sz": 66525,
+    "enc": 66225,
+    "it": "css"
+   },
+   {
+    "n": "/src/app.mjs",
+    "d": 10012,
+    "end": 10771,
+    "sz": 82380,
+    "enc": 82080,
+    "it": "script"
+   },
+   {
+    "n": "/assets/v3/ui-kit/button.png",
+    "d": 6432,
+    "end": 9515,
+    "sz": 52346,
+    "enc": 52046,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/ui-kit/status.png",
+    "d": 5971,
+    "end": 9053,
+    "sz": 46951,
+    "enc": 46651,
+    "it": "css"
+   },
+   {
+    "n": "/game-type.css",
+    "d": 2381,
+    "end": 3077,
+    "sz": 19657,
+    "enc": 19357,
+    "it": "link"
+   },
+   {
+    "n": "/styles.css",
+    "d": 1844,
+    "end": 2540,
+    "sz": 14086,
+    "enc": 13786,
+    "it": "link"
+   },
+   {
+    "n": "/house-ui.css",
+    "d": 1737,
+    "end": 2433,
+    "sz": 2923,
+    "enc": 2623,
+    "it": "link"
+   }
+  ],
+  "total": 11
+ },
+ {
+  "t": 15798,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/content.mjs",
+    "d": 4449,
+    "end": 15225,
+    "sz": 37175,
+    "enc": 36875,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-world.mjs",
+    "d": 3400,
+    "end": 14176,
+    "sz": 10210,
+    "enc": 9910,
+    "it": "script"
+   },
+   {
+    "n": "/src/maps.mjs",
+    "d": 2701,
+    "end": 13477,
+    "sz": 20308,
+    "enc": 20008,
+    "it": "script"
+   },
+   {
+    "n": "/assets/items/leaf.png",
+    "d": 11930,
+    "end": 12627,
+    "sz": 96069,
+    "enc": 95769,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/ui-kit/darkslot.png",
+    "d": 7906,
+    "end": 10989,
+    "sz": 66525,
+    "enc": 66225,
+    "it": "css"
+   },
+   {
+    "n": "/src/app.mjs",
+    "d": 10012,
+    "end": 10771,
+    "sz": 82380,
+    "enc": 82080,
+    "it": "script"
+   },
+   {
+    "n": "/assets/v3/ui-kit/button.png",
+    "d": 6432,
+    "end": 9515,
+    "sz": 52346,
+    "enc": 52046,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/ui-kit/status.png",
+    "d": 5971,
+    "end": 9053,
+    "sz": 46951,
+    "enc": 46651,
+    "it": "css"
+   }
+  ],
+  "total": 14
+ },
+ {
+  "t": 18812,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/engine.mjs",
+    "d": 8005,
+    "end": 18781,
+    "sz": 66231,
+    "enc": 65931,
+    "it": "script"
+   },
+   {
+    "n": "/src/actors.mjs",
+    "d": 6301,
+    "end": 17078,
+    "sz": 13346,
+    "enc": 13046,
+    "it": "script"
+   },
+   {
+    "n": "/src/art.mjs",
+    "d": 6010,
+    "end": 16787,
+    "sz": 1568,
+    "enc": 1268,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-ui.mjs",
+    "d": 5453,
+    "end": 16230,
+    "sz": 14351,
+    "enc": 14051,
+    "it": "script"
+   },
+   {
+    "n": "/src/content.mjs",
+    "d": 4449,
+    "end": 15225,
+    "sz": 37175,
+    "enc": 36875,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-world.mjs",
+    "d": 3400,
+    "end": 14176,
+    "sz": 10210,
+    "enc": 9910,
+    "it": "script"
+   },
+   {
+    "n": "/src/maps.mjs",
+    "d": 2701,
+    "end": 13477,
+    "sz": 20308,
+    "enc": 20008,
+    "it": "script"
+   },
+   {
+    "n": "/assets/items/leaf.png",
+    "d": 11930,
+    "end": 12627,
+    "sz": 96069,
+    "enc": 95769,
+    "it": "img"
+   }
+  ],
+  "total": 18
+ },
+ {
+  "t": 21830,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/scene-composition.mjs",
+    "d": 10758,
+    "end": 21535,
+    "sz": 20602,
+    "enc": 20302,
+    "it": "script"
+   },
+   {
+    "n": "/src/returning-voices.mjs",
+    "d": 10112,
+    "end": 20889,
+    "sz": 29698,
+    "enc": 29398,
+    "it": "script"
+   },
+   {
+    "n": "/src/engine.mjs",
+    "d": 8005,
+    "end": 18781,
+    "sz": 66231,
+    "enc": 65931,
+    "it": "script"
+   },
+   {
+    "n": "/src/actors.mjs",
+    "d": 6301,
+    "end": 17078,
+    "sz": 13346,
+    "enc": 13046,
+    "it": "script"
+   },
+   {
+    "n": "/src/art.mjs",
+    "d": 6010,
+    "end": 16787,
+    "sz": 1568,
+    "enc": 1268,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-ui.mjs",
+    "d": 5453,
+    "end": 16230,
+    "sz": 14351,
+    "enc": 14051,
+    "it": "script"
+   },
+   {
+    "n": "/src/content.mjs",
+    "d": 4449,
+    "end": 15225,
+    "sz": 37175,
+    "enc": 36875,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-world.mjs",
+    "d": 3400,
+    "end": 14176,
+    "sz": 10210,
+    "enc": 9910,
+    "it": "script"
+   }
+  ],
+  "total": 20
+ },
+ {
+  "t": 24838,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/tide.mjs",
+    "d": 10708,
+    "end": 24189,
+    "sz": 7747,
+    "enc": 7447,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-stories.mjs",
+    "d": 13012,
+    "end": 23788,
+    "sz": 90611,
+    "enc": 90311,
+    "it": "script"
+   },
+   {
+    "n": "/src/region-voices.mjs",
+    "d": 12982,
+    "end": 23759,
+    "sz": 59524,
+    "enc": 59224,
+    "it": "script"
+   },
+   {
+    "n": "/src/house-ui.mjs",
+    "d": 12158,
+    "end": 22935,
+    "sz": 8322,
+    "enc": 8022,
+    "it": "script"
+   },
+   {
+    "n": "/src/ground.mjs",
+    "d": 11860,
+    "end": 22638,
+    "sz": 12095,
+    "enc": 11795,
+    "it": "script"
+   },
+   {
+    "n": "/src/scene-composition.mjs",
+    "d": 10758,
+    "end": 21535,
+    "sz": 20602,
+    "enc": 20302,
+    "it": "script"
+   },
+   {
+    "n": "/src/returning-voices.mjs",
+    "d": 10112,
+    "end": 20889,
+    "sz": 29698,
+    "enc": 29398,
+    "it": "script"
+   },
+   {
+    "n": "/src/engine.mjs",
+    "d": 8005,
+    "end": 18781,
+    "sz": 66231,
+    "enc": 65931,
+    "it": "script"
+   }
+  ],
+  "total": 25
+ },
+ {
+  "t": 27853,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   },
+   {
+    "n": "/src/tide.mjs",
+    "d": 10708,
+    "end": 24189,
+    "sz": 7747,
+    "enc": 7447,
+    "it": "script"
+   },
+   {
+    "n": "/src/literary-stories.mjs",
+    "d": 13012,
+    "end": 23788,
+    "sz": 90611,
+    "enc": 90311,
+    "it": "script"
+   },
+   {
+    "n": "/src/region-voices.mjs",
+    "d": 12982,
+    "end": 23759,
+    "sz": 59524,
+    "enc": 59224,
+    "it": "script"
+   },
+   {
+    "n": "/src/house-ui.mjs",
+    "d": 12158,
+    "end": 22935,
+    "sz": 8322,
+    "enc": 8022,
+    "it": "script"
+   },
+   {
+    "n": "/src/ground.mjs",
+    "d": 11860,
+    "end": 22638,
+    "sz": 12095,
+    "enc": 11795,
+    "it": "script"
+   }
+  ],
+  "total": 28
+ },
+ {
+  "t": 30873,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   },
+   {
+    "n": "/src/tide.mjs",
+    "d": 10708,
+    "end": 24189,
+    "sz": 7747,
+    "enc": 7447,
+    "it": "script"
+   }
+  ],
+  "total": 32
+ },
+ {
+  "t": 33893,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   }
+  ],
+  "total": 33
+ },
+ {
+  "t": 36897,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   }
+  ],
+  "total": 33
+ },
+ {
+  "t": 39910,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   }
+  ],
+  "total": 33
+ },
+ {
+  "t": 42930,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   }
+  ],
+  "total": 33
+ },
+ {
+  "t": 45943,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   },
+   {
+    "n": "/src/practice-runtime.mjs",
+    "d": 7672,
+    "end": 26456,
+    "sz": 15657,
+    "enc": 15357,
+    "it": "script"
+   },
+   {
+    "n": "/src/books.mjs",
+    "d": 11651,
+    "end": 25829,
+    "sz": 13644,
+    "enc": 13344,
+    "it": "script"
+   }
+  ],
+  "total": 33
+ },
+ {
+  "t": 48948,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   }
+  ],
+  "total": 35
+ },
+ {
+  "t": 51962,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   }
+  ],
+  "total": 35
+ },
+ {
+  "t": 54974,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   },
+   {
+    "n": "/src/seasons.mjs",
+    "d": 8570,
+    "end": 27356,
+    "sz": 3736,
+    "enc": 3436,
+    "it": "script"
+   }
+  ],
+  "total": 35
+ },
+ {
+  "t": 57980,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   }
+  ],
+  "total": 36
+ },
+ {
+  "t": 60993,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   },
+   {
+    "n": "/src/festivals.mjs",
+    "d": 9776,
+    "end": 28562,
+    "sz": 6874,
+    "enc": 6574,
+    "it": "script"
+   },
+   {
+    "n": "/src/visual-scale.mjs",
+    "d": 14728,
+    "end": 28208,
+    "sz": 49467,
+    "enc": 49167,
+    "it": "script"
+   }
+  ],
+  "total": 36
+ },
+ {
+  "t": 64009,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   }
+  ],
+  "total": 38
+ },
+ {
+  "t": 67018,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   },
+   {
+    "n": "/src/sorrow.mjs",
+    "d": 10241,
+    "end": 29027,
+    "sz": 3730,
+    "enc": 3430,
+    "it": "script"
+   }
+  ],
+  "total": 38
+ },
+ {
+  "t": 70020,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   },
+   {
+    "n": "/src/practice-rules.mjs",
+    "d": 6409,
+    "end": 32867,
+    "sz": 47659,
+    "enc": 47359,
+    "it": "script"
+   },
+   {
+    "n": "/src/town.mjs",
+    "d": 10890,
+    "end": 29676,
+    "sz": 31871,
+    "enc": 31571,
+    "it": "script"
+   }
+  ],
+  "total": 39
+ },
+ {
+  "t": 73029,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   }
+  ],
+  "total": 41
+ },
+ {
+  "t": 76043,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   },
+   {
+    "n": "/assets/fonts/Kalam-Bold.ttf",
+    "d": 43230,
+    "end": 46315,
+    "sz": 461196,
+    "enc": 460896,
+    "it": "css"
+   }
+  ],
+  "total": 41
+ },
+ {
+  "t": 79058,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   }
+  ],
+  "total": 42
+ },
+ {
+  "t": 82064,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   }
+  ],
+  "total": 42
+ },
+ {
+  "t": 85083,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   },
+   {
+    "n": "/src/art-catalog.mjs",
+    "d": 29556,
+    "end": 46345,
+    "sz": 322561,
+    "enc": 322261,
+    "it": "script"
+   }
+  ],
+  "total": 42
+ },
+ {
+  "t": 88090,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   }
+  ],
+  "total": 43
+ },
+ {
+  "t": 91104,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   }
+  ],
+  "total": 43
+ },
+ {
+  "t": 94112,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   }
+  ],
+  "total": 43
+ },
+ {
+  "t": 97124,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fireplace.png",
+    "d": 14795,
+    "end": 61256,
+    "sz": 124582,
+    "enc": 124282,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/armchair.png",
+    "d": 10423,
+    "end": 56885,
+    "sz": 84549,
+    "enc": 84249,
+    "it": "img"
+   }
+  ],
+  "total": 43
+ },
+ {
+  "t": 100135,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   }
+  ],
+  "total": 45
+ },
+ {
+  "t": 103146,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   }
+  ],
+  "total": 45
+ },
+ {
+  "t": 106159,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   }
+  ],
+  "total": 45
+ },
+ {
+  "t": 109176,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/bookcase.png",
+    "d": 16311,
+    "end": 62773,
+    "sz": 136622,
+    "enc": 136322,
+    "it": "img"
+   }
+  ],
+  "total": 45
+ },
+ {
+  "t": 112189,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/fern.png",
+    "d": 64796,
+    "end": 111259,
+    "sz": 106739,
+    "enc": 106439,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/arthur/south-0.png",
+    "d": 22345,
+    "end": 68810,
+    "sz": 60264,
+    "enc": 59964,
+    "it": "img"
+   }
+  ],
+  "total": 46
+ },
+ {
+  "t": 115198,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/counter.png",
+    "d": 67238,
+    "end": 113701,
+    "sz": 114553,
+    "enc": 114253,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fern.png",
+    "d": 64796,
+    "end": 111259,
+    "sz": 106739,
+    "enc": 106439,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   }
+  ],
+  "total": 47
+ },
+ {
+  "t": 118214,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/counter.png",
+    "d": 67238,
+    "end": 113701,
+    "sz": 114553,
+    "enc": 114253,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fern.png",
+    "d": 64796,
+    "end": 111259,
+    "sz": 106739,
+    "enc": 106439,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   }
+  ],
+  "total": 47
+ },
+ {
+  "t": 121234,
+  "pct": "Warming the house",
+  "hidden": false,
+  "res": [
+   {
+    "n": "/assets/v3/furniture/counter.png",
+    "d": 67238,
+    "end": 113701,
+    "sz": 114553,
+    "enc": 114253,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/fern.png",
+    "d": 64796,
+    "end": 111259,
+    "sz": 106739,
+    "enc": 106439,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/furniture/diningtable.png",
+    "d": 53410,
+    "end": 99873,
+    "sz": 107853,
+    "enc": 107553,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/tiles/sagewall.png",
+    "d": 51837,
+    "end": 98307,
+    "sz": 175858,
+    "enc": 175558,
+    "it": "css"
+   },
+   {
+    "n": "/assets/v3/items/chair.png",
+    "d": 40451,
+    "end": 86918,
+    "sz": 134332,
+    "enc": 134032,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/details/keyrack.png",
+    "d": 30818,
+    "end": 77282,
+    "sz": 70220,
+    "enc": 69920,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/items/suitcase.png",
+    "d": 24423,
+    "end": 70889,
+    "sz": 118108,
+    "enc": 117808,
+    "it": "img"
+   },
+   {
+    "n": "/assets/v3/actors/clara/south-0.png",
+    "d": 24364,
+    "end": 70829,
+    "sz": 65248,
+    "enc": 64948,
+    "it": "img"
+   }
+  ],
+  "total": 47
+ }
+]

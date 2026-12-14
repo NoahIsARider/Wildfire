@@ -1,0 +1,800 @@
+{
+  "errorsByState": {
+    "default": []
+  },
+  "viewport": {
+    "w": 1600,
+    "h": 1000,
+    "dpr": 2
+  },
+  "geom": {
+    "modalLayer": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1000,
+      "r": 1600,
+      "b": 1000
+    },
+    "dialog": {
+      "x": 295,
+      "y": 70,
+      "w": 1010,
+      "h": 860,
+      "r": 1305,
+      "b": 930
+    },
+    "header": {
+      "x": 295,
+      "y": 70,
+      "w": 1010,
+      "h": 86.09,
+      "r": 1305,
+      "b": 156.09
+    },
+    "title": {
+      "x": 329,
+      "y": 86,
+      "w": 942,
+      "h": 34.8,
+      "r": 1271,
+      "b": 120.8
+    },
+    "kicker": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+    },
+    "sub": {
+      "x": 329,
+      "y": 129.8,
+      "w": 942,
+      "h": 24.3,
+      "r": 1271,
+      "b": 154.09
+    },
+    "close": {
+      "x": 1274,
+      "y": 65,
+      "w": 35,
+      "h": 35,
+      "r": 1309,
+      "b": 100
+    },
+    "body": {
+      "x": 295,
+      "y": 156.09,
+      "w": 1010,
+      "h": 773.91,
+      "r": 1305,
+      "b": 930
+    },
+    "mapLayer": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "b": 0
+    },
+    "sheet": {
+      "x": 295,
+      "y": 577.41,
+      "w": 1010,
+      "h": 352.59,
+      "r": 1305,
+      "b": 930
+    },
+    "pinsBox": {
+      "x": 295,
+      "y": 70,
+      "w": 1010,
+      "h": 860,
+      "r": 1305,
+      "b": 930
+    },
+    "tabs": {
+      "x": 327,
+      "y": 585.41,
+      "w": 946,
+      "h": 67,
+      "r": 1273,
+      "b": 652.41
+    }
+  },
+  "dialogCS": {
+    "border-radius": "18px",
+    "border-top-width": "0px",
+    "border-image-source": "none",
+    "border-image-slice": "100%",
+    "border-image-width": "1",
+    "overflow": "hidden",
+    "padding": "0px",
+    "height": "860px",
+    "max-height": "860px",
+    "width": "1010px",
+    "background-image": "url(\"http://127.0.0.1:5301/assets/v3/arrival/town-map.png\")",
+    "background-size": "cover",
+    "background-position": "50% 50%",
+    "background-clip": "padding-box",
+    "background-origin": "padding-box",
+    "position": "relative",
+    "box-sizing": "border-box"
+  },
+  "mapLayerCS": {
+    "display": "none",
+    "border-radius": "34px"
+  },
+  "bodyCS": {
+    "padding": "0px",
+    "overflow": "visible",
+    "position": "static",
+    "max-height": "none",
+    "height": "773.906px"
+  },
+  "sheetCS": {
+    "position": "absolute",
+    "bottom": "0px",
+    "left": "0px",
+    "right": "0px",
+    "max-height": "41%",
+    "overflow": "auto",
+    "overflow-y": "auto",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "background-image": "none",
+    "padding": "8px 32px 16px",
+    "z-index": "2"
+  },
+  "titleCS": {
+    "font-size": "29px",
+    "color": "rgb(48, 43, 35)",
+    "font-family": "WildfireHand, \"Segoe Print\", cursive",
+    "text-shadow": "rgb(246, 236, 210) 0px 1px 0px, rgb(244, 233, 207) 0px 0px 10px, rgb(244, 233, 207) 0px 0px 22px",
+    "line-height": "34.8px"
+  },
+  "kickerCS": {
+    "font-size": "9px",
+    "color": "rgb(74, 58, 36)",
+    "text-shadow": "rgb(246, 236, 210) 0px 0px 8px, rgb(246, 236, 210) 0px 0px 16px, rgb(246, 236, 210) 0px 1px 0px",
+    "letter-spacing": "2px"
+  },
+  "subCS": {
+    "font-size": "18px",
+    "color": "rgb(74, 58, 36)",
+    "text-shadow": "rgb(246, 236, 210) 0px 0px 8px, rgb(246, 236, 210) 0px 0px 16px, rgb(246, 236, 210) 0px 1px 0px"
+  },
+  "closeCS": {
+    "color": "rgb(113, 132, 94)",
+    "font-size": "28px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "text-shadow": "none",
+    "right": "-4px",
+    "top": "-5px",
+    "position": "absolute"
+  },
+  "paintedLayers": [
+    {
+      "tag": "div",
+      "cls": "town-map-layer",
+      "bg": "rgb(239, 226, 198)",
+      "img": "url(\"http://127.0.0.1:5301/assets/v3/arrival/town-map.png\")",
+      "radius": "34px",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coversDialogWidth": false
+    }
+  ],
+  "pins": [
+    {
+      "label": "Arthur Bell",
+      "focus": "local:arthur:Autumn",
+      "css": "15%/36%",
+      "x": 374.6,
+      "y": 366.6,
+      "w": 143.8,
+      "h": 26,
+      "cx": 446.5,
+      "cy": 379.6,
+      "color": "rgb(140, 61, 24)",
+      "fontSize": "16px",
+      "letterSpacing": "1.4px",
+      "textShadow": "rgb(247, 238, 214) 0px 0px 9px, rgb(247, 238, 214) 0px 1px 0px",
+      "pressed": "true",
+      "fontFamily": "WildfireHand, Georgia, serif"
+    },
+    {
+      "label": "June Alder",
+      "focus": "local:june:Autumn",
+      "css": "84%/19%",
+      "x": 1077.3,
+      "y": 220.4,
+      "w": 132.3,
+      "h": 26,
+      "cx": 1143.4,
+      "cy": 233.4,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "16px",
+      "letterSpacing": "1.4px",
+      "textShadow": "rgb(247, 238, 214) 0px 0px 9px, rgb(247, 238, 214) 0px 1px 0px",
+      "pressed": "false",
+      "fontFamily": "WildfireHand, Georgia, serif"
+    },
+    {
+      "label": "Theo Chen",
+      "focus": "local:theo:Autumn",
+      "css": "46%/36%",
+      "x": 697.7,
+      "y": 366.6,
+      "w": 123.8,
+      "h": 26,
+      "cx": 759.6,
+      "cy": 379.6,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "16px",
+      "letterSpacing": "1.4px",
+      "textShadow": "rgb(247, 238, 214) 0px 0px 9px, rgb(247, 238, 214) 0px 1px 0px",
+      "pressed": "false",
+      "fontFamily": "WildfireHand, Georgia, serif"
+    },
+    {
+      "label": "Nora Das",
+      "focus": "local:nora:Autumn",
+      "css": "73%/34%",
+      "x": 975,
+      "y": 349.4,
+      "w": 114.6,
+      "h": 26,
+      "cx": 1032.3,
+      "cy": 362.4,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "16px",
+      "letterSpacing": "1.4px",
+      "textShadow": "rgb(247, 238, 214) 0px 0px 9px, rgb(247, 238, 214) 0px 1px 0px",
+      "pressed": "false",
+      "fontFamily": "WildfireHand, Georgia, serif"
+    }
+  ],
+  "pinPct": [
+    {
+      "label": "Arthur Bell",
+      "pctX": 15,
+      "pctY": 36
+    },
+    {
+      "label": "June Alder",
+      "pctX": 84,
+      "pctY": 19
+    },
+    {
+      "label": "Theo Chen",
+      "pctX": 46,
+      "pctY": 36
+    },
+    {
+      "label": "Nora Das",
+      "pctX": 73,
+      "pctY": 34
+    }
+  ],
+  "tabs": [
+    {
+      "text": "Neighbors · 4",
+      "x": 327,
+      "y": 585.4,
+      "w": 196.5,
+      "h": 53,
+      "r": 523.5,
+      "color": "rgb(140, 61, 24)",
+      "fontSize": "20px",
+      "active": true,
+      "bgImg": "none",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 7px, rgb(246, 236, 210) 0px 0px 14px"
+    },
+    {
+      "text": "Promises · 0",
+      "x": 533.5,
+      "y": 585.4,
+      "w": 179.8,
+      "h": 53,
+      "r": 713.3,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "20px",
+      "active": false,
+      "bgImg": "none",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 7px, rgb(246, 236, 210) 0px 0px 14px"
+    },
+    {
+      "text": "Hotel projects · 4",
+      "x": 723.3,
+      "y": 585.4,
+      "w": 227.2,
+      "h": 53,
+      "r": 950.5,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "20px",
+      "active": false,
+      "bgImg": "none",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 7px, rgb(246, 236, 210) 0px 0px 14px"
+    },
+    {
+      "text": "Calendar · 3",
+      "x": 960.5,
+      "y": 585.4,
+      "w": 180,
+      "h": 53,
+      "r": 1140.5,
+      "color": "rgb(74, 58, 36)",
+      "fontSize": "20px",
+      "active": false,
+      "bgImg": "none",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 7px, rgb(246, 236, 210) 0px 0px 14px"
+    }
+  ],
+  "detail": {
+    "sectionRect": [
+      571,
+      673.4,
+      702,
+      303.6
+    ],
+    "h3": {
+      "text": "Arthur Bell · The book with two owners",
+      "rect": [
+        571,
+        673.4,
+        702,
+        29.9
+      ],
+      "color": "rgb(64, 59, 48)",
+      "fontSize": "23px",
+      "lineHeight": "29.9px",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 9px"
+    },
+    "p": {
+      "text": "Arthur has found your grandfather’s name under someone else’",
+      "rect": [
+        571,
+        709.3,
+        702,
+        137.7
+      ],
+      "color": "rgb(64, 59, 48)",
+      "fontSize": "19px",
+      "lineHeight": "27.55px",
+      "textShadow": "rgb(246, 236, 210) 0px 0px 9px"
+    }
+  },
+  "overflow": [
+    {
+      "tag": "button",
+      "cls": "close",
+      "text": "",
+      "right": 4,
+      "left": -979,
+      "bottom": -830,
+      "top": 5
+    },
+    {
+      "tag": "div",
+      "cls": "town-layout",
+      "text": "Arthur BellNora DasTheo ChenJu",
+      "right": -32,
+      "left": -32,
+      "bottom": 47,
+      "top": -603.4
+    },
+    {
+      "tag": "nav",
+      "cls": "",
+      "text": "Arthur BellNora DasTheo ChenJu",
+      "right": -758,
+      "left": -32,
+      "bottom": 47,
+      "top": -603.4
+    },
+    {
+      "tag": "section",
+      "cls": "",
+      "text": "Arthur Bell · The book with tw",
+      "right": -32,
+      "left": -276,
+      "bottom": 47,
+      "top": -603.4
+    },
+    {
+      "tag": "button",
+      "cls": "small-button",
+      "text": "Listen, but make no promise · ",
+      "right": -32,
+      "left": -276,
+      "bottom": 41,
+      "top": -848
+    }
+  ],
+  "sheetScroll": {
+    "scrollH": 416,
+    "clientH": 353,
+    "scrollW": 1010,
+    "clientW": 1010,
+    "overflowY": "auto",
+    "clipped": true
+  },
+  "contrastImg": {
+    "imgW": 2020,
+    "imgH": 1720,
+    "scale": 2
+  },
+  "contrast": {
+    "pin:Arthur Bell": {
+      "ink_p02": [
+        99,
+        67,
+        40
+      ],
+      "ink_p02Lum": 0.0682,
+      "ink_p50Lum": 0.3244,
+      "backdrop_avg": [
+        186,
+        136,
+        97
+      ],
+      "backdrop_p50": [
+        197,
+        131,
+        91
+      ],
+      "backdropP50Lum": 0.2886,
+      "backdropP90": [
+        244,
+        212,
+        165
+      ],
+      "backdropP90Lum": 0.6904,
+      "ratio_ink_vs_backdropP90": 6.26,
+      "ratio_ink_vs_backdropP50": 2.86
+    },
+    "pin:June Alder": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.371,
+      "backdrop_avg": [
+        185,
+        161,
+        111
+      ],
+      "backdrop_p50": [
+        178,
+        158,
+        104
+      ],
+      "backdropP50Lum": 0.3492,
+      "backdropP90": [
+        244,
+        207,
+        157
+      ],
+      "backdropP90Lum": 0.6629,
+      "ratio_ink_vs_backdropP90": 7.42,
+      "ratio_ink_vs_backdropP50": 4.15
+    },
+    "pin:Theo Chen": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.317,
+      "backdrop_avg": [
+        190,
+        142,
+        103
+      ],
+      "backdrop_p50": [
+        192,
+        137,
+        99
+      ],
+      "backdropP50Lum": 0.3,
+      "backdropP90": [
+        243,
+        213,
+        170
+      ],
+      "backdropP90Lum": 0.6955,
+      "ratio_ink_vs_backdropP90": 7.76,
+      "ratio_ink_vs_backdropP50": 3.64
+    },
+    "pin:Nora Das": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.3339,
+      "backdrop_avg": [
+        201,
+        159,
+        116
+      ],
+      "backdrop_p50": [
+        202,
+        142,
+        97
+      ],
+      "backdropP50Lum": 0.3277,
+      "backdropP90": [
+        245,
+        215,
+        166
+      ],
+      "backdropP90Lum": 0.7077,
+      "ratio_ink_vs_backdropP90": 7.88,
+      "ratio_ink_vs_backdropP50": 3.93
+    },
+    "tab:Neighbors · 4": {
+      "ink_p02": [
+        42,
+        33,
+        30
+      ],
+      "ink_p02Lum": 0.0167,
+      "ink_p50Lum": 0.6738,
+      "backdrop_avg": [
+        199,
+        180,
+        131
+      ],
+      "backdrop_p50": [
+        210,
+        190,
+        137
+      ],
+      "backdropP50Lum": 0.5233,
+      "backdropP90": [
+        219,
+        202,
+        148
+      ],
+      "backdropP90Lum": 0.5944,
+      "ratio_ink_vs_backdropP90": 9.66,
+      "ratio_ink_vs_backdropP50": 8.6
+    },
+    "tab:Promises · 0": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.5321,
+      "backdrop_avg": [
+        207,
+        189,
+        135
+      ],
+      "backdrop_p50": [
+        209,
+        190,
+        141
+      ],
+      "backdropP50Lum": 0.5231,
+      "backdropP90": [
+        215,
+        197,
+        143
+      ],
+      "backdropP90Lum": 0.5636,
+      "ratio_ink_vs_backdropP90": 6.39,
+      "ratio_ink_vs_backdropP50": 5.96
+    },
+    "tab:Hotel projects": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.5262,
+      "backdrop_avg": [
+        204,
+        186,
+        132
+      ],
+      "backdrop_p50": [
+        207,
+        189,
+        135
+      ],
+      "backdropP50Lum": 0.5141,
+      "backdropP90": [
+        214,
+        196,
+        141
+      ],
+      "backdropP90Lum": 0.557,
+      "ratio_ink_vs_backdropP90": 6.32,
+      "ratio_ink_vs_backdropP50": 5.87
+    },
+    "tab:Calendar · 3": {
+      "ink_p02": [
+        74,
+        58,
+        36
+      ],
+      "ink_p02Lum": 0.0461,
+      "ink_p50Lum": 0.5225,
+      "backdrop_avg": [
+        207,
+        182,
+        132
+      ],
+      "backdrop_p50": [
+        211,
+        191,
+        135
+      ],
+      "backdropP50Lum": 0.5286,
+      "backdropP90": [
+        243,
+        215,
+        168
+      ],
+      "backdropP90Lum": 0.7048,
+      "ratio_ink_vs_backdropP90": 7.85,
+      "ratio_ink_vs_backdropP50": 6.02
+    },
+    "detail-h3": {
+      "ink_p02": [
+        64,
+        59,
+        48
+      ],
+      "ink_p02Lum": 0.0443,
+      "ink_p50Lum": 0.5199,
+      "backdrop_avg": [
+        207,
+        187,
+        133
+      ],
+      "backdrop_p50": [
+        205,
+        189,
+        133
+      ],
+      "backdropP50Lum": 0.5107,
+      "backdropP90": [
+        214,
+        197,
+        141
+      ],
+      "backdropP90Lum": 0.5615,
+      "ratio_ink_vs_backdropP90": 6.48,
+      "ratio_ink_vs_backdropP50": 5.95
+    },
+    "detail-p": {
+      "ink_p02": [
+        64,
+        59,
+        48
+      ],
+      "ink_p02Lum": 0.0443,
+      "ink_p50Lum": 0.5251,
+      "backdrop_avg": [
+        207,
+        187,
+        134
+      ],
+      "backdrop_p50": [
+        208,
+        188,
+        134
+      ],
+      "backdropP50Lum": 0.511,
+      "backdropP90": [
+        217,
+        196,
+        143
+      ],
+      "backdropP90Lum": 0.5621,
+      "ratio_ink_vs_backdropP90": 6.49,
+      "ratio_ink_vs_backdropP50": 5.95
+    },
+    "sub": {
+      "ink_p02": [
+        74,
+        55,
+        40
+      ],
+      "ink_p02Lum": 0.0434,
+      "ink_p50Lum": 0.5341,
+      "backdrop_avg": [
+        199,
+        169,
+        128
+      ],
+      "backdrop_p50": [
+        222,
+        189,
+        145
+      ],
+      "backdropP50Lum": 0.5397,
+      "backdropP90": [
+        248,
+        217,
+        174
+      ],
+      "backdropP90Lum": 0.7264,
+      "ratio_ink_vs_backdropP90": 8.31,
+      "ratio_ink_vs_backdropP50": 6.31
+    },
+    "title": {
+      "ink_p02": [
+        48,
+        43,
+        35
+      ],
+      "ink_p02Lum": 0.0248,
+      "ink_p50Lum": 0.6285,
+      "backdrop_avg": [
+        211,
+        180,
+        134
+      ],
+      "backdrop_p50": [
+        235,
+        205,
+        154
+      ],
+      "backdropP50Lum": 0.6366,
+      "backdropP90": [
+        245,
+        216,
+        168
+      ],
+      "backdropP90Lum": 0.7135,
+      "ratio_ink_vs_backdropP90": 10.21,
+      "ratio_ink_vs_backdropP50": 9.18
+    },
+    "close": {
+      "ink_p02": [
+        62,
+        41,
+        28
+      ],
+      "ink_p02Lum": 0.0269,
+      "ink_p50Lum": 0.2788,
+      "backdrop_avg": [
+        205,
+        173,
+        126
+      ],
+      "backdrop_p50": [
+        239,
+        201,
+        143
+      ],
+      "backdropP50Lum": 0.6211,
+      "backdropP90": [
+        244,
+        210,
+        158
+      ],
+      "backdropP90Lum": 0.6779,
+      "ratio_ink_vs_backdropP90": 9.47,
+      "ratio_ink_vs_backdropP50": 8.73
+    }
+  }
+}

@@ -1,0 +1,30 @@
+import {chromium} from '@playwright/test';
+import {existsSync} from 'node:fs';
+import {enterHotel} from '../../scripts/review-common.mjs';
+const PORT = process.env.PORT || '5301';
+const SHOTS = 'review/audits/shots';
+const exe = 'C:/Users/Lenovo/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+const browser = await chromium.launch({headless: true, ...(existsSync(exe) ? {executablePath: exe} : {}), args: ['--no-proxy-server']});
+const page = await browser.newPage({viewport: {width: 1600, height: 1000}, deviceScaleFactor: 4});
+await page.goto(`http://127.0.0.1:${PORT}/`, {waitUntil: 'domcontentloaded'});
+await page.locator('#loading').waitFor({state: 'hidden', timeout: 120000});
+await enterHotel(page);
+await page.waitForTimeout(400);
+await page.locator('[data-action="open:town"]').click();
+await page.locator('#dialog[data-panel="town"]').waitFor();
+await page.waitForTimeout(700);
+const info = await page.evaluate(() => {
+  const btn = document.querySelector('#dialog-header .close');
+  const d = document.querySelector('#dialog').getBoundingClientRect();
+  const r = btn.getBoundingClientRect();
+  const range = document.createRange(); range.selectNodeContents(btn);
+  const glyph = [...range.getClientRects()].map(g => ({x: +g.x.toFixed(1), y: +g.y.toFixed(1), w: +g.width.toFixed(1), h: +g.height.toFixed(1), r: +g.right.toFixed(1), b: +g.bottom.toFixed(1)}));
+  return {dialog: {x: d.x, y: d.y, r: d.right, b: d.bottom}, button: {x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), r: +r.right.toFixed(1), b: +r.bottom.toFixed(1)}, glyph, text: JSON.stringify(btn.textContent), padding: getComputedStyle(btn).padding};
+});
+console.log(JSON.stringify(info, null, 1));
+await page.screenshot({path: `${SHOTS}/town-close-6x.png`, clip: {x: 1258, y: 58, width: 60, height: 50}});
+// how the same glyph looks with the panel's overflow unclipped, for comparison
+await page.addStyleTag({content: '#dialog[data-panel=town]{overflow:visible!important}'});
+await page.waitForTimeout(200);
+await page.screenshot({path: `${SHOTS}/town-close-6x-overflow-visible.png`, clip: {x: 1258, y: 58, width: 60, height: 50}});
+await browser.close();

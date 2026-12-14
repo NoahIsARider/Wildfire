@@ -1,0 +1,52 @@
+{
+ "A": {
+  "visible": true,
+  "display": "block",
+  "w": 329.171875,
+  "h": 73,
+  "scrollW": 329,
+  "clientW": 329,
+  "textW": 245.2,
+  "textL": 42,
+  "textR": 42,
+  "padL": 42,
+  "padR": 42,
+  "focused": "Continue the season",
+  "isFocused": true,
+  "menuTop": 367.796875,
+  "menuBottom": 710.796875,
+  "day": 9,
+  "money": 7777,
+  "afterClick": {
+   "day": 9,
+   "money": 7777
+  }
+ },
+ "B": {
+  "at100": {
+   "count": 217,
+   "mb": 56.7
+  },
+  "atOpening": {
+   "count": 217,
+   "mb": 56.7
+  },
+  "after20s": {
+   "count": 217,
+   "mb": 56.7
+  },
+  "swController": true
+ },
+ "C": {
+  "marks": [
+   {
+    "t": 1200,
+    "pct": "Warming the house",
+    "barW": null,
+    "status": "Opening the guest book…",
+    "hidden": false
+   }
+  ],
+  "ranMs": 230333
+ }
+}

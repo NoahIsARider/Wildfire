@@ -1,0 +1,1450 @@
+{
+  "states": {
+    "default": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 577.4,
+        "h": 352.6,
+        "scrollH": 416,
+        "clientH": 353,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 63
+      },
+      "activeTab": "Neighbors · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "true",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 533.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 723.3,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 960.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Arthur Bell",
+          "disabled": false,
+          "x": 327,
+          "y": 673.4,
+          "h": 53,
+          "b": 726.4,
+          "bottomOverflow": -203.6
+        },
+        {
+          "text": "Nora Das",
+          "disabled": false,
+          "x": 327,
+          "y": 732.4,
+          "h": 53,
+          "b": 785.4,
+          "bottomOverflow": -144.6
+        },
+        {
+          "text": "Theo Chen",
+          "disabled": false,
+          "x": 327,
+          "y": 791.4,
+          "h": 53,
+          "b": 844.4,
+          "bottomOverflow": -85.6
+        },
+        {
+          "text": "June Alder",
+          "disabled": false,
+          "x": 327,
+          "y": 850.4,
+          "h": 53,
+          "b": 903.4,
+          "bottomOverflow": -26.6
+        },
+        {
+          "text": "Promise to help within three days · 15 min",
+          "disabled": false,
+          "x": 571,
+          "y": 859,
+          "h": 53,
+          "b": 912,
+          "bottomOverflow": -18
+        },
+        {
+          "text": "Listen, but make no promise · 25 min",
+          "disabled": false,
+          "x": 571,
+          "y": 918,
+          "h": 53,
+          "b": 971,
+          "bottomOverflow": 41
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Arthur Bell Nora Das Theo Chen June Alder Arthur Bell · The book with two owners Arthur has found your grandfather’s name under someone else’s on a flyleaf. Neither has been crossed out. “A sale would be simpler,” he says. “But it would not ",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "neighbor-click": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 577.4,
+        "h": 352.6,
+        "scrollH": 388,
+        "clientH": 353,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 35
+      },
+      "activeTab": "Neighbors · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "false",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "true",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 533.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 723.3,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 960.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Arthur Bell",
+          "disabled": false,
+          "x": 327,
+          "y": 673.4,
+          "h": 53,
+          "b": 726.4,
+          "bottomOverflow": -203.6
+        },
+        {
+          "text": "Nora Das",
+          "disabled": false,
+          "x": 327,
+          "y": 732.4,
+          "h": 53,
+          "b": 785.4,
+          "bottomOverflow": -144.6
+        },
+        {
+          "text": "Theo Chen",
+          "disabled": false,
+          "x": 327,
+          "y": 791.4,
+          "h": 53,
+          "b": 844.4,
+          "bottomOverflow": -85.6
+        },
+        {
+          "text": "June Alder",
+          "disabled": false,
+          "x": 327,
+          "y": 850.4,
+          "h": 53,
+          "b": 903.4,
+          "bottomOverflow": -26.6
+        },
+        {
+          "text": "Promise to help within three days · 15 min",
+          "disabled": false,
+          "x": 571,
+          "y": 831.5,
+          "h": 53,
+          "b": 884.5,
+          "bottomOverflow": -45.5
+        },
+        {
+          "text": "Listen, but make no promise · 25 min",
+          "disabled": false,
+          "x": 571,
+          "y": 890.5,
+          "h": 53,
+          "b": 943.5,
+          "bottomOverflow": 13.5
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Arthur Bell Nora Das Theo Chen June Alder June Alder · What the frost leaves June marks the garden beds with short sticks. “Not everything sleeping is dead.” She asks for help recording which plants remain, before anyone clears the beds for ",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "promises-empty": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 771.5,
+        "h": 158.5,
+        "scrollH": 159,
+        "clientH": 159,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 0
+      },
+      "activeTab": "Promises · 0",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "false",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 779.5,
+          "h": 53,
+          "b": 832.5,
+          "bottomOverflow": -97.5
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 525.5,
+          "y": 779.5,
+          "h": 53,
+          "b": 832.5,
+          "bottomOverflow": -97.5
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 723.3,
+          "y": 779.5,
+          "h": 53,
+          "b": 832.5,
+          "bottomOverflow": -97.5
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 960.5,
+          "y": 779.5,
+          "h": 53,
+          "b": 832.5,
+          "bottomOverflow": -97.5
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 No promises waiting. Visit a neighbor on Main Street.",
+      "emptyStateVisible": true,
+      "toast": {
+        "hidden": true,
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "projects": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 588,
+        "h": 342,
+        "scrollH": 342,
+        "clientH": 342,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 0
+      },
+      "activeTab": "Hotel projects · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "false",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 596,
+          "h": 53,
+          "b": 649,
+          "bottomOverflow": -281
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 525.5,
+          "y": 596,
+          "h": 53,
+          "b": 649,
+          "bottomOverflow": -281
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 715.3,
+          "y": 596,
+          "h": 53,
+          "b": 649,
+          "bottomOverflow": -281
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 960.5,
+          "y": 596,
+          "h": 53,
+          "b": 649,
+          "bottomOverflow": -281
+        },
+        {
+          "text": "Maintenance",
+          "disabled": false,
+          "x": 327,
+          "y": 684,
+          "h": 53,
+          "b": 737,
+          "bottomOverflow": -193
+        },
+        {
+          "text": "Housekeeping",
+          "disabled": false,
+          "x": 327,
+          "y": 743,
+          "h": 53,
+          "b": 796,
+          "bottomOverflow": -134
+        },
+        {
+          "text": "Book exchange",
+          "disabled": false,
+          "x": 327,
+          "y": 802,
+          "h": 53,
+          "b": 855,
+          "bottomOverflow": -75
+        },
+        {
+          "text": "Yearbook",
+          "disabled": false,
+          "x": 327,
+          "y": 861,
+          "h": 53,
+          "b": 914,
+          "bottomOverflow": -16
+        },
+        {
+          "text": "Fund the agreement · $35 · 2 timber · 60 min",
+          "disabled": true,
+          "x": 571,
+          "y": 814.5,
+          "h": 53,
+          "b": 867.5,
+          "bottomOverflow": -62.5
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Maintenance Housekeeping Book exchange Yearbook The maintenance agreement Theo offers a standing inspection agreement. Each morning, while enabled, he repairs at most one vacant damaged room using one of your cedar timbers. Occupied rooms ar",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "calendar": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 577.4,
+        "h": 352.6,
+        "scrollH": 365,
+        "clientH": 353,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 12
+      },
+      "activeTab": "Calendar · 3",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "false",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 525.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 715.3,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 952.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 No gathering falls today. The town keeps six in the year, and none of them are on a clock. The year ahead Maplewood Book Fair · November 9 · in 26 days · library Night of Snow · December 21 · in 68 days · lobby Open House · March 15 · in 153",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "toast-during-panel": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 577.4,
+        "h": 352.6,
+        "scrollH": 365,
+        "clientH": 353,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 12
+      },
+      "activeTab": "Calendar · 3",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "false",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 525.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 715.3,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 952.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 No gathering falls today. The town keeps six in the year, and none of them are on a clock. The year ahead Maplewood Book Fair · November 9 · in 26 days · library Night of Snow · December 21 · in 68 days · lobby Open House · March 15 · in 153",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": false,
+        "text": "This file could not be read as a hotel save. Your current st",
+        "x": 544.9,
+        "y": 906.2,
+        "w": 510.2,
+        "h": 77.8,
+        "zIndex": "2100"
+      }
+    },
+    "toast": {
+      "newErrors": []
+    },
+    "escape": {
+      "newErrors": []
+    },
+    "winter": {
+      "panel": "town",
+      "dialog": {
+        "x": 295,
+        "y": 70,
+        "w": 1010,
+        "h": 860,
+        "r": 1305,
+        "b": 930
+      },
+      "sheet": {
+        "y": 577.4,
+        "h": 352.6,
+        "scrollH": 443,
+        "clientH": 353,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 90
+      },
+      "activeTab": "Neighbors · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "true",
+          "x": 374.6,
+          "y": 366.6,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 1077.3,
+          "y": 220.4,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 697.7,
+          "y": 366.6,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 975,
+          "y": 349.4,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 327,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 533.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 723.3,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 960.5,
+          "y": 585.4,
+          "h": 53,
+          "b": 638.4,
+          "bottomOverflow": -291.6
+        },
+        {
+          "text": "Arthur Bell",
+          "disabled": false,
+          "x": 327,
+          "y": 673.4,
+          "h": 53,
+          "b": 726.4,
+          "bottomOverflow": -203.6
+        },
+        {
+          "text": "Nora Das",
+          "disabled": false,
+          "x": 327,
+          "y": 732.4,
+          "h": 53,
+          "b": 785.4,
+          "bottomOverflow": -144.6
+        },
+        {
+          "text": "Theo Chen",
+          "disabled": false,
+          "x": 327,
+          "y": 791.4,
+          "h": 53,
+          "b": 844.4,
+          "bottomOverflow": -85.6
+        },
+        {
+          "text": "June Alder",
+          "disabled": false,
+          "x": 327,
+          "y": 850.4,
+          "h": 53,
+          "b": 903.4,
+          "bottomOverflow": -26.6
+        },
+        {
+          "text": "Promise to help within three days · 15 min",
+          "disabled": false,
+          "x": 571,
+          "y": 886.6,
+          "h": 53,
+          "b": 939.6,
+          "bottomOverflow": 9.6
+        },
+        {
+          "text": "Listen, but make no promise · 25 min",
+          "disabled": false,
+          "x": 571,
+          "y": 945.6,
+          "h": 53,
+          "b": 998.6,
+          "bottomOverflow": 68.6
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Arthur Bell Nora Das Theo Chen June Alder Arthur Bell · The shop after the last bus You have not shared the previous season’s work. This conversation can begin without pretending otherwise. Arthur turns the OPEN sign round before admitting h",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "Your story is safely home again.",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      },
+      "newErrors": []
+    },
+    "1280x800": {
+      "panel": "town",
+      "dialog": {
+        "x": 135,
+        "y": 22,
+        "w": 1010,
+        "h": 756,
+        "r": 1145,
+        "b": 778
+      },
+      "sheet": {
+        "y": 468,
+        "h": 310,
+        "scrollH": 443,
+        "clientH": 310,
+        "offsetW": 1010,
+        "clientW": 1010,
+        "hiddenBelow": 133
+      },
+      "activeTab": "Neighbors · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "true",
+          "x": 214.6,
+          "y": 281.2,
+          "w": 143.8,
+          "h": 26
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 917.3,
+          "y": 152.6,
+          "w": 132.3,
+          "h": 26
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 537.7,
+          "y": 281.2,
+          "w": 123.8,
+          "h": 26
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 815,
+          "y": 266,
+          "w": 114.6,
+          "h": 26
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 167,
+          "y": 476,
+          "h": 53,
+          "b": 529,
+          "bottomOverflow": -249
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 373.5,
+          "y": 476,
+          "h": 53,
+          "b": 529,
+          "bottomOverflow": -249
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 563.3,
+          "y": 476,
+          "h": 53,
+          "b": 529,
+          "bottomOverflow": -249
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 800.5,
+          "y": 476,
+          "h": 53,
+          "b": 529,
+          "bottomOverflow": -249
+        },
+        {
+          "text": "Arthur Bell",
+          "disabled": false,
+          "x": 167,
+          "y": 564,
+          "h": 53,
+          "b": 617,
+          "bottomOverflow": -161
+        },
+        {
+          "text": "Nora Das",
+          "disabled": false,
+          "x": 167,
+          "y": 623,
+          "h": 53,
+          "b": 676,
+          "bottomOverflow": -102
+        },
+        {
+          "text": "Theo Chen",
+          "disabled": false,
+          "x": 167,
+          "y": 682,
+          "h": 53,
+          "b": 735,
+          "bottomOverflow": -43
+        },
+        {
+          "text": "June Alder",
+          "disabled": false,
+          "x": 167,
+          "y": 741,
+          "h": 53,
+          "b": 794,
+          "bottomOverflow": 16
+        },
+        {
+          "text": "Promise to help within three days · 15 min",
+          "disabled": false,
+          "x": 411,
+          "y": 777.2,
+          "h": 53,
+          "b": 830.2,
+          "bottomOverflow": 52.2
+        },
+        {
+          "text": "Listen, but make no promise · 25 min",
+          "disabled": false,
+          "x": 411,
+          "y": 836.2,
+          "h": 53,
+          "b": 889.2,
+          "bottomOverflow": 111.2
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Arthur Bell Nora Das Theo Chen June Alder Arthur Bell · The shop after the last bus You have not shared the previous season’s work. This conversation can begin without pretending otherwise. Arthur turns the OPEN sign round before admitting h",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "Your story is safely home again.",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      }
+    },
+    "1024x700": {
+      "panel": "town",
+      "dialog": {
+        "x": 16,
+        "y": 22,
+        "w": 992,
+        "h": 656,
+        "r": 1008,
+        "b": 678
+      },
+      "sheet": {
+        "y": 409,
+        "h": 269,
+        "scrollH": 443,
+        "clientH": 269,
+        "offsetW": 992,
+        "clientW": 992,
+        "hiddenBelow": 174
+      },
+      "activeTab": "Neighbors · 4",
+      "tabCount": 4,
+      "pins": [
+        {
+          "label": "Arthur Bell",
+          "pressed": "true",
+          "x": 104.3,
+          "y": 247.7,
+          "w": 121,
+          "h": 21
+        },
+        {
+          "label": "June Alder",
+          "pressed": "false",
+          "x": 793.6,
+          "y": 136.1,
+          "w": 111.4,
+          "h": 21
+        },
+        {
+          "label": "Theo Chen",
+          "pressed": "false",
+          "x": 420.2,
+          "y": 247.7,
+          "w": 104.2,
+          "h": 21
+        },
+        {
+          "label": "Nora Das",
+          "pressed": "false",
+          "x": 691.9,
+          "y": 234.5,
+          "w": 96.5,
+          "h": 21
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Neighbors · 4",
+          "disabled": false,
+          "x": 48,
+          "y": 417,
+          "h": 53,
+          "b": 470,
+          "bottomOverflow": -208
+        },
+        {
+          "text": "Promises · 0",
+          "disabled": false,
+          "x": 254.5,
+          "y": 417,
+          "h": 53,
+          "b": 470,
+          "bottomOverflow": -208
+        },
+        {
+          "text": "Hotel projects · 4",
+          "disabled": false,
+          "x": 444.3,
+          "y": 417,
+          "h": 53,
+          "b": 470,
+          "bottomOverflow": -208
+        },
+        {
+          "text": "Calendar · 3",
+          "disabled": false,
+          "x": 681.5,
+          "y": 417,
+          "h": 53,
+          "b": 470,
+          "bottomOverflow": -208
+        },
+        {
+          "text": "Arthur Bell",
+          "disabled": false,
+          "x": 48,
+          "y": 505,
+          "h": 53,
+          "b": 558,
+          "bottomOverflow": -120
+        },
+        {
+          "text": "Nora Das",
+          "disabled": false,
+          "x": 48,
+          "y": 564,
+          "h": 53,
+          "b": 617,
+          "bottomOverflow": -61
+        },
+        {
+          "text": "Theo Chen",
+          "disabled": false,
+          "x": 48,
+          "y": 623,
+          "h": 53,
+          "b": 676,
+          "bottomOverflow": -2
+        },
+        {
+          "text": "June Alder",
+          "disabled": false,
+          "x": 48,
+          "y": 682,
+          "h": 53,
+          "b": 735,
+          "bottomOverflow": 57
+        },
+        {
+          "text": "Promise to help within three days · 15 min",
+          "disabled": false,
+          "x": 292,
+          "y": 718.2,
+          "h": 53,
+          "b": 771.2,
+          "bottomOverflow": 93.2
+        },
+        {
+          "text": "Listen, but make no promise · 25 min",
+          "disabled": false,
+          "x": 292,
+          "y": 777.2,
+          "h": 53,
+          "b": 830.2,
+          "bottomOverflow": 152.2
+        }
+      ],
+      "sheetText": "Neighbors · 4 Promises · 0 Hotel projects · 4 Calendar · 3 Arthur Bell Nora Das Theo Chen June Alder Arthur Bell · The shop after the last bus You have not shared the previous season’s work. This conversation can begin without pretending otherwise. Arthur turns the OPEN sign round before admitting h",
+      "emptyStateVisible": false,
+      "toast": {
+        "hidden": true,
+        "text": "Your story is safely home again.",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "zIndex": "2100"
+      }
+    }
+  },
+  "errors": [],
+  "consoleWire": [],
+  "mapSpace1600": {
+    "natural": [
+      1374,
+      1145
+    ],
+    "dialog": [
+      1010,
+      860
+    ],
+    "aspectDialog": 1.174,
+    "aspectImage": 1.2,
+    "drawn": [
+      1032,
+      860
+    ],
+    "offsets": [
+      -11,
+      0
+    ],
+    "croppedPx": [
+      11,
+      0
+    ],
+    "pins": [
+      {
+        "label": "Arthur Bell",
+        "imgX": 216.4,
+        "imgY": 412.2,
+        "imgPctX": 15.75,
+        "imgPctY": 36
+      },
+      {
+        "label": "June Alder",
+        "imgX": 1144.2,
+        "imgY": 217.5,
+        "imgPctX": 83.27,
+        "imgPctY": 19
+      },
+      {
+        "label": "Theo Chen",
+        "imgX": 633.2,
+        "imgY": 412.2,
+        "imgPctX": 46.08,
+        "imgPctY": 36
+      },
+      {
+        "label": "Nora Das",
+        "imgX": 996.3,
+        "imgY": 389.3,
+        "imgPctX": 72.51,
+        "imgPctY": 34
+      }
+    ]
+  },
+  "escape": {
+    "dialogStillOpen": false,
+    "dialogCount": 1,
+    "modalVisible": false,
+    "panelState": null
+  },
+  "winterSeason": {
+    "season": "Winter",
+    "sub": "Day 49 · Mon, Dec 1 · Winter · Clear · $250.00 · 6 timber"
+  },
+  "mapSpace1280": {
+    "natural": [
+      1374,
+      1145
+    ],
+    "dialog": [
+      1010,
+      756
+    ],
+    "aspectDialog": 1.336,
+    "aspectImage": 1.2,
+    "drawn": [
+      1010,
+      841.7
+    ],
+    "offsets": [
+      0,
+      -42.8
+    ],
+    "croppedPx": [
+      0,
+      42.8
+    ],
+    "pins": [
+      {
+        "label": "Arthur Bell",
+        "imgX": 206.1,
+        "imgY": 428.5,
+        "imgPctX": 15,
+        "imgPctY": 37.42
+      },
+      {
+        "label": "June Alder",
+        "imgX": 1154.1,
+        "imgY": 253.7,
+        "imgPctX": 84,
+        "imgPctY": 22.15
+      },
+      {
+        "label": "Theo Chen",
+        "imgX": 632,
+        "imgY": 428.5,
+        "imgPctX": 46,
+        "imgPctY": 37.42
+      },
+      {
+        "label": "Nora Das",
+        "imgX": 1003,
+        "imgY": 407.9,
+        "imgPctX": 73,
+        "imgPctY": 35.63
+      }
+    ]
+  },
+  "mapSpace1024": {
+    "natural": [
+      1374,
+      1145
+    ],
+    "dialog": [
+      992,
+      656
+    ],
+    "aspectDialog": 1.512,
+    "aspectImage": 1.2,
+    "drawn": [
+      992,
+      826.7
+    ],
+    "offsets": [
+      0,
+      -85.3
+    ],
+    "croppedPx": [
+      0,
+      85.3
+    ],
+    "pins": [
+      {
+        "label": "Arthur Bell",
+        "imgX": 206.1,
+        "imgY": 445.3,
+        "imgPctX": 15,
+        "imgPctY": 38.89
+      },
+      {
+        "label": "June Alder",
+        "imgX": 1154.1,
+        "imgY": 290.8,
+        "imgPctX": 84,
+        "imgPctY": 25.4
+      },
+      {
+        "label": "Theo Chen",
+        "imgX": 632,
+        "imgY": 445.3,
+        "imgPctX": 46,
+        "imgPctY": 38.89
+      },
+      {
+        "label": "Nora Das",
+        "imgX": 1003,
+        "imgY": 427.1,
+        "imgPctX": 73,
+        "imgPctY": 37.3
+      }
+    ]
+  }
+}
