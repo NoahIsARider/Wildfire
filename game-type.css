@@ -138,3 +138,11 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
 #top-tools [data-action="open:town"]{padding-inline:26px}
 #scene-actions button{height:auto;min-height:40px;padding:10px 22px}
 #dialog .small-button,.town-layout .small-button,.tabs button{padding-inline:22px}
+
+/* The garden beds: one row per bed, the same paper and ink as the rest. */
+.garden-rows{display:flex;flex-direction:column;gap:12px}
+.garden-bed{padding:12px 0 14px;border-bottom:1px solid #9b71393d}
+.garden-bed h3{margin:0 0 6px;font-weight:400;font-size:24px;color:#3b4732}
+.garden-bed p{margin:0 0 10px;font-size:17px;color:#6d6247}
+.garden-actions{display:flex;flex-wrap:wrap;gap:9px}
+.garden-actions .small-button{font-size:15px;padding:10px 18px}

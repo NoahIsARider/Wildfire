@@ -37,7 +37,7 @@ export function newGame(){
   rooms:Array.from({length:6},(_,i)=>({id:i,number:101+i,name:['The Maple Room','The Forest Room','The Reading Room','The Blue Room','The Garden Room','The Attic Room'][i],rate:[22,22,18,12,18,12][i],trait:['view','view','quiet','quiet','garden','affordable'][i],dirty:i===5,repair:i===3,guest:null})),
   layouts:clone(baseLayouts),flags:{kitchenFitted:true},relationships:Object.fromEntries(characters.map(c=>[c.id,0])),memories:{},
   inbox:['welcome'],readLetters:[],journal:[{day:1,text:'The key feels familiar, though I have never held it before. The hotel is mine to look after now.'}],
-  daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}},
+  daily:{checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],watered:[],supplyOrders:{}},garden:{},
   history:[],totalGuests:0,totalMeals:0,travel:{delegated:true,coat:false,cold:100},dogFollowing:false,weather:'Clear',season:'Autumn',festivals:{},
   lastReport:null,chapterComplete:false,settings:{sound:false,motion:true,volume:.35},literary:{language:'en',studied:{},progress:{},policies:{},house:{invitations:[],activities:[]}}
  };
@@ -92,9 +92,15 @@ export function nextDay(s){
  let assistance=0;
  if(s.money<10){assistance=30;s.money+=assistance;log(s,'Clara arranged a small community advance. Every house needs a little looking after, too.');}
  s.lastReport={day:s.day,income,expenses,assistance,heating:heat.bill,heatedRooms:heat.heated,departures:names};
+ for(const [bedId,bed] of Object.entries(s.garden||{})){
+  if(!bed||typeof bed!=='object'){delete s.garden[bedId];continue;}
+  const watered=s.daily.watered?.includes(bedId);
+  if(watered&&bedGrowth(bed)>0){bed.days=bedGrowth(bed)-1;bed.kept=bed.kept!==false;}
+  else if(!watered)bed.kept=false;
+ }
  s.day++;s.minutes=420;s.place='lobby';s.player={x:18,y:13,direction:'south'};
  if(isJourney(returningFrom))settleLiteraryHome(s,returningFrom);
- s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],supplyOrders:{}};
+ s.daily={checked:0,cooked:0,served:0,dog:false,bear:false,repair:false,talked:[],gathered:[],watered:[],supplyOrders:{}};
  const previous=s.season;
  s.season=seasonFor(s.day);
  s.weather=({Winter:['Frost','Snow','Clear','Overcast'],Spring:['Clear','Showers','Light rain','Mist'],Summer:['Clear','Warm','Clear','Thunder']})[s.season]?.[s.day%4]||['Clear','Light rain','Clear','Overcast'][s.day%4];
@@ -202,6 +208,10 @@ export function runFestival(s,id){
  for(const room of s.rooms)if(room.guest)room.guest.satisfaction=Math.min(100,room.guest.satisfaction+(f.effects.satisfaction||0));
  for(const who of f.effects.memoryFor||[]){(s.relationships[who]=(s.relationships[who]||0)+1);remember(s,who,f.effects.memory);}
  s.festivals=validateFestivalRecord(s.festivals,s.day);
+ if(!s.garden||typeof s.garden!=='object'||Array.isArray(s.garden))s.garden={};
+ for(const [bedId,bed] of Object.entries(s.garden)){
+  if(!gardenBeds.includes(bedId)||!bed||typeof bed!=='object'||!gardenCrops[bed.crop]||!Number.isInteger(bed.days)||bed.days<0||bed.days>30)delete s.garden[bedId];
+ }
  const year=calendarFor(s.day).year;(s.festivals[year]??=[]).push(id);
  s.history.push({day:s.day,type:'festival',id});
  log(s,f.effects.log);
@@ -294,6 +304,59 @@ export function returnHome(s){
  if(!isJourney(s.place))return fail('You are already at home.');
  const origin=s.place;advance(s,60);s.place='lobby';s.player={x:18,y:13,direction:'south'};
  const returned=settleLiteraryHome(s,origin);return ok(returned?'The journey is recorded. Place its objects in the hotel and cook its recipes in the kitchen.':'The lamps are lit. Clara puts the kettle on. Welcome home.',{literaryHome:returned?origin:null});
+}
+// The three herb beds and the berry canes are also work. A bed takes a crop,
+// a crop needs water on consecutive days, and only then does it feed anyone.
+export const gardenBeds=['herb1','herb2','herb3','bush1'];
+export const gardenCrops={
+ herbs:{label:'Kitchen herbs',days:3,yield:3,seed:'herbs'},
+ potato:{label:'Potatoes',days:4,yield:3,seed:'potato'},
+ onion:{label:'Onions',days:4,yield:3,seed:'onion'},
+ carrot:{label:'Carrots',days:4,yield:3,seed:'carrot'}
+};
+const bedGrowth=b=>Math.max(0,b.days??0);
+export function gardenBed(s,id){
+ const bed=s.garden?.[id];
+ if(!bed)return {id,empty:true};
+ return {id,...bed,remaining:bedGrowth(bed),ripe:bedGrowth(bed)<=0,thirsty:!s.daily.watered?.includes(id)};
+}
+export function gardenStatus(s){
+ return gardenBeds.map(id=>gardenBed(s,id));
+}
+export function plantCrop(s,id,crop){
+ if(s.place!=='garden')return fail('The beds are in the garden.');
+ if(!gardenBeds.includes(id))return fail('There is no bed there.');
+ const def=gardenCrops[crop];if(!def)return fail('That is not something you can sow.');
+ if(!['Spring','Summer','Autumn'].includes(s.season))return fail('Nothing will take in the frozen ground. Wait for spring.');
+ if(s.garden?.[id])return fail('That bed is already growing something. Harvest it first.');
+ if((s.inventory[def.seed]||0)<1)return fail(`You have no ${itemDefs[def.seed]?.name?.toLowerCase()||def.seed} left to sow.`);
+ consume(s,{[def.seed]:1});
+ s.garden??={};
+ s.garden[id]={crop,days:def.days,planted:s.day,kept:true};
+ advance(s,10);
+ log(s,`Sowed ${def.label.toLowerCase()} in ${id.replace('herb','bed ').replace('bush1','the canes')}.`);
+ return ok(`${def.label} sown. It wants water on three or four days running.`);
+}
+export function waterBed(s,id){
+ if(s.place!=='garden')return fail('The beds are in the garden.');
+ const bed=s.garden?.[id];if(!bed)return fail('Nothing is planted there.');
+ s.daily.watered??=[];
+ if(s.daily.watered.includes(id))return fail('That bed has had its water today.');
+ s.daily.watered.push(id);
+ advance(s,10);
+ return ok('Watered. The bed will take the day’s growth.');
+}
+export function harvestBed(s,id){
+ if(s.place!=='garden')return fail('The beds are in the garden.');
+ const bed=s.garden?.[id];if(!bed)return fail('Nothing is planted there.');
+ if(bedGrowth(bed)>0)return fail(`${gardenCrops[bed.crop].label} need ${bedGrowth(bed)} more watered day${bedGrowth(bed)===1?'':'s'}.`);
+ const def=gardenCrops[bed.crop];
+ const bonus=bed.kept?1:0;
+ addItem(s,def.seed,def.yield+bonus);
+ delete s.garden[id];
+ advance(s,15);
+ log(s,`Harvested ${def.yield+bonus} ${itemDefs[def.seed]?.name?.toLowerCase()||def.seed} from ${id.replace('herb','bed ').replace('bush1','the canes')}.`);
+ return ok(`Harvested ${def.yield+bonus} ${itemDefs[def.seed]?.name?.toLowerCase()||def.seed}.${bonus?' A bed kept watered never sulked.':''}`);
 }
 export function gather(s,id){
  const defs={herbs:{place:'garden',item:'herbs',n:3},berry:{place:['garden','railway'],item:'berry',n:3},mushroom:{place:'railway',item:'mushroom',n:3},alpine:{place:'mountains',item:'alpine',n:3}};
@@ -431,6 +494,10 @@ export function validateSave(value){
  s.season=seasonFor(s.day);
  validateTown(s);
  s.festivals=validateFestivalRecord(s.festivals,s.day);
+ if(!s.garden||typeof s.garden!=='object'||Array.isArray(s.garden))s.garden={};
+ for(const [bedId,bed] of Object.entries(s.garden)){
+  if(!gardenBeds.includes(bedId)||!bed||typeof bed!=='object'||!gardenCrops[bed.crop]||!Number.isInteger(bed.days)||bed.days<0||bed.days>30)delete s.garden[bedId];
+ }
  validateHousePracticeState(s);
  settleHouseActivities(s);
  if(!canStand(s.place,s.layouts,s.player.x,s.player.y))s.player=safePlayer(s.place,s.layouts);

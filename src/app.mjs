@@ -341,6 +341,20 @@ function renderPanel(){
  }else if(panel==='atlas'){
   heading('The Literary Atlas','THE LITERARY ATLAS','Every work has its own encounter, fieldwork, choices and later letters.');
   html=literaryAtlas(state,tab||'main');
+ }else if(panel==='garden'){
+  const beds=engine.gardenStatus(state);
+  const wild=[['herbs','Kitchen herbs'],['berry','Wild berries']];
+  heading('The kitchen garden','BEDS AND CANES','A bed only grows on a day it was watered. Miss a day and it remembers.');
+  html=`<div class="garden-rows">${beds.map(bed=>{
+   const name={'herb1':'Bed one','herb2':'Bed two','herb3':'Bed three',bush1:'The berry canes'}[bed.id];
+   if(bed.empty){
+    const crops=Object.entries(engine.gardenCrops).map(([id,def])=>btn(`${def.label} · ${def.days} days · seed ${state.inventory[def.seed]||0}`,'plant:'+bed.id+':'+id,!(state.inventory[def.seed]>0)));
+    return `<article class="garden-bed"><h3>${esc(name)}</h3><p class="muted">Empty ground, turned and waiting.</p><div class="garden-actions">${crops.join('')}</div></article>`;
+   }
+   const def=engine.gardenCrops[bed.crop];
+   const state_line=bed.ripe?'Ripe. Cut it today.':`${bed.remaining} watered day${bed.remaining===1?'':'s'} to go.${bed.kept?' Kept watered throughout.':' It has missed water, so the yield will be smaller.'}`;
+   return `<article class="garden-bed"><h3>${esc(name)} · ${esc(def.label)}</h3><p>${esc(state_line)}</p><div class="garden-actions">${btn(bed.thirsty?'Water the bed · 10 min':'Watered today','water:'+bed.id,!bed.thirsty)}${btn('Harvest','harvest:'+bed.id,!bed.ripe)}</div></article>`;
+  }).join('')}</div><div class="actions"><p class="note">What already grows wild here can still be picked once a day.</p>${wild.map(([id,label])=>btn(label,'pick:'+id,state.daily.gathered.includes(state.place+':'+id))).join('')}</div>`;
  }else if(panel==='animals'){
   heading('The company we keep','BRAM & SORROW','They have made a home here, too.');
   html=`<article class="row">${img('items','bear','row-icon')}<div class="row-main"><h3>Bram</h3><p>A gentle retired bear. Enjoys apples and the warmest part of the rug.</p></div>${btn(state.daily.bear?'Comfortable & fed':'Offer an apple','pet:bear',state.daily.bear||state.place!=='lobby')}</article><article class="row">${img('items','dog','row-icon')}<div class="row-main"><h3>Sorrow</h3><p>A faithful companion. Finds every walk worth taking.</p></div>${btn(state.dogFollowing?'Let him rest':'Come for a walk','pet:dog')}</article>`;
@@ -492,7 +506,11 @@ document.addEventListener('click',async event=>{
    }
    rerender();
   }else renderPanel();
- }else if(action==='festival'){
+ }else if(action==='plant')apply(engine.plantCrop(state,arg,arg2));
+ else if(action==='water')apply(engine.waterBed(state,arg));
+ else if(action==='harvest')apply(engine.harvestBed(state,arg));
+ else if(action==='pick')apply(engine.gather(state,arg));
+ else if(action==='festival'){
   const result=engine.runFestival(state,el.dataset.festival);
   townMessage=result.message;
   if(result.ok)rerender();else renderPanel();
