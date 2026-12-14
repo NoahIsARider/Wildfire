@@ -693,8 +693,8 @@ async function preload(){
   await Promise.all([...new Set([...document.images].map(image=>image.src))].map(src=>new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;})));
   ready=true;
   if('serviceWorker'in navigator&&!window.desktopHotel){
-   if(!navigator.onLine){const cache=await caches.open('hotel-strangers-v8');artCacheReady=(await Promise.all(manifest.map(m=>cache.match('/'+m.path)))).every(Boolean);}
-   else{await navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.ready.then(async()=>{const cache=await caches.open('hotel-strangers-v8');for(let i=0;i<manifest.length;i+=16)await Promise.all(manifest.slice(i,i+16).map(m=>cache.add('/'+m.path)));await cache.addAll(['/assets/ui/wood.png','/assets/ui/paper.png','/assets/manifest.json']);artCacheReady=true;}).catch(()=>{});}
+   if(!navigator.onLine){const cache=await caches.open('hotel-strangers-v9');artCacheReady=(await Promise.all(manifest.map(m=>cache.match('/'+m.path)))).every(Boolean);}
+   else{await navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.ready.then(async()=>{const cache=await caches.open('hotel-strangers-v9');for(let i=0;i<manifest.length;i+=16)await Promise.all(manifest.slice(i,i+16).map(m=>cache.add('/'+m.path)));await cache.addAll(['/assets/ui/wood.png','/assets/ui/paper.png','/assets/manifest.json']);artCacheReady=true;}).catch(()=>{});}
   }else if(window.desktopHotel)artCacheReady=true;
  }catch{
   if(!ready){
@@ -726,22 +726,23 @@ function townPage(){
  };
  const places=cards.map(c=>`<button class="small-button" data-action="town-focus" data-focus="${esc(c.id)}" aria-pressed="${c===current}">${esc(shortTitle(c))}</button>`).join('');
  const detail=current?`<h3>${esc(current.title)}</h3><p>${esc(current.text)}</p>${current.choices.map(c=>`<button class="small-button" data-action="town-choice" data-town-id="${esc(current.id)}" data-choice="${esc(c.id)}" ${c.disabled?'disabled':''}>${esc(c.label)}</button>${c.disabled&&c.reason?`<p>${esc(c.reason)}</p>`:''}`).join('')}`:'';
- // A village map instead of a picture in a box: the four neighbours are places
- // you can actually point at, and the season is written under the drawing.
+ // The map is the panel itself, painted underneath the lettering. Nothing is
+ // placed inside a frame: the four neighbours are written on the buildings they
+ // work in and those words are the controls.
  const localCard=id=>all.find(c=>c.id.startsWith('local:'+id+':'));
- const pins=[['arthur','Arthur Bell',25,55],['june','June Alder',77,28],['theo','Theo Chen',66,42],['nora','Nora Das',52,62]]
+ const pins=[['arthur','Arthur Bell',15,36],['june','June Alder',84,19],['theo','Theo Chen',46,36],['nora','Nora Das',73,34]]
   .map(([id,label,x,y])=>{const card=localCard(id);
    if(!card)return '';
    return `<button class="town-pin" data-action="town-focus" data-focus="${esc(card.id)}" style="left:${x}%;top:${y}%" aria-pressed="${townSection==='neighbors'&&card===current}">${esc(label)}</button>`;
   }).join('');
- const banner=`<figure class="town-map">${img('arrival','town-map','town-map-art','A map of Maplewood')}${pins}<figcaption>Maplewood · ${esc(state.season)} · ${esc(state.weather)}</figcaption></figure>`;
+ const banner=`<div class="town-map-layer" aria-hidden="true"></div><div class="town-pins">${pins}</div>`;
  if(townSection==='calendar'){
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const today=calendar.today?festivalCard(calendar.today):`<article class="festival-card"><p class="muted">No gathering falls today. The town keeps six in the year, and none of them are on a clock.</p></article>`;
   const soon=calendar.upcoming.map(row=>`<li><strong>${esc(row.name)}</strong> · ${months[row.month-1]} ${row.date} · ${row.inDays===0?'today':`in ${row.inDays} day${row.inDays===1?'':'s'}`} · ${esc(row.place)}${row.ran?' · already kept this year':''}</li>`).join('');
-  return banner+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}${today}<h3 class="calendar-heading">The year ahead</h3><ul class="festival-list">${soon}</ul>`;
+  return banner+`<div class="town-sheet"><div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}${today}<h3 class="calendar-heading">The year ahead</h3><ul class="festival-list">${soon}</ul></div>`;
  }
- return banner+`<div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}`+(current?`<div class="town-layout"><nav>${places}</nav><section>${detail}</section></div>`:`<p>${townSection==='neighbors'?'You have made the rounds this season. Check your promises for return visits.':'No promises waiting. Visit a neighbor on Main Street.'}</p>`);
+ return banner+`<div class="town-sheet"><div class="tabs">${tabs}</div>${townMessage?`<p role="status" class="town-reply">${esc(townMessage)}</p>`:''}`+(current?`<div class="town-layout"><nav>${places}</nav><section>${detail}</section></div>`:`<p>${townSection==='neighbors'?'You have made the rounds this season. Check your promises for return visits.':'No promises waiting. Visit a neighbor on Main Street.'}</p>`)+`</div>`;
 }
 function festivalCard(today){
  const f=engine.festivalInfo?engine.festivalInfo(today.id):null;

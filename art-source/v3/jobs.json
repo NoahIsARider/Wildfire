@@ -3391,9 +3391,24 @@
     "cols": 1,
     "rows": 1,
     "transparent": false,
-    "status": "generated",
+    "status": "superseded",
     "source": "art-source/v3/plat-map-v3.png",
     "prompt": "Period lithographed town plat map, muted palette, hairline linework, flat overhead",
+    "cropped": true,
+    "extractionStatus": "superseded"
+  },
+  {
+    "id": "plat-map-v4",
+    "group": "arrival",
+    "names": [
+      "town-map"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plat-map-v4.png",
+    "prompt": "Period lithographed plat map at panel proportions, quiet meadow at the foot",
     "cropped": true,
     "extractionStatus": "cropped"
   }
