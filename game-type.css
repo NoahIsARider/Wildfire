@@ -70,11 +70,17 @@
 #dialog[data-panel=town] #dialog-header{padding:16px 34px 2px;position:relative;z-index:4;text-shadow:0 1px 0 #f6ecd2,0 0 10px #f4e9cf,0 0 22px #f4e9cf}
 #dialog[data-panel=town] #dialog-body{padding:0;position:static;overflow:visible;max-height:none}
 #dialog[data-panel=town] .town-pins{position:absolute;inset:0;pointer-events:none;z-index:3}
-#dialog[data-panel=town] .town-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:none;border:0;color:#4a3a24;font-family:WildfireHand,Georgia,serif;font-weight:700;font-size:16px;letter-spacing:1.4px;text-transform:uppercase;line-height:1;padding:5px 7px;cursor:pointer;white-space:nowrap;text-shadow:0 0 9px #f7eed6,0 1px 0 #f7eed6}
+#dialog[data-panel=town] .town-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:none;border:0;color:#33240f;font-family:WildfireHand,Georgia,serif;font-weight:700;font-size:16px;letter-spacing:1.4px;text-transform:uppercase;line-height:1;padding:5px 7px;cursor:pointer;white-space:nowrap;text-shadow:0 0 9px #f7eed6,0 1px 0 #f7eed6}
 #dialog[data-panel=town] .town-pin:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#7a3f1f;vertical-align:1px}
 #dialog[data-panel=town] .town-pin:hover{color:#8c3d18;text-decoration:underline;text-underline-offset:3px}
 #dialog[data-panel=town] .town-pin[aria-pressed=true]{color:#8c3d18;text-decoration:underline;text-underline-offset:3px}
-#dialog[data-panel=town] .town-sheet{position:absolute;left:0;right:0;bottom:0;max-height:41%;overflow:auto;padding:8px 32px 16px;z-index:2;scrollbar-width:thin;scrollbar-color:#ad8050 transparent}
+/* The promise sheet used to run past the bottom edge of the panel with nothing to
+   show there was more, so the second action button was cut in half. It now stops
+   clear of the edge and carries a scrollbar you can see. */
+#dialog[data-panel=town] .town-sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 128px);overflow-y:auto;overflow-x:hidden;padding:8px 32px 26px;z-index:2;scrollbar-width:thin;scrollbar-color:#ad8050 #0000001a}
+#dialog[data-panel=town] .town-sheet::-webkit-scrollbar{width:9px}
+#dialog[data-panel=town] .town-sheet::-webkit-scrollbar-track{background:#6b4b2a1f;border-radius:5px}
+#dialog[data-panel=town] .town-sheet::-webkit-scrollbar-thumb{background:#ad8050;border-radius:5px}
 @media(max-width:1100px){#dialog[data-panel=town] .town-pin{font-size:13px;padding:4px 5px}}
 .town-layout{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:12px}
 .town-layout nav{display:flex;flex-direction:column;align-items:stretch;gap:6px}
@@ -181,3 +187,8 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
  background-repeat:no-repeat!important;
 }
 #dialog[data-panel=town] .town-map-layer{display:none}
+
+/* Nothing under the title plate is reachable while it is up. */
+body.opening-open #world,body.opening-open #date-panel,body.opening-open #money-panel,
+body.opening-open #top-tools,body.opening-open #location-tag,body.opening-open #context-hint,
+body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #touch-controls{visibility:hidden}

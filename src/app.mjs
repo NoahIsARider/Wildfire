@@ -485,7 +485,7 @@ document.addEventListener('click',async event=>{
  if(!opened){
   const idle=el.dataset.action;
   if(idle==='opening-begin'){beginStory();return;}
-  if(idle==='opening-new'){beginStory();show('newgame');return;}
+  if(idle==='opening-new'){show('newgame');return;}
   if(idle==='opening-settings'){show('settings');return;}
   if(idle==='opening-guide'){show('help');return;}
   return;
@@ -667,6 +667,7 @@ function frame(now){
  }else $('#context-hint').hidden=true;
  updateActors(dt);requestAnimationFrame(frame);
 }
+const manifestPromise=fetch('/assets/manifest.json').then(r=>r.json());// started before the scene rasters, or a slow link decodes 100 images first
 renderWorld();renderHUD();requestAnimationFrame(frame);
 // The title screen. The house is already built behind it; the player walks in
 // when they say so, not when the last raster decodes.
@@ -674,11 +675,30 @@ function showOpening(){
  if(opened)return;
  const screen=$('#opening');if(!screen)return;
  screen.hidden=false;
+ // While the title is up the hotel underneath is not a place yet. Hiding it keeps
+ // Tab from wandering into hearth and furniture buttons behind the plate.
+ document.body.classList.add('opening-open');
+ if(!screen.dataset.trap){
+  screen.dataset.trap='1';
+  screen.addEventListener('keydown',event=>{
+   if(event.key!=='Tab')return;
+   const list=[...screen.querySelectorAll('button')].filter(b=>!b.hidden&&b.offsetParent!==null);
+   if(!list.length)return;
+   const at=list.indexOf(document.activeElement);
+   if(event.shiftKey&&at<=0){event.preventDefault();list[list.length-1].focus({preventScroll:true});}
+   else if(!event.shiftKey&&(at===-1||at===list.length-1)){event.preventDefault();list[0].focus({preventScroll:true});}
+  });
+ }
  const again=$('#opening-continue');if(again)again.hidden=!savedStory;
- requestAnimationFrame(()=>$('#opening-continue')&&!$('#opening-continue').hidden?$('#opening-continue').focus({preventScroll:true}):$('.opening-button')?.focus({preventScroll:true}));
+ requestAnimationFrame(()=>{
+  const buttons=[...screen.querySelectorAll('button')].filter(b=>!b.hidden&&b.offsetParent!==null);
+  const first=buttons.find(b=>b.id==='opening-continue')||buttons.find(b=>b.dataset.action==='opening-begin')||buttons[0];
+  if(first)first.focus({preventScroll:true});
+ });
 }
 function beginStory(){
  const screen=$('#opening');if(screen)screen.hidden=true;
+ document.body.classList.remove('opening-open');
  opened=true;path=[];pendingInteraction=null;keys.clear();
  rerender();
 }
@@ -699,7 +719,7 @@ async function preload(){
  const tick=()=>{loadDone++;paintLoad();};
  paintLoad();
  try{
-  const manifest=await fetch('/assets/manifest.json').then(r=>r.json());
+  const manifest=await manifestPromise;
   await Promise.all([document.fonts.load('400 21px WildfireHand'),document.fonts.load('700 22px WildfireHand')]);await document.fonts.ready;
   // Keep unchanged raster bytes in session-local URLs. Hidden CSS backgrounds
   // otherwise revalidate when first shown, leaving a transient invisible menu.
