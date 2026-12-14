@@ -29,13 +29,14 @@ let readingRegion='mountains';
 let inspectedEvidence=null;
 let houseSection='plan',houseOperation='',houseRecipe='',houseAnswer='',houseAnswerError=false;
 let renderedGathering='';
+let opened=false,savedStory=false;
 let state,saveWarning='',panel=null,tab='',selectedGuest='elias',selectedPerson='clara',letterId='welcome',conversation='',paused=false,arrange=null,ghost=null,path=[],pendingInteraction=null;
 let toastTimer,lastFrame=performance.now(),clockAccumulator=0,autosaveAccumulator=0,walkFrame=0,keys=new Set(),previousFocus=null;
 let startupReady=false;
 function cancelInteraction(){releasePerson();path=[];pendingInteraction=null;keys.clear();}
 const storageKey='a-hotel-for-strangers.save.v1',backupKey=storageKey+'.backup';
 let nativeSaveBlocked=false,nativeSavePending=Promise.resolve({ok:true});
-try{const raw=localStorage.getItem(storageKey);state=raw?engine.decodeSave(raw):engine.newGame();}
+try{const raw=localStorage.getItem(storageKey);savedStory=!!raw;state=raw?engine.decodeSave(raw):engine.newGame();}
 catch{try{state=engine.decodeSave(localStorage.getItem(backupKey));saveWarning='Your last backup was recovered.';}catch{state=engine.newGame();saveWarning='The saved file could not be read. A new hotel is ready; the original save was left untouched.';}}
 if(window.desktopHotel){
  try{const stored=await window.desktopHotel.readSave();if(!stored.ok){nativeSaveBlocked=true;saveWarning=stored.error+' Import a saved copy or explicitly begin a new story in Settings.';}else{state=stored.raw?engine.decodeSave(stored.raw):engine.newGame();saveWarning=stored.recovered?'Your previous valid backup was recovered.':'';}}
@@ -467,6 +468,14 @@ function openPerson(id){
 document.addEventListener('click',async event=>{
  if(!startupReady)return;
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
+ if(!opened){
+  const idle=el.dataset.action;
+  if(idle==='opening-begin'){beginStory();return;}
+  if(idle==='opening-new'){beginStory();show('newgame');return;}
+  if(idle==='opening-settings'){show('settings');return;}
+  if(idle==='opening-guide'){show('help');return;}
+  return;
+ }
  const [action,arg,arg2]=el.dataset.action.split(':');
  if(action==='town-focus'){
   townFocus=el.dataset.focus;townMessage='';if(el.dataset.focus.startsWith('local:'))townSection='neighbors';renderPanel();
@@ -579,6 +588,7 @@ $('#import-file').addEventListener('change',async event=>{
 });
 const keyDirections={w:'north',ArrowUp:'north',s:'south',ArrowDown:'south',a:'west',ArrowLeft:'west',d:'east',ArrowRight:'east'};
 document.addEventListener('keydown',event=>{
+ if(startupReady&&!opened&&['Enter',' '].includes(event.key)){event.preventDefault();beginStory();return;}
  if(!startupReady){
   if(event.target.id==='startup-retry'&&['Enter',' '].includes(event.key))return;
   event.preventDefault();if(event.key==='Tab')$('#startup-retry')?.focus({preventScroll:true});return;
@@ -619,7 +629,7 @@ function toggleSound(){
 state.settings.sound=false;
 function frame(now){
  const dt=Math.max(0,Math.min((now-lastFrame)/1000,.05));lastFrame=now;
- if(!startupReady){$('#context-hint').hidden=true;requestAnimationFrame(frame);return;}
+ if(!startupReady||!opened){$('#context-hint').hidden=true;requestAnimationFrame(frame);return;}
  if(!panel&&!arrange&&!paused&&!document.hidden){
   let dx=0,dy=0;
   if(keys.has('north'))dy--;if(keys.has('south'))dy++;if(keys.has('west'))dx--;if(keys.has('east'))dx++;
@@ -640,6 +650,20 @@ function frame(now){
  updateActors(dt);requestAnimationFrame(frame);
 }
 renderWorld();renderHUD();requestAnimationFrame(frame);
+// The title screen. The house is already built behind it; the player walks in
+// when they say so, not when the last raster decodes.
+function showOpening(){
+ if(opened)return;
+ const screen=$('#opening');if(!screen)return;
+ screen.hidden=false;
+ const again=$('#opening-continue');if(again)again.hidden=!savedStory;
+ requestAnimationFrame(()=>$('#opening-continue')&&!$('#opening-continue').hidden?$('#opening-continue').focus({preventScroll:true}):$('.opening-button')?.focus({preventScroll:true}));
+}
+function beginStory(){
+ const screen=$('#opening');if(screen)screen.hidden=true;
+ opened=true;path=[];pendingInteraction=null;keys.clear();
+ rerender();
+}
 // Preload all playable rasters. No concept images are loaded by the renderer.
 let artCacheReady=false;
 let preloadRunning=false;
@@ -704,7 +728,7 @@ async function preload(){
    let button=$('#startup-retry');if(!button){button=document.createElement('button');button.id='startup-retry';button.textContent='Try again';button.addEventListener('click',()=>preload());($('#loading .loading-plate')||$('#loading')).append(button);}button.disabled=false;
   }
  }
- finally{preloadRunning=false;startupReady=ready;$('#loading').hidden=ready;if(ready&&saveWarning)toast(saveWarning,true);}
+ finally{preloadRunning=false;startupReady=ready;$('#loading').hidden=ready;if(ready)showOpening();if(ready&&saveWarning)toast(saveWarning,true);}
 }
 preload();
 // Read-only diagnostic snapshot for QA and accessible inspection.

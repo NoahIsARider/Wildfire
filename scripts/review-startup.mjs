@@ -40,6 +40,13 @@ try{
  allowPaper=true;await page.keyboard.press('Enter');
  await page.locator('#loading').waitFor({state:'hidden',timeout:60000});
  check(true,'Keyboard activation of Try again successfully completes startup');
+ check(await page.locator('#opening').isVisible(),'A completed restart raises the title screen instead of dropping into play');
+ const behindMenu=await page.evaluate(()=>hotel.snapshot().minutes);
+ await page.waitForTimeout(1200);
+ check(await page.evaluate(m=>hotel.snapshot().minutes===m,behindMenu),'The clock does not run while the title screen is up');
+ await page.keyboard.press('Enter');
+ await page.locator('#opening').waitFor({state:'hidden',timeout:5000});
+ check(true,'Enter on the title screen enters the hotel');
  await page.keyboard.press('Escape');
  check(await page.locator('#dialog-title').textContent()==='Settings','Settings shortcuts resume after successful startup');
  await page.locator('#dialog-header .close').click();

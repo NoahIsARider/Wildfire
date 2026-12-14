@@ -64635,26 +64635,6 @@
     ]
   },
   {
-    "path": "assets/v3/arrival/opening.png",
-    "source": "art-source/v3/arrival-ink-v1.png",
-    "cell": 0,
-    "operation": "crop-only",
-    "size": [
-      1586,
-      992
-    ],
-    "direction": "approved-ink-pixel-v3",
-    "job": "arrival-ink-v1",
-    "extractionVersion": 3,
-    "sourceSha256": "8f39233b1492d02250863c796f1100393b683087f00b013e94b4cf35c495dd74",
-    "sourceRect": [
-      0,
-      0,
-      1586,
-      992
-    ]
-  },
-  {
     "path": "assets/v3/arrival/town-map.png",
     "source": "art-source/v3/plat-map-v4.png",
     "cell": 0,
@@ -64672,6 +64652,26 @@
       0,
       1374,
       1145
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/opening.png",
+    "source": "art-source/v3/opening-flat-v2.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "opening-flat-v2",
+    "extractionVersion": 3,
+    "sourceSha256": "fe1561dc9ab41f5513578aa87d0c3b1bfc54bf4b43b9b7869887071ddc668d15",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
     ]
   }
 ]

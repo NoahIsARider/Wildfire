@@ -3361,11 +3361,11 @@
     "cols": 1,
     "rows": 1,
     "transparent": false,
-    "status": "generated",
+    "status": "superseded",
     "source": "art-source/v3/arrival-ink-v1.png",
     "prompt": "Same art direction as the attached reference: the hotel at blue hour, hand-painted",
     "cropped": true,
-    "extractionStatus": "cropped"
+    "extractionStatus": "superseded"
   },
   {
     "id": "town-map-v2",
@@ -3409,6 +3409,21 @@
     "status": "generated",
     "source": "art-source/v3/plat-map-v4.png",
     "prompt": "Period lithographed plat map at panel proportions, quiet meadow at the foot",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "opening-flat-v2",
+    "group": "arrival",
+    "names": [
+      "opening"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/opening-flat-v2.png",
+    "prompt": "Hotel exterior at dusk painted in the flat inked manner of the in-game capture",
     "cropped": true,
     "extractionStatus": "cropped"
   }

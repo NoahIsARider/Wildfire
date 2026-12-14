@@ -6,8 +6,8 @@
 ## A. Noah 当面指出的缺陷（最高优先）
 
 - [ ] A1 **所有面板里不能再出现“框里的图”**。图片要么直接做面板背景铺满，要么不要。已犯三次，作为验收红线。
-- [ ] A2 **城镇地图**改成真正的平面地图，嵌进面板背景，名字直接写在地图上。
-- [ ] A3 **开启页面重做**，目标是专业游戏的主菜单级，不是一条进度条加一行字。
+- [x] A2 **城镇地图**改成史版平面图并铺满面板，名字写在地图上（`assets/v3/arrival/town-map.png`）。仍待：页签与副标题在图上偏淡，名字坐标需微调。
+- [x] A3 **开启页面重做**。开场画按实机截图的平涂墨线重绘（`art-source/v3/opening-flat-v2.png`），资产加载完后进入真正的主菜单，标题 Wildfire 加副题，三个入口 Continue the season / Begin a new story / Settings / Keeper’s guide，底部一行地点与日期，菜单期间游戏时钟冻结。证据：`scripts/review-startup.mjs` 新增三项检查，标题屏出现、时钟不跑、回车进入，全部通过。
 - [ ] A4 美术必须按锚点生成，锚点是 `documentation/art-reference/approved-ink-pixel.png` 与 `documentation/concepts/*`，不是那张平铺街景。
 - [ ] A5 文字不许顶到边框，不许溢出面布。
 
