@@ -64633,5 +64633,65 @@
       1202,
       1161
     ]
+  },
+  {
+    "path": "assets/v3/arrival/street-winter.png",
+    "source": "art-source/v3/street-winter-v8.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      2129,
+      739
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "street-winter-v8",
+    "extractionVersion": 3,
+    "sourceSha256": "ac16a29c3cc2b5e1506ba05df23866a765b5749c3c5c0a0a6b342e22bafde51e",
+    "sourceRect": [
+      0,
+      0,
+      2129,
+      739
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/street-spring.png",
+    "source": "art-source/v3/street-spring-v8.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      2098,
+      749
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "street-spring-v8",
+    "extractionVersion": 3,
+    "sourceSha256": "51dac0784ebf9f92c5f5a98ee8fa95bc9061a85dce1351221f4707f747df35cf",
+    "sourceRect": [
+      0,
+      0,
+      2098,
+      749
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/street-summer.png",
+    "source": "art-source/v3/street-summer-v8.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      2137,
+      736
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "street-summer-v8",
+    "extractionVersion": 3,
+    "sourceSha256": "97cf3181e6f906374d8227acc1696862d518cd78024d118161527bdf20692c12",
+    "sourceRect": [
+      0,
+      0,
+      2137,
+      736
+    ]
   }
 ]

@@ -9,7 +9,7 @@ import path from 'node:path';
 const JOBS = process.argv[2];
 if (!JOBS) { console.error('usage: node scripts/generate-art-web.mjs <jobs.json>'); process.exit(1); }
 const jobs = JSON.parse(await readFile(JOBS, 'utf8'));
-const CDP = process.env.CDP || 'http://127.0.0.1:9333';
+const CDP = process.env.CDP || 'http://[::1]:9333';
 
 const browser = await chromium.connectOverCDP(CDP);
 const ctx = browser.contexts()[0];
@@ -24,7 +24,16 @@ async function newChat() {
   await page.waitForTimeout(1200);
 }
 
-async function ask(prompt) {
+async function ask(job) {
+  const prompt = job.reference
+    ? `Same art direction, palette, line weight, level of detail and viewpoint as the attached reference image. Only the season changes.\n\n${job.prompt}`
+    : job.prompt;
+  if (job.reference) {
+    const input = page.locator('input[type="file"]').first();
+    await input.setInputFiles(job.reference);
+    await page.waitForTimeout(2500);
+    log('reference attached', job.reference);
+  }
   const box = page.locator('div.ProseMirror[contenteditable="true"]').first();
   await box.click();
   // Type as one paste so the composer keeps the whole prompt.
@@ -42,19 +51,21 @@ async function ask(prompt) {
 }
 
 // Wait until the newest assistant image is present and generation has stopped.
-async function waitForImage(before) {
+async function waitForImage(required) {
   const started = Date.now();
   let last = '';
   while (Date.now() - started < 300000) {
     await page.waitForTimeout(3000);
-    const state = await page.evaluate(count => {
+    const state = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll('main img')].filter(i => /blob:|files\.oaiusercontent/.test(i.currentSrc || i.src));
+      const ready = imgs.filter(i => i.naturalWidth > 0);
       const busy = [...document.querySelectorAll('button')].some(b => /停止|Stop/.test(b.getAttribute('aria-label') || ''));
       const still = [...document.querySelectorAll('button')].some(b => /正在|生成中|Creating/i.test(b.textContent || ''));
-      return { count: imgs.length, busy: busy || still, last: imgs.length ? (imgs[imgs.length - 1].currentSrc || imgs[imgs.length - 1].src) : '' };
-    }, before);
-    if (state.last !== last) { log('image element', state.count, state.busy ? 'busy' : 'idle'); last = state.last; }
-    if (state.count > before && !state.busy) return state.last;
+      const lastImg = ready[ready.length - 1];
+      return { count: ready.length, total: imgs.length, busy: busy || still, last: lastImg ? (lastImg.currentSrc || lastImg.src) : '' };
+    });
+    if (state.last !== last) { log('images', state.count, 'of', state.total, state.busy ? 'busy' : 'idle'); last = state.last; }
+    if (state.count >= required && !state.busy) return state.last;
   }
   throw new Error('no image produced in 5 minutes');
 }
@@ -81,8 +92,8 @@ try {
     log('job', job.id);
     await newChat();
     const before = await page.evaluate(() => [...document.querySelectorAll('main img')].filter(i => /blob:|files\.oaiusercontent/.test(i.currentSrc || i.src)).length);
-    await ask(job.prompt);
-    const url = await waitForImage(before);
+    await ask(job);
+    const url = await waitForImage(job.reference ? 2 : 1);
     const bytes = await saveImage(url, job.out);
     log('saved', job.out, (bytes / 1365).toFixed(0), 'KiB');
     results.push({ id: job.id, out: job.out, ok: true });

@@ -18,6 +18,12 @@ From the lobby or garden, open **Town**. Arthur has a book with two owners. Nora
 
 ![Maplewood and the first conversation at the bookshop](documentation/screenshots/town.png)
 
+| Winter | Summer |
+|---|---|
+| ![Main Street under snow in December](documentation/screenshots/town-winter.png) | ![Main Street in summer](documentation/screenshots/town-summer.png) |
+
+The banner is the same painted street in whichever season the calendar is in, including the winter village the hotel actually wakes up to on December 21st.
+
 Maplewood is an illustrated visit and dialogue menu. Four neighbors each have four seasonal chapters. A promise has a three-day deadline. After two days, return to discuss what belongs in the hotel’s working book. Only agreed practical notes appear on its pages. A missed date can be acknowledged or repaired, and the person you meet at the hotel remembers it.
 
 **Hotel projects** offers maintenance, housekeeping, a bookshop partnership and a bound yearbook. The first two agreements work on vacant rooms, one per service each morning. Each repair uses timber and each cleaning costs a dollar. The bookshop stipend needs two more arrivals and at least a week between payments. The original sixteen chapters play once per save. After keeping a promise to Arthur and returning to him, you can join a weekly lending round.

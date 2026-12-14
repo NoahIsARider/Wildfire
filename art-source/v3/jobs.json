@@ -3291,5 +3291,50 @@
     "prompt": "Garden pond with moss stones and water lilies",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "street-winter-v8",
+    "group": "arrival",
+    "names": [
+      "street-winter"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/street-winter-v8.png",
+    "prompt": "Same art direction and palette as the attached reference: Main Street in deep winter",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "street-spring-v8",
+    "group": "arrival",
+    "names": [
+      "street-spring"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/street-spring-v8.png",
+    "prompt": "Same art direction and palette as the attached reference: Main Street in early spring",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "street-summer-v8",
+    "group": "arrival",
+    "names": [
+      "street-summer"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/street-summer-v8.png",
+    "prompt": "Same art direction and palette as the attached reference: Main Street in high summer",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

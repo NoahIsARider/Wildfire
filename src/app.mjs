@@ -726,7 +726,8 @@ function townPage(){
  };
  const places=cards.map(c=>`<button class="small-button" data-action="town-focus" data-focus="${esc(c.id)}" aria-pressed="${c===current}">${esc(shortTitle(c))}</button>`).join('');
  const detail=current?`<h3>${esc(current.title)}</h3><p>${esc(current.text)}</p>${current.choices.map(c=>`<button class="small-button" data-action="town-choice" data-town-id="${esc(current.id)}" data-choice="${esc(c.id)}" ${c.disabled?'disabled':''}>${esc(c.label)}</button>${c.disabled&&c.reason?`<p>${esc(c.reason)}</p>`:''}`).join('')}`:'';
- const banner=img('arrival','street','town-street','Maplewood Main Street');
+ // The same painted street in the season the calendar is actually in.
+ const banner=img('arrival',{Winter:'street-winter',Spring:'street-spring',Summer:'street-summer'}[state.season]||'street','town-street','Maplewood Main Street in '+state.season.toLowerCase());
  if(townSection==='calendar'){
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const today=calendar.today?festivalCard(calendar.today):`<article class="festival-card"><p class="muted">No gathering falls today. The town keeps six in the year, and none of them are on a clock.</p></article>`;
