@@ -66,7 +66,7 @@
    background edge to edge, the neighbours are lettered on the buildings, and the
    words live on the quiet meadow at the foot of the sheet. */
 #dialog[data-panel=town]{padding:0;height:min(860px,calc(100vh - 44px));max-height:min(860px,calc(100vh - 44px))}
-#dialog[data-panel=town] .town-map-layer{position:absolute;inset:0;z-index:1;background-color:#efe2c6;background-image:url('/assets/v3/arrival/town-map.png');background-repeat:no-repeat;background-position:center;background-size:cover}
+#dialog[data-panel=town] .town-map-layer{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:34px;background-color:#efe2c6;background-image:url('/assets/v3/arrival/town-map.png');background-repeat:no-repeat;background-position:center;background-size:cover}
 #dialog[data-panel=town] #dialog-header{padding:16px 34px 2px;position:relative;z-index:4;text-shadow:0 1px 0 #f6ecd2,0 0 10px #f4e9cf,0 0 22px #f4e9cf}
 #dialog[data-panel=town] #dialog-body{padding:0;position:static;overflow:visible;max-height:none}
 #dialog[data-panel=town] .town-pins{position:absolute;inset:0;pointer-events:none;z-index:3}
@@ -167,3 +167,17 @@ body:has(#opening:not([hidden])) #modal-layer{z-index:2600}
 #dialog[data-panel=town] .tabs button{color:#4a3a24;text-shadow:0 0 7px #f6ecd2,0 0 14px #f6ecd2}
 #dialog[data-panel=town] .tabs button.active{color:#8c3d18}
 #dialog[data-panel=town] .town-sheet{text-shadow:0 0 9px #f6ecd2}
+
+/* The town panel is the map. No frame around a frame: the sheet itself is the
+   map, clipped to a rounded edge so there is no rectangle to see. */
+#dialog[data-panel=town]{
+ border:0!important;
+ border-image:none!important;
+ border-radius:18px;
+ overflow:hidden;
+ background-image:url('/assets/v3/arrival/town-map.png')!important;
+ background-size:cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+#dialog[data-panel=town] .town-map-layer{display:none}

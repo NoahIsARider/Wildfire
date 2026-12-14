@@ -41,7 +41,6 @@ This release is the hotel and the town as they stand. The following are planned 
 
 From the lobby or garden, open **Town**. Arthur has a book with two owners. Nora has a letter she cannot deliver. Theo wants someone to try the back rail, and June wants to know which plants survived the frost. The first day is Tuesday, October 14, 1975.
 
-![Maplewood and the first conversation at the bookshop](documentation/screenshots/town.png)
 
 ## What a season actually does
 
@@ -71,15 +70,10 @@ A room that holds its own warmth — a hearth, a stove, a heavy rug — never bi
 
 The tables eat real portions out of the pantry, the book fair refuses to run without a library, and a gathering the till cannot afford says so.
 
-![The Calendar tab on December 21st](documentation/screenshots/festival.png)
-
-![What is coming in the year](documentation/screenshots/calendar.png)
-
 ## The opening plate
 
-The house lights itself as the game loads. The strip under the title is a horizontal cut of the same blue-hour painting, revealed left to right as the real rasters finish decoding, with the true percentage beside it.
+The opening plate reports real progress as the rasters decode, then hands over to the title screen.
 
-![The opening plate with real loading progress](documentation/screenshots/opening.png)
 
 ## A few places to linger
 
