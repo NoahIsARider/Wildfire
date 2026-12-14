@@ -3301,11 +3301,11 @@
     "cols": 1,
     "rows": 1,
     "transparent": false,
-    "status": "generated",
+    "status": "superseded",
     "source": "art-source/v3/street-winter-v8.png",
     "prompt": "Same art direction and palette as the attached reference: Main Street in deep winter",
     "cropped": true,
-    "extractionStatus": "cropped"
+    "extractionStatus": "superseded"
   },
   {
     "id": "street-spring-v8",
@@ -3316,11 +3316,11 @@
     "cols": 1,
     "rows": 1,
     "transparent": false,
-    "status": "generated",
+    "status": "superseded",
     "source": "art-source/v3/street-spring-v8.png",
     "prompt": "Same art direction and palette as the attached reference: Main Street in early spring",
     "cropped": true,
-    "extractionStatus": "cropped"
+    "extractionStatus": "superseded"
   },
   {
     "id": "street-summer-v8",
@@ -3331,9 +3331,69 @@
     "cols": 1,
     "rows": 1,
     "transparent": false,
-    "status": "generated",
+    "status": "superseded",
     "source": "art-source/v3/street-summer-v8.png",
     "prompt": "Same art direction and palette as the attached reference: Main Street in high summer",
+    "cropped": true,
+    "extractionStatus": "superseded"
+  },
+  {
+    "id": "town-map-v1",
+    "group": "arrival",
+    "names": [
+      "town-map"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "superseded",
+    "source": "art-source/v3/town-map-v1.png",
+    "prompt": "Same art direction as the attached reference: storybook map of Maplewood village",
+    "cropped": true,
+    "extractionStatus": "superseded"
+  },
+  {
+    "id": "arrival-ink-v1",
+    "group": "arrival",
+    "names": [
+      "opening"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/arrival-ink-v1.png",
+    "prompt": "Same art direction as the attached reference: the hotel at blue hour, hand-painted",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "town-map-v2",
+    "group": "arrival",
+    "names": [
+      "town-map"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "superseded",
+    "source": "art-source/v3/town-map-v2.png",
+    "prompt": "Same art direction as the attached reference: bird's-eye storybook map of Maplewood",
+    "cropped": true,
+    "extractionStatus": "superseded"
+  },
+  {
+    "id": "plat-map-v3",
+    "group": "arrival",
+    "names": [
+      "town-map"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plat-map-v3.png",
+    "prompt": "Period lithographed town plat map, muted palette, hairline linework, flat overhead",
     "cropped": true,
     "extractionStatus": "cropped"
   }

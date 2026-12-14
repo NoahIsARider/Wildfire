@@ -64635,63 +64635,43 @@
     ]
   },
   {
-    "path": "assets/v3/arrival/street-winter.png",
-    "source": "art-source/v3/street-winter-v8.png",
+    "path": "assets/v3/arrival/opening.png",
+    "source": "art-source/v3/arrival-ink-v1.png",
     "cell": 0,
     "operation": "crop-only",
     "size": [
-      2129,
-      739
+      1586,
+      992
     ],
     "direction": "approved-ink-pixel-v3",
-    "job": "street-winter-v8",
+    "job": "arrival-ink-v1",
     "extractionVersion": 3,
-    "sourceSha256": "ac16a29c3cc2b5e1506ba05df23866a765b5749c3c5c0a0a6b342e22bafde51e",
+    "sourceSha256": "8f39233b1492d02250863c796f1100393b683087f00b013e94b4cf35c495dd74",
     "sourceRect": [
       0,
       0,
-      2129,
-      739
+      1586,
+      992
     ]
   },
   {
-    "path": "assets/v3/arrival/street-spring.png",
-    "source": "art-source/v3/street-spring-v8.png",
+    "path": "assets/v3/arrival/town-map.png",
+    "source": "art-source/v3/plat-map-v3.png",
     "cell": 0,
     "operation": "crop-only",
     "size": [
-      2098,
-      749
+      1983,
+      793
     ],
     "direction": "approved-ink-pixel-v3",
-    "job": "street-spring-v8",
+    "job": "plat-map-v3",
     "extractionVersion": 3,
-    "sourceSha256": "51dac0784ebf9f92c5f5a98ee8fa95bc9061a85dce1351221f4707f747df35cf",
+    "sourceSha256": "85437ab2a97599cc887f92972afd1300e99d3f91f4d1f278e731c4c915bb740e",
     "sourceRect": [
       0,
       0,
-      2098,
-      749
-    ]
-  },
-  {
-    "path": "assets/v3/arrival/street-summer.png",
-    "source": "art-source/v3/street-summer-v8.png",
-    "cell": 0,
-    "operation": "crop-only",
-    "size": [
-      2137,
-      736
-    ],
-    "direction": "approved-ink-pixel-v3",
-    "job": "street-summer-v8",
-    "extractionVersion": 3,
-    "sourceSha256": "97cf3181e6f906374d8227acc1696862d518cd78024d118161527bdf20692c12",
-    "sourceRect": [
-      0,
-      0,
-      2137,
-      736
+      1983,
+      793
     ]
   }
 ]

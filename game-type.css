@@ -60,7 +60,16 @@
 #loading p{top:61%;font-size:23px;line-height:1.4;color:#edd6ae}
 #loading #startup-retry{top:71%;left:16%;width:16%;padding:10px;font-size:23px;color:#ffe6b4;text-decoration:underline;background:transparent;border:0}
 #dialog[data-panel=town] #dialog-body{font:700 22px/1.36 WildfireHand,serif}
-.town-street{width:100%;height:150px;object-fit:cover;object-position:50% 77%;display:block;margin-bottom:12px}
+/* The town is a map, not a photograph in a frame: one drawing, pins on the
+   buildings that actually belong to a neighbour, no box inside the box. */
+#dialog[data-panel=town] .town-map{position:relative;margin:0 -11px 6px;border:0}
+#dialog[data-panel=town] .town-map-art{display:block;width:100%;height:auto;border:0;mix-blend-mode:multiply;filter:contrast(1.12) saturate(1.1) brightness(1.02)}
+#dialog[data-panel=town] .town-map figcaption{margin:6px 0 10px;font-size:15px;color:#8a6234;letter-spacing:.5px}
+#dialog[data-panel=town] .town-pin{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:#4a3a24;font-family:WildfireHand,Georgia,serif;font-weight:700;font-size:16px;letter-spacing:1.4px;text-transform:uppercase;line-height:1;padding:5px 7px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 0 #f4e6c8}
+#dialog[data-panel=town] .town-pin:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#7a3f1f;vertical-align:1px}
+#dialog[data-panel=town] .town-pin:hover{color:#8c3d18;text-decoration:underline;text-underline-offset:3px}
+#dialog[data-panel=town] .town-pin[aria-pressed=true]{color:#8c3d18;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){#dialog[data-panel=town] .town-pin{font-size:15px;padding:7px 13px}}
 .town-layout{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:12px}
 .town-layout nav{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .town-layout .small-button,#dialog[data-panel=town] .tabs button{padding:10px 12%;line-height:1.25;white-space:normal;font-size:20px}
@@ -93,7 +102,7 @@
    so the plate reports real loading while the house appears to light up. */
 #loading .loading-track{--w:340px;position:relative;margin-top:22px;height:34px;width:var(--w);border-bottom:1px solid #c9a86a33}
 #loading .loading-track i{position:absolute;left:0;top:0;bottom:0;overflow:hidden;width:0;transition:width .5s ease-out;
- background-image:url('/assets/v3/arrival/night.png');background-repeat:no-repeat;background-size:724px auto;background-position:-298px -131px;
+ background-image:url('/assets/v3/arrival/opening.png');background-repeat:no-repeat;background-size:724px auto;background-position:-298px -131px;
  filter:saturate(1.18) contrast(1.06) brightness(1.1);animation:loading-flicker 3.4s ease-in-out infinite}
 #loading .loading-count{position:static;margin:9px 0 0;font-size:18px;letter-spacing:.4px;color:#d8b88a;text-align:left}
 #loading #startup-retry{position:static;margin:22px 0 0;left:auto;top:auto;width:auto;padding:12px 26px;color:#ffe6b4;text-decoration:underline;background:transparent;border:0;font-size:22px}

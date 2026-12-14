@@ -469,7 +469,7 @@ document.addEventListener('click',async event=>{
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
  const [action,arg,arg2]=el.dataset.action.split(':');
  if(action==='town-focus'){
-  townFocus=el.dataset.focus;townMessage='';renderPanel();
+  townFocus=el.dataset.focus;townMessage='';if(el.dataset.focus.startsWith('local:'))townSection='neighbors';renderPanel();
  }else if(action==='town-tab'){
   townSection=el.dataset.townTab;townFocus='';townMessage='';renderPanel();
  }else if(action==='town-choice'){
@@ -726,8 +726,15 @@ function townPage(){
  };
  const places=cards.map(c=>`<button class="small-button" data-action="town-focus" data-focus="${esc(c.id)}" aria-pressed="${c===current}">${esc(shortTitle(c))}</button>`).join('');
  const detail=current?`<h3>${esc(current.title)}</h3><p>${esc(current.text)}</p>${current.choices.map(c=>`<button class="small-button" data-action="town-choice" data-town-id="${esc(current.id)}" data-choice="${esc(c.id)}" ${c.disabled?'disabled':''}>${esc(c.label)}</button>${c.disabled&&c.reason?`<p>${esc(c.reason)}</p>`:''}`).join('')}`:'';
- // The same painted street in the season the calendar is actually in.
- const banner=img('arrival',{Winter:'street-winter',Spring:'street-spring',Summer:'street-summer'}[state.season]||'street','town-street','Maplewood Main Street in '+state.season.toLowerCase());
+ // A village map instead of a picture in a box: the four neighbours are places
+ // you can actually point at, and the season is written under the drawing.
+ const localCard=id=>all.find(c=>c.id.startsWith('local:'+id+':'));
+ const pins=[['arthur','Arthur Bell',25,55],['june','June Alder',77,28],['theo','Theo Chen',66,42],['nora','Nora Das',52,62]]
+  .map(([id,label,x,y])=>{const card=localCard(id);
+   if(!card)return '';
+   return `<button class="town-pin" data-action="town-focus" data-focus="${esc(card.id)}" style="left:${x}%;top:${y}%" aria-pressed="${townSection==='neighbors'&&card===current}">${esc(label)}</button>`;
+  }).join('');
+ const banner=`<figure class="town-map">${img('arrival','town-map','town-map-art','A map of Maplewood')}${pins}<figcaption>Maplewood · ${esc(state.season)} · ${esc(state.weather)}</figcaption></figure>`;
  if(townSection==='calendar'){
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const today=calendar.today?festivalCard(calendar.today):`<article class="festival-card"><p class="muted">No gathering falls today. The town keeps six in the year, and none of them are on a clock.</p></article>`;
