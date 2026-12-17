@@ -1,6 +1,6 @@
 # Hotel recipe register
 
-44 original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility. Four bonfire supper burgers unlock after the bonfire gathering; their suppliers provide raw ingredients and bread is baked separately.
+50 original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility. Ten Bonfire dishes unlock after the bonfire gathering; their suppliers provide raw ingredients and bread is baked separately.
 
 ## Prepared dishes
 
@@ -14,6 +14,12 @@
 | Mountain stew | main / range | 2 × Potatoes; 1 × Alpine thyme; 1 × Yellow onions; 1 × Carrots | 4 | 45 |
 | Woodland supper | main / range | 1 × Forest mushrooms; 1 × Potatoes; 1 × Garden herbs; 1 × Yellow onions; 1 × Unsalted butter | 3 | 35 |
 | Wild berry tea | hot-drink / kettle | 1 × Wild berries; 1 × Garden herbs | 2 | 12 |
+| Slow onion tart | baking / oven | 3 × Yellow onions; 2 × Bread flour; 1 × Unsalted butter; 1 × Farm eggs; 1 × Fresh milk | 4 | 55 |
+| Herb potato cakes | light-meal / griddle | 3 × Potatoes; 1 × Bread flour; 1 × Farm eggs; 1 × Garden herbs; 1 × Cooking oil | 3 | 30 |
+| Cider-baked apples | dessert / oven | 2 × Orchard apple; 1 × Apple cider; 1 × Granulated sugar; 1 × Unsalted butter | 2 | 35 |
+| Golden cheddar toast | light-meal / griddle | 2 × Warm bread; 1 × Cheddar; 1 × Unsalted butter; 1 × Yellow onions | 2 | 15 |
+| Apple hand pie | baking / oven | 2 × Orchard apple; 2 × Bread flour; 1 × Unsalted butter; 1 × Granulated sugar | 4 | 45 |
+| Herb and cheese scone | baking / oven | 2 × Bread flour; 1 × Unsalted butter; 1 × Fresh milk; 1 × Baking powder; 1 × Cheddar; 1 × Garden herbs | 6 | 30 |
 | Cheddar and bean burger | main / griddle | 2 × Warm bread; 1 × White beans; 1 × Cheddar; 1 × Yellow onions; 1 × Cooking oil | 2 | 25 |
 | Crisp fish burger | main / griddle | 2 × Warm bread; 2 × White fish fillets; 1 × Bread flour; 1 × Cooking oil; 1 × Garden herbs | 2 | 22 |
 | Garden bean burger | main / griddle | 3 × Warm bread; 2 × White beans; 1 × Carrots; 1 × Yellow onions; 1 × Cooking oil | 3 | 30 |
@@ -108,6 +114,48 @@ Ben · The Forgotten Railway.
 
 1. Warm the berries in water.
 2. Steep the herbs, strain the infusion and pour two cups.
+
+### Slow onion tart
+
+Maplewood bonfire baking.
+
+1. Make a butter pastry case and cook sliced onions slowly until soft.
+2. Fill with onions, beaten egg and milk; bake until set and cut four wedges.
+
+### Herb potato cakes
+
+Maplewood bonfire supper.
+
+1. Boil and mash the potatoes, then fold in egg, flour and chopped herbs.
+2. Shape three cakes and brown both sides in a lightly oiled pan.
+
+### Cider-baked apples
+
+Maplewood bonfire baking.
+
+1. Core two apples and place a little butter and sugar in each hollow.
+2. Set in a dish with cider and bake, spooning the warm juices over before serving.
+
+### Golden cheddar toast
+
+Maplewood bonfire supper.
+
+1. Soften thinly sliced onion in butter and toast two prepared bread portions.
+2. Pile onion and grated cheddar onto the toast and heat until the cheese melts.
+
+### Apple hand pie
+
+Maplewood bonfire baking.
+
+1. Rub cold butter into flour, add a little water and rest the pastry.
+2. Fill four pastry rounds with chopped apple and sugar; fold, seal and bake until golden.
+
+### Herb and cheese scone
+
+Maplewood bonfire baking.
+
+1. Rub butter into flour and baking powder, then fold in grated cheddar and chopped herbs.
+2. Add milk just until the dough holds; cut six scones and bake until risen and golden.
 
 ### Cheddar and bean burger
 

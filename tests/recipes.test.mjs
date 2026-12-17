@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {access} from 'node:fs/promises';
 import * as engine from '../src/engine.mjs';
-import {recipes,itemDefs,stock,kitchenStaples,bonfireRecipes} from '../src/content.mjs';
+import {recipes,itemDefs,stock,kitchenStaples,bonfireRecipes,furnitureDefs} from '../src/content.mjs';
 import {literaryRegions} from '../src/literary-world.mjs';
-import {inventoryPath,artFiles} from '../src/art.mjs';
+import {inventoryPath,artFiles,assetPath} from '../src/art.mjs';
 
-test('All forty-four authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
- assert.equal(recipes.length,44);assert.equal(new Set(recipes.map(r=>r.id)).size,44);
+test('All fifty authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
+ assert.equal(recipes.length,50);assert.equal(new Set(recipes.map(r=>r.id)).size,50);
  const categories=new Set(),yields=new Set(),times=new Set();
  for(const recipe of recipes){
   assert.ok(itemDefs[recipe.id],recipe.id);assert.ok(recipe.category&&recipe.station);
@@ -22,8 +22,8 @@ test('All forty-four authored recipes remain obtainable items with real ingredie
 });
 
 test('Bonfire burgers require their real unlock, suppliers, prepared bread and paid guest service',()=>{
- assert.deepEqual(bonfireRecipes.map(r=>r.id),['cheeseburger','fishburger','beanburger','mushroomburger']);
- for(const recipe of bonfireRecipes){
+ assert.deepEqual(bonfireRecipes.filter(r=>r.id.endsWith('burger')).map(r=>r.id),['cheeseburger','fishburger','beanburger','mushroomburger']);
+ for(const recipe of bonfireRecipes.filter(r=>r.id.endsWith('burger'))){
   const s=engine.newGame();s.place='kitchen';s.minutes=420;s.money=1000;
   for(const [id,n]of Object.entries(recipe.ingredients))s.inventory[id]=n;
   const locked=engine.clone(s);assert.equal(engine.cook(s,recipe.id).ok,false);assert.deepEqual(s,locked);
@@ -43,8 +43,44 @@ test('Bonfire burgers require their real unlock, suppliers, prepared bread and p
  }
 });
 
-test('Each bonfire burger has its own registered, generated raster',async()=>{
+test('Bonfire baking spends actual ingredients, stays locked until the gathering, and keepsakes survive saving',()=>{
+ for(const id of ['appleparcel','herbscone','oniontart','potatocakes','ciderapples','cheesetoast']){
+  const recipe=bonfireRecipes.find(r=>r.id===id),s=engine.newGame();s.place='kitchen';s.minutes=420;
+  for(const [item,n]of Object.entries(recipe.ingredients))s.inventory[item]=n;
+  const locked=engine.clone(s);assert.equal(engine.cook(s,id).ok,false);assert.deepEqual(s,locked);
+  s.flags.bonfire=true;assert.ok(engine.cook(s,id).ok);assert.equal(s.inventory[id],recipe.portions);
+  for(const item of Object.keys(recipe.ingredients))assert.equal(s.inventory[item]||0,0);
+  s.place='lobby';assert.ok(engine.checkIn(s,'elias',0).ok);const funds=s.money;assert.ok(engine.serve(s,id).ok);assert.equal(s.money,funds+recipe.price);
+  engine.addItem(s,'orchardtag');engine.addItem(s,'tapereel');const saved=engine.decodeSave(engine.encodeSave(s));
+  assert.equal(saved.inventory[id],recipe.portions-1);assert.equal(saved.inventory.orchardtag,1);assert.equal(saved.inventory.tapereel,1);
+ }
+});
+
+test('Each bonfire recipe has its own registered, generated raster',async()=>{
  for(const recipe of bonfireRecipes){const expected='assets/v3/icons/'+recipe.id+'.png';assert.equal(inventoryPath(recipe.id,itemDefs[recipe.id].icon),'/'+expected);assert.ok(artFiles.has(expected));await access(new URL('../'+expected,import.meta.url));}
+});
+
+test('Bonfire furniture charges real money, places, contributes room comfort, saves and returns to storage',()=>{
+ for(const id of ['readingchaise','emberlantern','quiltbench','recordcabinet']){
+  const s=engine.newGame(),d=furnitureDefs[id];s.money=1000;
+  const locked=engine.clone(s);assert.equal(engine.buyFurniture(s,id).ok,false);assert.deepEqual(s,locked);
+  s.flags.bonfire=true;const funds=s.money;assert.ok(engine.buyFurniture(s,id).ok);assert.equal(s.money,funds-d.price);assert.equal(s.furnitureStock[id],1);
+  s.place='room0';const before=engine.roomProperties(s,0);let point;
+  for(let y=7;y<17&&!point;y+=.5)for(let x=7;x<28;x+=.5)if(engine.canPlace(s,s.place,id,x,y).ok){point={x,y};break;}
+  assert.ok(point,id+' has a legal placement in the actual bedroom');assert.ok(engine.placeFurniture(s,id,point.x,point.y).ok);
+  assert.equal(s.furnitureStock[id],0);const object=s.layouts.room0.find(o=>o.type===id);assert.ok(object);
+  const after=engine.roomProperties(s,0);assert.equal(after.comfort,before.comfort+(d.comfort||0));assert.equal(after.warmth,before.warmth+(d.warmth||0));
+  const loaded=engine.decodeSave(engine.encodeSave(s));assert.deepEqual(loaded.layouts.room0.find(o=>o.id===object.id),object);
+  assert.ok(engine.storeFurniture(loaded,object.id).ok);assert.equal(loaded.furnitureStock[id],1);assert.ok(!loaded.layouts.room0.some(o=>o.id===object.id));
+  const poor=engine.newGame();poor.flags.bonfire=true;poor.money=d.price-1;const unchanged=engine.clone(poor);assert.equal(engine.buyFurniture(poor,id).ok,false);assert.deepEqual(poor,unchanged);
+ }
+});
+
+test('Bonfire furniture uses registered original raster files with adult-scale dimensions',async()=>{
+ for(const id of ['readingchaise','emberlantern','quiltbench','recordcabinet']){
+  const d=furnitureDefs[id],path='assets/v3/bonfire-furniture/'+id+'.png';assert.equal(assetPath(d.group,d.sprite),'/'+path);assert.ok(artFiles.has(path));await access(new URL('../'+path,import.meta.url));
+  assert.ok(d.h>=1&&d.h<=2.5&&d.w<=3.5&&d.depth>0&&d.depth<d.h,id+' has calibrated dimensions and a shallow footprint');
+ }
 });
 
 test('Hot drinks and the formerly broken representative dishes use their actual food components',()=>{

@@ -64773,5 +64773,505 @@
       1170,
       1178
     ]
+  },
+  {
+    "path": "assets/v3/arrival/orchard.png",
+    "source": "art-source/v3/fire-orchard.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-orchard",
+    "extractionVersion": 3,
+    "sourceSha256": "9c37f7553d0079328abdfebaa92a8c67acda321e09c6e903f621ef9c03367962",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/radiohill.png",
+    "source": "art-source/v3/fire-radiohill.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-radiohill",
+    "extractionVersion": 3,
+    "sourceSha256": "2bc67c2d3a3cd92292d95853f92df460ac542d9902f238a44da4c9d24f55a50f",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/icons/appleparcel.png",
+    "source": "art-source/v3/fire-appleparcel.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      547,
+      471
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-appleparcel",
+    "extractionVersion": 3,
+    "sourceSha256": "789293e98a8c385384cbfffbb6ab0d1de6f2c281d6f256d445b9b22be1dc969b",
+    "sourceRect": [
+      39,
+      85,
+      586,
+      556
+    ]
+  },
+  {
+    "path": "assets/v3/icons/herbscone.png",
+    "source": "art-source/v3/fire-appleparcel.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      557,
+      480
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-appleparcel",
+    "extractionVersion": 3,
+    "sourceSha256": "789293e98a8c385384cbfffbb6ab0d1de6f2c281d6f256d445b9b22be1dc969b",
+    "sourceRect": [
+      655,
+      83,
+      1212,
+      563
+    ]
+  },
+  {
+    "path": "assets/v3/icons/orchardtag.png",
+    "source": "art-source/v3/fire-appleparcel.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      577,
+      527
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-appleparcel",
+    "extractionVersion": 3,
+    "sourceSha256": "789293e98a8c385384cbfffbb6ab0d1de6f2c281d6f256d445b9b22be1dc969b",
+    "sourceRect": [
+      53,
+      652,
+      630,
+      1179
+    ]
+  },
+  {
+    "path": "assets/v3/icons/tapereel.png",
+    "source": "art-source/v3/fire-appleparcel.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      583,
+      575
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-appleparcel",
+    "extractionVersion": 3,
+    "sourceSha256": "789293e98a8c385384cbfffbb6ab0d1de6f2c281d6f256d445b9b22be1dc969b",
+    "sourceRect": [
+      630,
+      643,
+      1213,
+      1218
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/clipboard.png",
+    "source": "art-source/v3/fire-clipboard.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1394,
+      1112
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-clipboard",
+    "extractionVersion": 3,
+    "sourceSha256": "60dd36363aad84f8c0d416a8bba363aa3d3f91d58c2f25501f21d9266a1d7506",
+    "sourceRect": [
+      5,
+      2,
+      1399,
+      1114
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/daybook.png",
+    "source": "art-source/v3/fire-daybook.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1377,
+      1084
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "fire-daybook",
+    "extractionVersion": 3,
+    "sourceSha256": "d566272a3ba0ca44bf18d9c395bb107a09203b0d9117cfe78b2a1b95d2e88482",
+    "sourceRect": [
+      11,
+      19,
+      1388,
+      1103
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-life.png",
+    "source": "art-source/v3/plate-life.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-life",
+    "extractionVersion": 3,
+    "sourceSha256": "ada91a3f2749191d9b0d4634b02a6f4ea9bb4718de67b610cdcd29518ff5ef0d",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-stoner.png",
+    "source": "art-source/v3/plate-stoner.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-stoner",
+    "extractionVersion": 3,
+    "sourceSha256": "06a3e1cfbeb11601c29a8e6a02e37879d131c5ae04fff199dbffaa6a9f8fb5e0",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-mountain.png",
+    "source": "art-source/v3/plate-mountain.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-mountain",
+    "extractionVersion": 3,
+    "sourceSha256": "bc9447e2a86b93cc715041d46513da05179f7ced0c08794dda0b71b2a43b4e0e",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-androids.png",
+    "source": "art-source/v3/plate-androids.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1585,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-androids",
+    "extractionVersion": 3,
+    "sourceSha256": "8cb1bbc754c0f17c10133a0e9077f6002192a1094f6cf24107021e15a593b6bd",
+    "sourceRect": [
+      0,
+      0,
+      1585,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-catch22.png",
+    "source": "art-source/v3/plate-catch22.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-catch22",
+    "extractionVersion": 3,
+    "sourceSha256": "f738d1d48206bd72dceb62e17d056cfc67f3731c38b33550e01062297f857e29",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-island.png",
+    "source": "art-source/v3/plate-island.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-island",
+    "extractionVersion": 3,
+    "sourceSha256": "f7c15256ec8bb3766cd3f9f9fbb0f20bec51c0ce83f0cd50cee4ef9c71b81dce",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-railway.png",
+    "source": "art-source/v3/plate-railway.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1585,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-railway",
+    "extractionVersion": 3,
+    "sourceSha256": "f36484ce10ff1b1de5c4d6fb101e5c7305ea9450cdcad636bd9156cfc987a9ed",
+    "sourceRect": [
+      0,
+      0,
+      1585,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-venice.png",
+    "source": "art-source/v3/plate-venice.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-venice",
+    "extractionVersion": 3,
+    "sourceSha256": "ba94a27d52b5a5dc676da141db1d4d3eff16c51b0f53b5adb5044c9052274b5c",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/plate-maine.png",
+    "source": "art-source/v3/plate-maine.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1585,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-maine",
+    "extractionVersion": 3,
+    "sourceSha256": "3df748ba0fb8cd748519e24b4a86ab246762c35e7cf85bd7e6ffa50547c44cd8",
+    "sourceRect": [
+      0,
+      0,
+      1585,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/icons/oniontart.png",
+    "source": "art-source/v3/plate-extra0.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      585,
+      454
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra0",
+    "extractionVersion": 3,
+    "sourceSha256": "4a7d912106f9c24e12e4cc18ef21e0b31eee5a68f71bd3f41e679501f58c8075",
+    "sourceRect": [
+      42,
+      118,
+      627,
+      572
+    ]
+  },
+  {
+    "path": "assets/v3/icons/potatocakes.png",
+    "source": "art-source/v3/plate-extra0.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      575,
+      495
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra0",
+    "extractionVersion": 3,
+    "sourceSha256": "4a7d912106f9c24e12e4cc18ef21e0b31eee5a68f71bd3f41e679501f58c8075",
+    "sourceRect": [
+      627,
+      101,
+      1202,
+      596
+    ]
+  },
+  {
+    "path": "assets/v3/icons/ciderapples.png",
+    "source": "art-source/v3/plate-extra0.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      584,
+      405
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra0",
+    "extractionVersion": 3,
+    "sourceSha256": "4a7d912106f9c24e12e4cc18ef21e0b31eee5a68f71bd3f41e679501f58c8075",
+    "sourceRect": [
+      24,
+      745,
+      608,
+      1150
+    ]
+  },
+  {
+    "path": "assets/v3/icons/cheesetoast.png",
+    "source": "art-source/v3/plate-extra0.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      579,
+      443
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra0",
+    "extractionVersion": 3,
+    "sourceSha256": "4a7d912106f9c24e12e4cc18ef21e0b31eee5a68f71bd3f41e679501f58c8075",
+    "sourceRect": [
+      640,
+      723,
+      1219,
+      1166
+    ]
+  },
+  {
+    "path": "assets/v3/bonfire-furniture/readingchaise.png",
+    "source": "art-source/v3/plate-extra1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      588,
+      418
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra1",
+    "extractionVersion": 3,
+    "sourceSha256": "78314cfa853b29bbba4f867c9ba7d649e3b68acdb366b9e20af4e8f515cb44cf",
+    "sourceRect": [
+      19,
+      142,
+      607,
+      560
+    ]
+  },
+  {
+    "path": "assets/v3/bonfire-furniture/emberlantern.png",
+    "source": "art-source/v3/plate-extra1.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      148,
+      580
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra1",
+    "extractionVersion": 3,
+    "sourceSha256": "78314cfa853b29bbba4f867c9ba7d649e3b68acdb366b9e20af4e8f515cb44cf",
+    "sourceRect": [
+      873,
+      25,
+      1021,
+      605
+    ]
+  },
+  {
+    "path": "assets/v3/bonfire-furniture/quiltbench.png",
+    "source": "art-source/v3/plate-extra1.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      583,
+      446
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra1",
+    "extractionVersion": 3,
+    "sourceSha256": "78314cfa853b29bbba4f867c9ba7d649e3b68acdb366b9e20af4e8f515cb44cf",
+    "sourceRect": [
+      24,
+      745,
+      607,
+      1191
+    ]
+  },
+  {
+    "path": "assets/v3/bonfire-furniture/recordcabinet.png",
+    "source": "art-source/v3/plate-extra1.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      538,
+      435
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "plate-extra1",
+    "extractionVersion": 3,
+    "sourceSha256": "78314cfa853b29bbba4f867c9ba7d649e3b68acdb366b9e20af4e8f515cb44cf",
+    "sourceRect": [
+      674,
+      739,
+      1212,
+      1174
+    ]
   }
 ]

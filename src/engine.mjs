@@ -18,6 +18,7 @@ export function visitTown(s,id,choice){
  }
  return result;
 }
+import {validateOutings} from './bonfire-outings.mjs';
 import {validateFire} from './bonfire.mjs';
 export const SAVE_VERSION=1;
 export const clone=value=>structuredClone(value);
@@ -494,7 +495,7 @@ export function validateSave(value){
  validateLiteraryState(s.literary);
  s.season=seasonFor(s.day);
  validateTown(s);
- validateFire(s);
+ validateFire(s);validateOutings(s);
  s.festivals=validateFestivalRecord(s.festivals,s.day);
  if(!s.garden||typeof s.garden!=='object'||Array.isArray(s.garden))s.garden={};
  for(const [bedId,bed] of Object.entries(s.garden)){

@@ -18,11 +18,49 @@ The next morning, follow the letter to the front desk, garden, kitchen or dining
 
 After all seven visits, take **The Eighth Chair** in the garden. Decide what belongs in a public reading and what stays in the private house book. Come back a day later for the final letter.
 
-[One return visit](documentation/screenshots/bonfire-visit.png)
+### Two journeys from the register
+
+At the front desk or in the garden, open **Bonfire** and choose **Orchard** or **Radio Hill**. Select the title of the scene to read the opening note. Explore three details in any order, then decide what to take back to the hotel. These are illustrated point-and-click scenes.
+
+| A Courtyard in the Rain | The Hill That Kept the Evening |
+|---|---|
+| ![Brass labels on a guava tree after rain](documentation/screenshots/bonfire-solitude.png) | ![A reel-to-reel recorder on a hill at dusk](documentation/screenshots/bonfire-odyssey.png) |
+| In a courtyard inspired by *One Hundred Years of Solitude*, the grandchildren can divide the orchard. How do they divide the shade? | In a story inspired by *2001: A Space Odyssey*, Nell has a blank minute of tape. What deserves to be recorded? |
 
 Seven original stories draw on Arthur C. Clarke’s *2001: A Space Odyssey*, Ted Chiang’s *Story of Your Life*, John Williams’s *Stoner*, Thomas Mann’s *The Magic Mountain*, Philip K. Dick’s *Do Androids Dream of Electric Sheep?*, Gabriel García Márquez’s *One Hundred Years of Solitude* and Joseph Heller’s *Catch-22*. The Williams and Mann stories revisit books already on the hotel shelves with new dilemmas about teaching and convalescence.
 
-[Browse the stories](documentation/screenshots/bonfire-stories.png) · [See the four burgers in the cookbook](documentation/screenshots/bonfire-kitchen.png)
+| By the fire | A return visit |
+|---|---|
+| ![The seven stories in the keeper’s daybook](documentation/screenshots/bonfire-stories.png) | ![Nell returns with the last reel of tape](documentation/screenshots/bonfire-clipboard.png) |
+
+The [kitchen](documentation/screenshots/bonfire-kitchen.png) adds apple hand pies, herb and cheese scones, onion tart, potato cakes, baked apples, cheese toast and four burgers. Furnish a reading corner with the orchard chaise, brass lantern, quilt bench and walnut recording cabinet. On the desk, switch between the green linen daybook and the brass clipboard to read the same [entry](documentation/screenshots/bonfire-visit.png).
+
+## Illustrated journeys
+
+Select **Scenes** in the lobby or garden for the four base journeys. With Bonfire active, choose **Bonfire → All illustrated journeys** for [all eleven](documentation/screenshots/illustrated-journeys.png). Each scene has three observations and two endings. Select its title to open the introductory note, then use the actions along the bottom. The register remembers your choice.
+
+| *To the Lighthouse* | *Train Dreams* |
+|---|---|
+| ![A boat in lavender morning light](documentation/screenshots/plate-island.png) | ![The last lantern at the forest crossing](documentation/screenshots/plate-railway.png) |
+| **Death in Venice** | **The Hotel New Hampshire** |
+| ![The gondola and the shuttered window](documentation/screenshots/plate-venice.png) | ![A rocking chair above the Maine coast](documentation/screenshots/plate-maine.png) |
+
+[Walk the Venetian quay](documentation/screenshots/venice-quay.png) and open **Scenes** to look more closely at the mooring post.
+
+<details>
+<summary>Five more Bonfire scenes</summary>
+
+| *Story of Your Life* | *Stoner* |
+|---|---|
+| ![An unanswered letter on a rainy morning](documentation/screenshots/plate-life.png) | ![An evening classroom after the students have gone](documentation/screenshots/plate-stoner.png) |
+| **The Magic Mountain** | **Do Androids Dream of Electric Sheep?** |
+| ![The sanatorium terrace](documentation/screenshots/plate-mountain.png) | ![A mechanical sheep in the repair shop](documentation/screenshots/plate-androids.png) |
+
+**Catch-22**
+
+![An airfield office full of forms](documentation/screenshots/plate-catch22.png)
+
+</details>
 
 ## Play it
 
@@ -49,9 +87,9 @@ then open http://localhost:8080/ . Opening `index.html` straight from disk will 
 |---|---|
 | ![A working kitchen with a wooden preparation bench](documentation/screenshots/release-kitchen.png) | ![The town as a plat map, with the four neighbours lettered on their own buildings](documentation/screenshots/release-town.png) |
 
-| A gathering on its own day | The lobby |
+| The garden in winter | The Maine coast |
 |---|---|
-| ![The same garden in December, the beds bare under snow](documentation/screenshots/garden-winter.png) | ![The hotel lobby with the hearth, the reading corner and Bram asleep](documentation/screenshots/release-lobby.png) |
+| ![The same garden in December, the beds bare under snow](documentation/screenshots/garden-winter.png) | ![A shingled house on the sand beside a pine grove](documentation/screenshots/maine.png) |
 
 ## Not in this build
 
@@ -119,6 +157,17 @@ Actual gameplay captures at 1600 × 1000, taken from development saves. Furnitur
 |---|---|
 | ![A working kitchen with a wooden preparation bench](documentation/screenshots/kitchen.png) | ![An island house at the water’s edge](documentation/screenshots/island.png) |
 | An ordinary workday, with room for a second pair of hands. | Virginia Woolf’s *To the Lighthouse* inspired a question here. Who gets to say what an afternoon meant to everyone else? |
+
+| Cannery Harbor | The Alpine Sanatorium |
+|---|---|
+| ![The fishing shed at the edge of the bay](documentation/screenshots/harbor.png) | ![A snowbound lodge in the world of The Magic Mountain](documentation/screenshots/sanatorium.png) |
+
+<details>
+<summary>The Central European city</summary>
+
+![An autumn courtyard among the trees](documentation/screenshots/prague.png)
+
+</details>
 
 <details>
 <summary>The forgotten railway</summary>
@@ -237,9 +286,9 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 ## Implemented scope
 
 - Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
-- 40 base recipes and four optional Bonfire burgers, 66 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
+- 40 base recipes and ten optional Bonfire dishes, 75 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
-- 2,137 registered raster files, including 1,881 current crop-only AI assets and 256 retained legacy files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
+- 2,210 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
 - Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 

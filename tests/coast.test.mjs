@@ -59,3 +59,26 @@ test('Directional paths and footprints do not extend into the curved tide',()=>{
   for(let y=patch.y-halfH;y<=patch.y+halfH;y+=1)assert.ok((patch.x+halfW)/50<shoreX(y/50),region.id+'/'+patch.id+' stays completely inland');
  }
 });
+
+test('Canal scenery stays on the quay for fresh and restored games',()=>{
+ const state=newGame();
+ state.place='venice';
+ state.player={x:27.5,y:15,direction:'west'};
+ const loaded=decodeSave(encodeSave(state));
+ assert.ok(canStand('venice',loaded.layouts,loaded.player.x,loaded.player.y));
+ assert.ok(!loaded.layouts.venice.some(obj=>obj.scenery));
+ for(const season of ['Spring','Summer','Autumn','Winter']){
+  const trees=scenery(loaded.place,season);
+  assert.ok(trees.length>0);
+  for(const tree of trees)assert.ok(tree.x+objectDef(tree.type).w<=27,tree.id+' crosses the canal');
+ }
+});
+
+test('No shoreline, river or pond has a tree rooted in water',()=>{
+ for(const place of Object.keys(baseLayouts))for(const season of ['Spring','Summer','Autumn','Winter']){
+  for(const tree of scenery(place,season)){
+   const x=tree.x+objectDef(tree.type).w/2;
+   assert.notEqual(tileAt(place,Math.floor(x),Math.floor(tree.y)),'water',place+'/'+tree.id);
+  }
+ }
+});

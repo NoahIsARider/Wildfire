@@ -68,7 +68,9 @@ function renderTime(){
 function renderHUD(){
  const gathering=engine.practiceActivityStatus(state),gatherLabel=gathering?`Gathering · until ${Math.floor(gathering.endMinute/60)%12||12}:${String(Math.floor(gathering.endMinute%60)).padStart(2,'0')}`:'House gatherings';
  const townButton=$('[data-action="open:town"]');
- $('[data-action="open:bonfire"]').hidden=!state.flags.bonfire;
+ const localPlate=outings[state.place]?.base;
+ $('[data-action="open:plates"]').hidden=!(localPlate||(!state.flags.bonfire&&['garden','lobby'].includes(state.place)));
+ $('[data-action="open:bonfire"]').hidden=!state.flags.bonfire||!!localPlate;
  townButton.hidden=!['lobby','garden'].includes(state.place);
  townButton.textContent='Town · '+state.season;
  renderedGathering=gathering?.id||'';
@@ -255,7 +257,16 @@ function roomCard(r,assign=false){
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
- if(panel==='bonfire'){
+ if(panel==='plates'){
+  heading('Illustrated journeys','THE HOTEL REGISTER','Follow three details. Leave a decision in the register.');
+  html=Object.entries(outings).filter(([id,o])=>canVisit(id)).map(([id,o])=>{
+   const record=state.outings?.[id];
+   return '<article class="row"><img class="plate-thumb" src="'+plateArt(id)+'" alt=""><div class="row-main"><h3>'+esc(o.title)+'</h3><p>'+esc(plateBook(id))+'</p></div>'+btn(record?.choice!==undefined?'Revisit':record?'Resume':'Explore','excursion:'+id)+'</article>';
+  }).join('');
+ }else if(panel==='outing'||panel==='fieldnote'){
+  heading(outings[trip].title,'BONFIRE',plateBook(trip));
+  html=outingPage();
+ }else if(panel==='bonfire'){
   heading('Bonfire','BY THE GARDEN WALL',dateText());
   html=['lobby','garden','dining','kitchen'].includes(state.place)?firePage():'<p>Return to the front desk or the garden to join the fire.</p>';
  }else if(panel==='town'){
@@ -318,7 +329,7 @@ function renderPanel(){
   }
  }else if(panel==='catalog'){
   heading('Furniture with a little history','THE MAPLEWOOD WORKSHOP','A room is made by the things you choose to keep.');
-  html=`<div class="card-grid">${Object.entries(furnitureDefs).filter(([id,d])=>!d.unique&&!d.wall&&!['counter','fireplace'].includes(id)).map(([id,d])=>`<article class="card">${img(d.group,d.sprite,'card-art')}<h3>${d.name}</h3><p>${d.story}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · '+d.function:''}</p>${btn(d.unlock&&!state.flags[d.unlock]?'Discover at the railway':`Buy · $${d.price}`,`furniturebuy:${id}`,state.money<d.price||d.unlock&&!state.flags[d.unlock])}</article>`).join('')}</div>`;
+  html=`<div class="card-grid">${Object.entries(furnitureDefs).filter(([id,d])=>!d.unique&&!d.wall&&!['counter','fireplace'].includes(id)).map(([id,d])=>`<article class="card">${img(d.group,d.sprite,'card-art')}<h3>${d.name}</h3><p>${d.story}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · '+d.function:''}</p>${btn(d.unlock&&!state.flags[d.unlock]?(d.unlock==='bonfire'?'Join Bonfire':'Discover at the railway'):`Buy · $${d.price}`,`furniturebuy:${id}`,state.money<d.price||d.unlock&&!state.flags[d.unlock])}</article>`).join('')}</div>`;
  }else if(panel==='people'){
   heading('Lives beyond the hotel','PEOPLE & MEMORIES','Knowing someone takes more than knowing their name.');
   html=`<div class="card-grid">${characters.map(c=>`<article class="card">${portrait(c,'card-art')}<h3>${c.name}</h3><p>${c.role}<br>${(state.relationships[c.id]||0)>0?'You have shared a little time.':'There is still a story to discover.'}</p>${btn('Their story',`personstory:${c.id}`)}</article>`).join('')}</div>`;
@@ -389,6 +400,10 @@ function renderPanel(){
   html=`<div class="game-settings"><label class="setting-line"><span>Sound</span><input id="sound-setting" type="checkbox" ${state.settings.sound?'checked':''}></label><label class="setting-line"><span>Volume</span><input id="volume-setting" type="range" min="0" max="1" step=".05" value="${state.settings.volume}" aria-label="Sound volume"></label><label class="setting-line"><span>Ambient motion</span><input id="motion-setting" type="checkbox" ${state.settings.motion?'checked':''}></label><div class="save-actions">${btn('Save','save')}${btn('Save a copy','export')}${btn('Load a save','import',false,true)}</div><div class="save-state" role="status">${esc(saveWarning||'Your story saves automatically.')}</div><div class="settings-extras">${btn('End the day','open:sleep')}${btn('Keeper’s guide','open:help',false,true)}${btn('New story','open:newgame',false,true)}</div><div class="actions settings-back">${btn('Keep playing','close')}</div></div>`;
  }else if(panel==='newgame'){
   heading('A different beginning','KEEP THE OLD KEY');html=`<p>Starting again replaces your current hotel. Save a copy if you’d like to keep it.</p><div class="actions">${btn('Save a copy','export')}${btn('Start a new hotel','newgame')}${btn('Keep this story','close',false,true)}</div>`;
+ }
+ if(['bonfire','fieldnote','recipes','help','settings'].includes(panel)){
+  const d=$('#dialog');
+  $('#dialog-header').insertAdjacentHTML('beforeend','<button class="pad-swap" data-action="paper">'+(d.dataset.pad==='board'?'Daybook':'Clipboard')+'</button>');
  }
  body.innerHTML=html;
  // Icons inside recipe rows use the same isolated image assets as the satchel.
@@ -498,14 +513,25 @@ document.addEventListener('click',async event=>{
   return;
  }
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='fire-go'){
+ if(action==='paper'){
+  const d=$('#dialog');d.dataset.pad=d.dataset.pad==='board'?'book':'board';
+  el.textContent=d.dataset.pad==='board'?'Daybook':'Clipboard';
+ }else if(action==='excursion'){
+  if(canVisit(arg)){trip=arg;show('outing');}
+ }else if(action==='field'){
+  note=arg;
+  if(arg!=='intro'&&arg!=='decision'&&outingAction(state,trip,'inspect',Number(arg)))engine.advance(state,5);
+  show('fieldnote');save();
+ }else if(action==='field-end'){
+  if(outingAction(state,trip,'choose',Number(arg))){engine.advance(state,15);rerender();}
+ }else if(action==='fire-go'){
    navigate(arg);show('bonfire');
  }else if(action==='fire-visit'||action==='fire-end'){
    const visit=action==='fire-visit';
    if(visit?holdVisit(state,fireBook,Number(arg),Number($('#visit-room')?.value)):finishFire(state,Number(arg))){
     engine.advance(state,visit?45:60);rerender();$('#dialog-body').scrollTop=0;
    }
- }else if(action==='fire-book'){fireBook=arg;renderPanel();$('#dialog-body').scrollTop=0;}
+ }else if(action==='fire-book'){fireBook=arg;show('bonfire');$('#dialog-body').scrollTop=0;}
  else if(action==='fire-read'||action==='fire-choose'){
   if(fireAction(state,fireBook,action.slice(5),Number(arg))){
    engine.advance(state,action==='fire-read'?5:15);rerender();$('#dialog-body').scrollTop=$('#dialog-body').scrollHeight;
@@ -746,10 +772,10 @@ async function preload(){
   await Promise.all([document.fonts.load('400 21px WildfireHand'),document.fonts.load('700 22px WildfireHand')]);await document.fonts.ready;
   // Keep unchanged raster bytes in session-local URLs. Hidden CSS backgrounds
   // otherwise revalidate when first shown, leaving a transient invisible menu.
-  const interfaceList=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>['ui-kit',id]),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>['ui-icons',id])];
+  const interfaceList=[['arrival','town-map'],['arrival','daybook'],['arrival','clipboard'],...['slot','paper','button','status','darkslot','event','notice'].map(id=>['ui-kit',id]),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>['ui-icons',id])];
   const groundList=manifest.filter(m=>/^assets\/v3\/ground-(v4|details-v4|shores-v4)\//.test(m.path)||m.path==='assets/v3/outdoors/arch.png'||m.path.startsWith('assets/v3/garden-season/'));
   const visibleIds=new Set(['keeper','bear',...director.snapshot().actors.map(a=>a.id)]);
-  const criticalList=[...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
+  const criticalList=[assetPath('arrival','daybook'),assetPath('arrival','clipboard'),...['slot','paper','button','status','darkslot','event','notice'].map(id=>assetPath('ui-kit',id)),...['checkbox-off','checkbox-on','range-track','range-thumb','close'].map(id=>assetPath('ui-icons',id)),...manifest.filter(m=>m.path.startsWith('assets/v3/actors/')&&visibleIds.has(m.path.split('/')[3])).map(m=>'/'+m.path)];
   loadTotal=interfaceList.length+groundList.length+criticalList.length;loadDone=0;paintLoad();
   await Promise.all(interfaceList.map(async([group,id])=>{
    try{
@@ -848,7 +874,7 @@ function firePage(){
   return back+(end?outcome(f.options[end.choice],end.day):
    '<p>'+esc(f.intro)+'</p>'+(state.place==='garden'?'<p>One hour by the fire</p>'+f.options.map((o,i)=>btn(esc(o.label),'fire-end:'+i)).join(' '):go('garden')));
  }
- if(!t)return '<p>Three traces, one decision, a letter tomorrow.<br>Host one return visit a day. Visits: '+tales.filter(b=>state.fire?.[b.id]?.visit).length+' / 7</p>'+
+ if(!t)return (['garden','lobby'].includes(state.place)?btn('One Hundred Years of Solitude · Orchard','excursion:solitude')+' '+btn('2001 · Radio Hill','excursion:odyssey')+' '+btn('All illustrated journeys','open:plates'):go('garden'))+'<p>Three traces, one decision, a letter tomorrow.<br>Host one return visit a day. Visits: '+tales.filter(b=>state.fire?.[b.id]?.visit).length+' / 7</p>'+
  (ready(state)?btn('The Eighth Chair','fire-book:end'):'')+tales.map(b=>{
  const r=state.fire?.[b.id];
  const label=r?.visit?(state.day>r.visit?'Afterword':'Tomorrow'):r?.day?(state.day>r.day?'Return visit':'Tomorrow'):r?'Resume':'Read';
@@ -883,4 +909,29 @@ function firePoster(on){
 
 function outcome(o,day){
  return '<h3>'+esc(o.label)+'</h3><p>'+esc(o.result)+'</p>'+(state.day>day?'<h3>Morning post</h3><p>'+esc(o.after??o.letter)+'</p>':'<p>Return tomorrow for the morning post.</p>');
+}
+import {outings,outingAction} from './bonfire-outings.mjs';
+let trip='solitude',note='intro';
+function canVisit(id){
+ const o=outings[id];
+ return o&&((o.base&&state.place===id)||((o.base||state.flags.bonfire)&&['lobby','garden'].includes(state.place)));
+}
+function plateArt(id){return assetPath('arrival',({solitude:'orchard',odyssey:'radiohill'})[id]||'plate-'+id);}
+function plateBook(id){return ({island:'To the Lighthouse',railway:'Train Dreams',maine:'The Hotel New Hampshire',venice:'Death in Venice'})[id]||tales.find(t=>t.id===id).book;}
+function outingPage(){
+ const o=outings[trip],r=state.outings?.[trip]??{seen:[]};
+ const done=r.choice!==undefined;
+ if(panel==='outing'){
+  const order=trip==='odyssey'?[2,0,1]:[0,1,2];
+  return '<img class="field-art" alt="'+esc(o.title)+'" src="'+plateArt(trip)+'">'+
+   '<div class="field-nav">'+btn('Scenes','open:plates')+btn(o.title,'field:intro')+btn('Close','close')+'</div>'+
+   '<div class="field-stops">'+order.map(i=>btn((r.seen.includes(i)?'✓ ':'')+esc(o.stops[i].label),'field:'+i)).join('')+'</div>'+
+   (r.seen.length===3?'<div class="field-end">'+btn(done?(o.item?'Keepsake':'Record'):'Decide','field:decision')+'</div>':'');
+ }
+ const stop=o.stops[Number(note)];
+ return '<p>'+esc(stop?stop.text:note==='intro'?o.intro:'The visit is coming to an end.')+'</p>'+
+  (done?'<article class="row">'+(o.item?icon(o.item):'')+'<div class="row-main"><h3>'+esc(o.item?itemDefs[o.item].name:o.choices[r.choice].label)+'</h3><p>'+esc(o.choices[r.choice].result)+'</p></div></article>':
+   r.seen.length===3?'<p>Choose a parting gesture · 15 min</p>'+o.choices.map((c,i)=>btn(esc(c.label),'field-end:'+i)).join(' '):
+   '<p>'+r.seen.length+' / 3 observations · 5 min each</p>')+
+  '<div>'+btn('Back to the scene','open:outing')+' '+btn('Scenes','open:plates')+'</div>';
 }

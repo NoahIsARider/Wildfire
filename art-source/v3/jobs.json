@@ -3459,5 +3459,254 @@
     "prompt": "Four separate hand inked burger icons in a two by two sheet",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "fire-orchard",
+    "names": [
+      "orchard"
+    ],
+    "group": "arrival",
+    "transparent": false,
+    "cols": 1,
+    "rows": 1,
+    "status": "generated",
+    "prompt": "Hand inked guava orchard after rain",
+    "source": "art-source/v3/fire-orchard.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "fire-radiohill",
+    "names": [
+      "radiohill"
+    ],
+    "group": "arrival",
+    "transparent": false,
+    "cols": 1,
+    "rows": 1,
+    "status": "generated",
+    "prompt": "Radio hill at dusk",
+    "source": "art-source/v3/fire-radiohill.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "fire-appleparcel",
+    "names": [
+      "appleparcel",
+      "herbscone",
+      "orchardtag",
+      "tapereel"
+    ],
+    "group": "icons",
+    "transparent": true,
+    "cols": 2,
+    "rows": 2,
+    "status": "generated",
+    "prompt": "Apple hand pie, herb cheese scone, brass orchard tag and tape reel",
+    "source": "art-source/v3/fire-appleparcel.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "fire-clipboard",
+    "names": [
+      "clipboard"
+    ],
+    "group": "arrival",
+    "transparent": true,
+    "cols": 1,
+    "rows": 1,
+    "status": "generated",
+    "prompt": "Brass clip on wooden hotel clipboard",
+    "source": "art-source/v3/fire-clipboard.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "fire-daybook",
+    "names": [
+      "daybook"
+    ],
+    "group": "arrival",
+    "transparent": true,
+    "cols": 1,
+    "rows": 1,
+    "status": "generated",
+    "prompt": "Green linen ring binder",
+    "source": "art-source/v3/fire-daybook.png",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-life",
+    "group": "arrival",
+    "names": [
+      "plate-life"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-life.png",
+    "prompt": "At a 1975 hotel writing desk. A single green pear by an open envelope left, a small wall calendar with tiny illegible grid center, a rain streaked window to a deciduous garden right, early morning silver light",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-stoner",
+    "group": "arrival",
+    "names": [
+      "plate-stoner"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-stoner.png",
+    "prompt": "Evening 1930s university classroom, large blank dusty blackboard left, worn open clothbound book on lectern center, warm brass green desk lamp right. Oak school desks, tall windows with amber maple leaves",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-mountain",
+    "group": "arrival",
+    "names": [
+      "plate-mountain"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-mountain.png",
+    "prompt": "Snowy alpine sanatorium veranda at noon with breathtaking blue mountain peaks. A folded red wool blanket left, old thermometer on timber pillar center, striped wooden reclining deck chair right",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-androids",
+    "group": "arrival",
+    "names": [
+      "plate-androids"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-androids.png",
+    "prompt": "Retro futuristic electric animal repair shop 1960s, cute mechanical metal woolly sheep on left, large vintage battery middle, workbench with hand tools right, mint walls, copper piping",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-catch22",
+    "group": "arrival",
+    "names": [
+      "plate-catch22"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-catch22.png",
+    "prompt": "Empty 1940s airfield paperwork office, large wooden rubber stamp on ink pad left, teetering stack of forms in middle, window with empty runway and distant windsock right, dusty Mediterranean light",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-island",
+    "group": "arrival",
+    "names": [
+      "plate-island"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-island.png",
+    "prompt": "Scottish island shore, little wooden rowing boat on shingle left, ivory seashell on flat rock center, white lighthouse on headland right across the bay. Hazy lavender dawn",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-railway",
+    "group": "arrival",
+    "names": [
+      "plate-railway"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-railway.png",
+    "prompt": "Remote Pacific Northwest evergreen forest railway crossing in amber afternoon, kerosene lantern hanging from post left, railway track receding in middle, broad old pine stump right",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-venice",
+    "group": "arrival",
+    "names": [
+      "plate-venice"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-venice.png",
+    "prompt": "A quiet Venetian canal amber afternoon, striped mooring post at left, black gondola middle, weathered ochre facade with green shuttered window on right, arched bridge in distance",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-maine",
+    "group": "arrival",
+    "names": [
+      "plate-maine"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/plate-maine.png",
+    "prompt": "Weathered cedar cottage porch on Maine coast, old wooden rocking chair on left, lobster trap center, Atlantic waves on rocks at right, late summer light",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-extra0",
+    "group": "icons",
+    "names": [
+      "oniontart",
+      "potatocakes",
+      "ciderapples",
+      "cheesetoast"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/plate-extra0.png",
+    "prompt": "Four isolated hand inked Bonfire objects in a two by two grid",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "plate-extra1",
+    "group": "bonfire-furniture",
+    "names": [
+      "readingchaise",
+      "emberlantern",
+      "quiltbench",
+      "recordcabinet"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/plate-extra1.png",
+    "prompt": "Four isolated hand inked Bonfire objects in a two by two grid",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

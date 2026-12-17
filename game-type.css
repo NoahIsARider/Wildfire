@@ -203,7 +203,7 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
  box-shadow:none!important;
 }
 #dialog[data-panel=town]{
- background:url('/assets/v3/arrival/town-map.png') center/cover no-repeat!important;
+ background:var(--art-arrival-town-map,url('/assets/v3/arrival/town-map.png')) center/cover no-repeat!important;
  border-radius:24px!important;
 }
 .town-street,.town-map-layer{display:none!important}
@@ -236,3 +236,22 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #dialog[data-panel=bonfire] .small-button{max-width:100%;margin-block:5px;line-height:1.28}
 #dialog[data-panel=bonfire] select,#dialog[data-panel=bonfire] summary{font:inherit;cursor:pointer}
 #dialog[data-panel=bonfire] details{margin-top:18px}
+#dialog:not([data-panel=town]){
+ background:var(--art-arrival-daybook,url('/assets/v3/arrival/daybook.png')) center/100% 100% no-repeat!important;
+ border-radius:0!important; padding:54px 60px 56px 84px;
+}
+#dialog[data-pad=board]:not([data-panel=town]){
+ background-image:var(--art-arrival-clipboard,url('/assets/v3/arrival/clipboard.png'))!important;
+ padding:86px 64px 58px;
+}
+#dialog .pad-swap{position:absolute;right:94px;top:9px;font:inherit;font-size:17px;text-decoration:underline;color:inherit;background:none;border:0;cursor:pointer}
+#dialog:has(.pad-swap) #dialog-header{padding-right:200px}
+#dialog[data-panel=fieldnote] .small-button{height:auto;white-space:normal;max-width:100%;margin:7px 0;padding:12px 32px}
+#modal-layer #dialog[data-panel=outing]{width:100%;height:100%;max-height:none;padding:0;background:none!important}
+#dialog[data-panel=outing] #dialog-header{display:none}
+#dialog[data-panel=outing] #dialog-body{position:relative;max-height:none;height:100%;padding:0;overflow:hidden}
+.field-art{display:block;width:100%;height:100%}
+.field-nav,.field-stops,.field-end{position:absolute;left:2%;right:2%;display:flex;align-items:center;justify-content:space-between}
+.field-nav{top:3%}.field-stops{bottom:5%;justify-content:space-around}.field-end{bottom:15%;justify-content:center}
+#dialog[data-panel=outing] .small-button{font-size:22px;padding-inline:36px}
+#dialog .row .plate-thumb{width:152px;height:95px;object-fit:cover;flex:none}

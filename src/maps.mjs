@@ -1,3 +1,4 @@
+const quayEdge=27;
 import {COLS,ROWS,furnitureDefs} from './content.mjs';
 import {literaryRegions,regionById,isJourney} from './literary-world.mjs';
 import {routeEvidenceProps} from './region-voices.mjs';
@@ -155,7 +156,7 @@ export const tileAt=(place,x,y)=>{
  const region=regionById[place];
  if(region?.ground){
   if(region.coast){
-   const edge=region.urban?27:Math.round(shoreX(y+.5));
+   const edge=region.urban?quayEdge:Math.round(shoreX(y+.5));
    if(x>=edge)return 'water';
    if(x===edge-1)return 'edge-grassleft';
   }
@@ -207,7 +208,9 @@ export function scenery(place,season='Autumn'){
  if(tropical)return [['twins',-.9,9.5],['palm',2.8,11.3],['drift',2,11.8],
   ['palm',16.3,6.5],['twins',18.6,5.7],['drift',21,5.7],
   ['skiff',.7,15.7],['drift',.2,16.6]].map(([sprite,x,y],i)=>o('strand'+i,sprite,x,y,{fixed:true,scenery:true}));
- return region?.coast&&!region.urban?trees.filter(tree=>tree.x+objectDef(tree.type).w<shoreX(tree.y)):trees;
+ // Scenery is regenerated on load. Check the whole sprite against the same
+ // quay boundary used for walking, including trees beyond the viewport edge.
+ return region?.coast?trees.filter(tree=>tree.x+objectDef(tree.type).w<(region.urban?quayEdge:shoreX(tree.y))):trees;
 }
 export function walkableTerrain(place,x,y,layouts){
  if(x<5.9||x>28.8||y<5.9||y>17.8)return false;
