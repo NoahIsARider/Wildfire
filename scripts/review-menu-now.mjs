@@ -34,7 +34,12 @@ try{
  await page.keyboard.press('Escape');await click('nav:lobby');await click('open:settings');await click('open:sleep');await click('sleep');
  await page.reload();await page.locator('#opening').waitFor({timeout:25000});
  await click('opening-begin');await click('open:bonfire');await click('fire-book:odyssey');
- assert.equal(await page.locator('#dialog-body > p').last().textContent(),tales[0].choices[0].letter);
+ assert.equal(await page.locator('.first-letter').textContent(),tales[0].choices[0].letter);
+ await click('fire-go:garden');
+ await page.locator('#visit-room').scrollIntoViewIfNeeded();
+ await click('fire-visit:0');
+ await page.getByText('Return tomorrow for the morning post.').waitFor();
+ await snap('bonfire-visit');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 process.exit(0)

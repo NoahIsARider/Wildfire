@@ -257,7 +257,7 @@ function renderPanel(){
  const body=$('#dialog-body');let html='';
  if(panel==='bonfire'){
   heading('Bonfire','BY THE GARDEN WALL',dateText());
-  html=['lobby','garden'].includes(state.place)?firePage():'<p>Return to the front desk or the garden to join the fire.</p>';
+  html=['lobby','garden','dining','kitchen'].includes(state.place)?firePage():'<p>Return to the front desk or the garden to join the fire.</p>';
  }else if(panel==='town'){
   heading('Maplewood',state.season,'Day '+state.day+' · '+dateText()+' · '+state.season+' · '+state.weather+' · $'+state.money.toFixed(2)+' · '+(state.inventory.timber||0)+' timber');
   html=townPage();
@@ -498,7 +498,14 @@ document.addEventListener('click',async event=>{
   return;
  }
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='fire-book'){fireBook=arg;renderPanel();$('#dialog-body').scrollTop=0;}
+ if(action==='fire-go'){
+   navigate(arg);show('bonfire');
+ }else if(action==='fire-visit'||action==='fire-end'){
+   const visit=action==='fire-visit';
+   if(visit?holdVisit(state,fireBook,Number(arg),Number($('#visit-room')?.value)):finishFire(state,Number(arg))){
+    engine.advance(state,visit?45:60);rerender();$('#dialog-body').scrollTop=0;
+   }
+ }else if(action==='fire-book'){fireBook=arg;renderPanel();$('#dialog-body').scrollTop=0;}
  else if(action==='fire-read'||action==='fire-choose'){
   if(fireAction(state,fireBook,action.slice(5),Number(arg))){
    engine.advance(state,action==='fire-read'?5:15);rerender();$('#dialog-body').scrollTop=$('#dialog-body').scrollHeight;
@@ -829,14 +836,35 @@ function festivalCard(today){
  return `<article class="festival-card">${body}${action}</article>`;
 }
 import {fireAction,tales} from './bonfire.mjs';
+import {returns,ready,busy,vacant,holdVisit,finishFire} from './bonfire.mjs';
+import {finale} from './bonfire-finale.mjs';
 let fireBook='';
 function firePage(){
  const t=tales.find(t=>t.id===fireBook);
- if(!t)return '<p>Read three traces. Make a choice. Return tomorrow for a letter.<br>Four new burgers await in the kitchen.</p>'+tales.map(b=>{
+ const back=btn('All seven stories','fire-book:');
+ const go=place=>btn('Go to '+({lobby:'the front desk',garden:'the garden',dining:'the dining hall',kitchen:'the kitchen'}[place]),'fire-go:'+place);
+ if(fireBook==='end'&&ready(state)){
+  const f=finale(state),end=state.fireEnd;
+  return back+(end?outcome(f.options[end.choice],end.day):
+   '<p>'+esc(f.intro)+'</p>'+(state.place==='garden'?'<p>One hour by the fire</p>'+f.options.map((o,i)=>btn(esc(o.label),'fire-end:'+i)).join(' '):go('garden')));
+ }
+ if(!t)return '<p>Three traces, one decision, a letter tomorrow.<br>Host one return visit a day. Visits: '+tales.filter(b=>state.fire?.[b.id]?.visit).length+' / 7</p>'+
+ (ready(state)?btn('The Eighth Chair','fire-book:end'):'')+tales.map(b=>{
  const r=state.fire?.[b.id];
- return `<article class="row"><div class="row-main"><h3>${esc(b.title)}</h3><p>${esc(b.book)} · ${esc(b.author)}</p></div>${btn(r?.choice!==undefined?(state.day>r.day?'Read letter':'Letter tomorrow'):r?'Resume':'Read','fire-book:'+b.id)}</article>`;
+ const label=r?.visit?(state.day>r.visit?'Afterword':'Tomorrow'):r?.day?(state.day>r.day?'Return visit':'Tomorrow'):r?'Resume':'Read';
+ return `<article class="row"><div class="row-main"><h3>${esc(b.title)}</h3><p>${esc(b.book)} · ${esc(b.author)}</p></div>${btn(label,'fire-book:'+b.id)}</article>`;
  }).join('');
  const r=state.fire?.[t.id]??{seen:[]},ending=t.choices[r.choice];
+ if(!ending&&!['lobby','garden'].includes(state.place))return back+'<p>Read the first chapter by the fire.</p>'+go('garden');
+ if(ending&&state.day>r.day){
+  const v=returns[t.id],rooms=state.rooms.filter(vacant);
+  const arrival='<h3>'+esc(v.title)+'</h3><p>'+esc(v.arrival[r.choice])+'</p>';
+  const archive='<details><summary>First chapter and letter</summary><p>'+[t.intro,...r.seen.map(i=>t.clues[i]),ending.result,ending.letter].map(esc).join('<br><br>')+'</p></details>';
+  if(r.visit)return back+arrival+'<p>Day '+r.visit+' · Room '+state.rooms[r.room].number+'</p>'+outcome(v.options[r.reply],r.visit)+archive;
+  const invite=busy(state)?'<p>Today’s visit is over. Come back tomorrow.</p>':state.place!==v.place?go(v.place):!rooms.length?'<p>Prepare a vacant room for the visit.</p>':
+   arrival+'<p>Offer a day room for 45 minutes, free of charge. It will need cleaning afterward.</p><label>Day room <select id="visit-room">'+rooms.map(room=>'<option value="'+room.id+'">'+room.number+' · '+esc(room.name)+'</option>').join('')+'</select></label><div>'+v.options.map((o,i)=>btn(esc(o.label),'fire-visit:'+i)).join(' ')+'</div>';
+  return back+'<h3>A letter by the ashes</h3><p class="first-letter">'+esc(ending.letter)+'</p><h3>'+esc(v.task)+'</h3>'+invite+archive;
+ }
  return btn('All seven stories','fire-book:')+`<h3>${esc(t.title)}</h3><p>${esc(t.book)} · ${esc(t.author)}</p><p>${esc(t.intro)}</p>`+
  r.seen.map(i=>'<p>'+esc(t.clues[i])+'</p>').join('')+
  (ending?`<h3>${esc(ending.label)}</h3><p>${esc(ending.result)}</p><h3>${state.day>r.day?'A letter by the ashes':'A letter will arrive tomorrow.'}</h3>${state.day>r.day?'<p>'+esc(ending.letter)+'</p>':''}`:
@@ -851,4 +879,8 @@ function firePoster(on){
  $('#opening .opening-menu').hidden=on;
  $('#fire-menu').hidden=!on;
  (on?$('#fire-menu button'):$('[data-action="opening-fire"]')).focus();
+}
+
+function outcome(o,day){
+ return '<h3>'+esc(o.label)+'</h3><p>'+esc(o.result)+'</p>'+(state.day>day?'<h3>Morning post</h3><p>'+esc(o.after??o.letter)+'</p>':'<p>Return tomorrow for the morning post.</p>');
 }

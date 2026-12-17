@@ -14,6 +14,12 @@ A literary hotel in a small New England town, October 1975. Six guest rooms, one
 
 Choose **Bonfire · DLC → Join the fire** from the title screen. The expansion is bundled with the game. It opens in your current season, or starts your first one. Visit the front desk or garden and select **Bonfire**. Each trace costs five minutes. After three traces, a fifteen-minute decision determines which letter you can read there the following day. A decision stays with that save.
 
+The next morning, follow the letter to the front desk, garden, kitchen or dining hall. The person who comes back remembers your decision. Choose a vacant room for a free 45-minute visit. You can host one visitor each day, and the room needs cleaning before it can earn its keep again. Each visitor leaves a second letter the following morning.
+
+After all seven visits, take **The Eighth Chair** in the garden. Decide what belongs in a public reading and what stays in the private house book. Come back a day later for the final letter.
+
+[One return visit](documentation/screenshots/bonfire-visit.png)
+
 Seven original stories draw on Arthur C. Clarke’s *2001: A Space Odyssey*, Ted Chiang’s *Story of Your Life*, John Williams’s *Stoner*, Thomas Mann’s *The Magic Mountain*, Philip K. Dick’s *Do Androids Dream of Electric Sheep?*, Gabriel García Márquez’s *One Hundred Years of Solitude* and Joseph Heller’s *Catch-22*. The Williams and Mann stories revisit books already on the hotel shelves with new dilemmas about teaching and convalescence.
 
 [Browse the stories](documentation/screenshots/bonfire-stories.png) · [See the four burgers in the cookbook](documentation/screenshots/bonfire-kitchen.png)

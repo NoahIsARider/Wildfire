@@ -223,9 +223,9 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #opening .opening-plate{top:66.5%}
 #opening .opening-menu{gap:.4cqh;margin-top:.5cqh}
 #opening .opening-button{height:5.35cqh;font-size:min(2.35cqh,1.7cqw)}
-#opening.fire-poster .opening-title{display:block;font-size:10cqh}
-#opening.fire-poster .opening-plate{top:28%}
-#fire-menu:not([hidden]){display:grid;justify-content:center;gap:2cqh;margin-top:5cqh}
+
+#opening.fire-poster .opening-plate{top:69%}
+#fire-menu:not([hidden]){display:grid;justify-content:center;gap:1cqh;margin-top:2cqh}
 #dialog[data-panel=bonfire] .small-button{height:auto;min-height:48px;padding:12px 38px;white-space:normal}
 #dialog:is([data-panel=recipes],[data-panel=bonfire]){padding:85px 112px 82px 92px;max-height:92vh}
 #dialog:is([data-panel=recipes],[data-panel=bonfire]) #dialog-header{padding-right:85px}
@@ -233,3 +233,6 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #dialog .row>img:not([class]),#dialog .row>img[class=""]{width:68px;height:68px;object-fit:contain;flex:0 0 68px}
 #dialog[data-panel=bonfire] #dialog-body>p{line-height:1.45;margin:12px 0}
 #dialog[data-panel=bonfire] #dialog-body>p{white-space:pre-line}
+#dialog[data-panel=bonfire] .small-button{max-width:100%;margin-block:5px;line-height:1.28}
+#dialog[data-panel=bonfire] select,#dialog[data-panel=bonfire] summary{font:inherit;cursor:pointer}
+#dialog[data-panel=bonfire] details{margin-top:18px}

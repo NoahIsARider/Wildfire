@@ -64680,17 +64680,17 @@
     "cell": 0,
     "operation": "crop-only",
     "size": [
-      1586,
+      1585,
       992
     ],
     "direction": "approved-ink-pixel-v3",
     "job": "bonfire-poster-v1",
     "extractionVersion": 3,
-    "sourceSha256": "7f270875d4d05233b8727ae610b37967493fb3645f61747f21d9f86581b0fef5",
+    "sourceSha256": "eabb6ee792ad8c6e4e9b7c10fcd8974a0a2ed0020db136c457be1efa7c8ba1d1",
     "sourceRect": [
       0,
       0,
-      1586,
+      1585,
       992
     ]
   },
