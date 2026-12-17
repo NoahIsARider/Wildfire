@@ -1,6 +1,6 @@
 # Hotel recipe register
 
-Forty original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility.
+44 original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility. Four bonfire supper burgers unlock after the bonfire gathering; their suppliers provide raw ingredients and bread is baked separately.
 
 ## Prepared dishes
 
@@ -14,6 +14,10 @@ Forty original game recipes. These are authored hospitality gameplay records, no
 | Mountain stew | main / range | 2 × Potatoes; 1 × Alpine thyme; 1 × Yellow onions; 1 × Carrots | 4 | 45 |
 | Woodland supper | main / range | 1 × Forest mushrooms; 1 × Potatoes; 1 × Garden herbs; 1 × Yellow onions; 1 × Unsalted butter | 3 | 35 |
 | Wild berry tea | hot-drink / kettle | 1 × Wild berries; 1 × Garden herbs | 2 | 12 |
+| Cheddar and bean burger | main / griddle | 2 × Warm bread; 1 × White beans; 1 × Cheddar; 1 × Yellow onions; 1 × Cooking oil | 2 | 25 |
+| Crisp fish burger | main / griddle | 2 × Warm bread; 2 × White fish fillets; 1 × Bread flour; 1 × Cooking oil; 1 × Garden herbs | 2 | 22 |
+| Garden bean burger | main / griddle | 3 × Warm bread; 2 × White beans; 1 × Carrots; 1 × Yellow onions; 1 × Cooking oil | 3 | 30 |
+| Mushroom and herb burger | main / griddle | 2 × Warm bread; 2 × Forest mushrooms; 1 × Farm eggs; 1 × Garden herbs; 1 × Cooking oil | 2 | 28 |
 | Apricot strudel | baking / oven | 1 × Apricot preserves; 1 × Bread flour; 1 × Unsalted butter; 1 × Granulated sugar | 4 | 50 |
 | Clam chowder | soup / range | 1 × Clams; 1 × Potatoes; 1 × Yellow onions; 1 × Fresh milk; 1 × Unsalted butter | 4 | 40 |
 | Cinnamon rolls | baking / oven | 1 × Cinnamon; 2 × Bread flour; 1 × Baker’s yeast; 1 × Unsalted butter; 1 × Granulated sugar; 1 × Fresh milk | 6 | 85 |
@@ -104,6 +108,34 @@ Ben · The Forgotten Railway.
 
 1. Warm the berries in water.
 2. Steep the herbs, strain the infusion and pour two cups.
+
+### Cheddar and bean burger
+
+Maplewood bonfire supper.
+
+1. Mash white beans with finely chopped onion and shape two patties.
+2. Brown in oil, melt cheddar over each patty and sandwich in toasted bread.
+
+### Crisp fish burger
+
+Maplewood bonfire supper.
+
+1. Dust two fish portions with flour and garden herbs.
+2. Cook in a shallow film of oil and serve between toasted slices of bread.
+
+### Garden bean burger
+
+Maplewood bonfire supper.
+
+1. Mash white beans with grated carrot and finely chopped onion.
+2. Shape three patties, brown them in oil and serve in toasted bread.
+
+### Mushroom and herb burger
+
+Maplewood bonfire supper.
+
+1. Chop and cook identified mushrooms until their moisture has steamed away.
+2. Bind with egg and herbs, shape and cook two patties; serve between slices of toast.
 
 ### Apricot strudel
 
@@ -349,7 +381,7 @@ Common staples can be ordered from the pantry. Regional and identified wild ingr
 | Ingredient | Lot size | Base price | Any qualifying flag | Daily lots |
 |---|---|---|---|---|
 | Wild berries | 3 | $4 | forestRecipe | 2 |
-| Forest mushrooms | 3 | $5 | forestRecipe, completed_venice | 2 |
+| Forest mushrooms | 3 | $5 | forestRecipe, completed_venice, bonfire | 2 |
 | Alpine thyme | 2 | $5 | mountainRecipe | 2 |
 | Apricot preserves | 3 | $6 | completed_vienna | 2 |
 | Clams | 3 | $9 | completed_maine | 2 |
@@ -358,7 +390,7 @@ Common staples can be ordered from the pantry. Regional and identified wild ingr
 | Molasses | 3 | $5 | completed_bells | 2 |
 | Cornmeal | 3 | $5 | completed_west | 2 |
 | Peaches | 3 | $6 | completed_eden | 2 |
-| White beans | 3 | $5 | completed_ranch, completed_west | 2 |
+| White beans | 3 | $5 | completed_ranch, completed_west, bonfire | 2 |
 | Sardines | 3 | $7 | completed_harbor | 2 |
 | Lemons | 3 | $5 | completed_estate | 2 |
 | Cherries | 3 | $6 | completed_motor | 2 |

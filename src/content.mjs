@@ -72,6 +72,13 @@ export const recipes = [
  {id:'foreststew',name:'Woodland supper',origin:'Ben · The Forgotten Railway',category:'main',station:'range',ingredients:{mushroom:1,potato:1,herbs:1,onion:1,butter:1},portions:3,price:7,minutes:35,unlock:'forestRecipe',steps:['Brown the identified mushrooms and onions in butter.','Add potatoes and water; finish the pot with herbs.']},
  {id:'berrytea',name:'Wild berry tea',origin:'Ben · The Forgotten Railway',category:'hot-drink',station:'kettle',ingredients:{berry:1,herbs:1},portions:2,price:4,minutes:12,unlock:'forestRecipe',steps:['Warm the berries in water.','Steep the herbs, strain the infusion and pour two cups.']}
 ];
+export const bonfireRecipes=[
+ {id:'cheeseburger',name:'Cheddar and bean burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:2,litfood_ranch:1,cheese:1,onion:1,oil:1},portions:2,price:9,minutes:25,steps:['Mash white beans with finely chopped onion and shape two patties.','Brown in oil, melt cheddar over each patty and sandwich in toasted bread.']},
+ {id:'fishburger',name:'Crisp fish burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:2,fish:2,flour:1,oil:1,herbs:1},portions:2,price:10,minutes:22,steps:['Dust two fish portions with flour and garden herbs.','Cook in a shallow film of oil and serve between toasted slices of bread.']},
+ {id:'beanburger',name:'Garden bean burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:3,litfood_ranch:2,carrot:1,onion:1,oil:1},portions:3,price:8,minutes:30,steps:['Mash white beans with grated carrot and finely chopped onion.','Shape three patties, brown them in oil and serve in toasted bread.']},
+ {id:'mushroomburger',name:'Mushroom and herb burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:2,mushroom:2,egg:1,herbs:1,oil:1},portions:2,price:9,minutes:28,steps:['Chop and cook identified mushrooms until their moisture has steamed away.','Bind with egg and herbs, shape and cook two patties; serve between slices of toast.']}
+].map(recipe=>({...recipe,unlock:'bonfire'}));
+for(const recipe of bonfireRecipes){recipes.push(recipe);itemDefs[recipe.id]={name:recipe.name,icon:recipe.id,description:recipe.steps.join(' ')};}
 export const furnitureDefs = {
  panrail:{"name":"Copper pans and herbs","group":"kitchen-v4","sprite":"panrail","wall":true,"price":22,"comfort":0,"warmth":0,"story":"Mabel ties a new knot in the string for every summer she stays."},
  sink:{"name":"Enamel sink","group":"kitchen-v4","sprite":"sink","wall":false,"price":22,"comfort":0,"warmth":0,"story":"The cold tap sings in the key of the upstairs landing."},
@@ -139,11 +146,11 @@ export const stock = [
  {id:'blacktea',amount:4,price:4},{id:'oil',amount:4,price:4},{id:'cheese',amount:3,price:5},{id:'fish',amount:3,price:8},
  {id:'rice',amount:5,price:4},{id:'ginger',amount:3,price:3},{id:'cider',amount:3,price:5},{id:'leek',amount:4,price:3},
  {id:'berry',amount:3,price:4,unlockAny:['forestRecipe'],perDay:2},
- {id:'mushroom',amount:3,price:5,unlockAny:['forestRecipe','completed_venice'],perDay:2},
+ {id:'mushroom',amount:3,price:5,unlockAny:['forestRecipe','completed_venice','bonfire'],perDay:2},
  {id:'alpine',amount:2,price:5,unlockAny:['mountainRecipe'],perDay:2}
 ];
 
-// Forty recipes are deliberately authored meals, not a regional ingredient
+// Recipes are deliberately authored meals, not a regional ingredient
 // alternated with a generic starch. Water and the kitchen's ordinary pans are
 // implicit; all listed ingredients are actual inventory transactions.
 export const regionalRecipeData={
@@ -200,6 +207,9 @@ for(const [i,r] of literaryRegions.entries()){
  characters.push({id:`reader_${r.id}`,name:r.host,role:r.role,place:r.id,route:r.id,x:24.1,y:12.1,portraitGroup:'literary-npcs',sprite:r.portrait,quote:story.arrival.split('\n\n').at(-1),preference:r.practice,story:`${r.zh} · “${story.title}”`});
  destinations.push({id:r.id,name:r.name,zh:r.zh,subtitle:story.title,transport:r.transport,fare:r.fare,unlock:r.unlock,hint:'Restore the library, then open this route’s reading notes.',reward:`${r.recipe} · ${r.souvenir}`,literature:`${r.reference.title} · ${r.reference.author}`,literary:true,section:r.section});
 }
+// The bonfire supplier brings the same counted white beans used on the ranch.
+// Keep the regional item id so existing pantry stock remains useful.
+stock.find(offer=>offer.id==='litfood_ranch').unlockAny.push('bonfire');
 for(const r of allLiteraryRegions){
  const legacy=['mountains','railway'].includes(r.id),characterId=legacy?r.id==='mountains'?'agnes':'ben':`reader_${r.id}`;
  r.characterId=characterId;

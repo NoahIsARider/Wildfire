@@ -3426,5 +3426,38 @@
     "prompt": "Hotel exterior at dusk painted in the flat inked manner of the in-game capture",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "bonfire-poster-v1",
+    "group": "arrival",
+    "names": [
+      "bonfire"
+    ],
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/bonfire-poster-v1.png",
+    "prompt": "Vintage hand inked fireside hotel with stars and travelers, left space for title",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "bonfire-burgers-v1",
+    "group": "icons",
+    "names": [
+      "cheeseburger",
+      "fishburger",
+      "beanburger",
+      "mushroomburger"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/bonfire-burgers-v1.png",
+    "prompt": "Four separate hand inked burger icons in a two by two sheet",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

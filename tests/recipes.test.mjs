@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {access} from 'node:fs/promises';
 import * as engine from '../src/engine.mjs';
-import {recipes,itemDefs,stock,kitchenStaples} from '../src/content.mjs';
+import {recipes,itemDefs,stock,kitchenStaples,bonfireRecipes} from '../src/content.mjs';
 import {literaryRegions} from '../src/literary-world.mjs';
 import {inventoryPath,artFiles} from '../src/art.mjs';
 
-test('All forty authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
- assert.equal(recipes.length,40);assert.equal(new Set(recipes.map(r=>r.id)).size,40);
+test('All forty-four authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
+ assert.equal(recipes.length,44);assert.equal(new Set(recipes.map(r=>r.id)).size,44);
  const categories=new Set(),yields=new Set(),times=new Set();
  for(const recipe of recipes){
   assert.ok(itemDefs[recipe.id],recipe.id);assert.ok(recipe.category&&recipe.station);
@@ -19,6 +19,32 @@ test('All forty authored recipes remain obtainable items with real ingredients, 
  }
  assert.ok(categories.size>=6&&yields.size>=4&&times.size>=10,'Cups, bread, pastries and full meals have deliberate preparation/batch differences');
  for(const region of literaryRegions)assert.ok(recipes.find(r=>r.id===region.recipeId).ingredients[region.ingredientId],'The local ingredient still belongs to its actual regional meal');
+});
+
+test('Bonfire burgers require their real unlock, suppliers, prepared bread and paid guest service',()=>{
+ assert.deepEqual(bonfireRecipes.map(r=>r.id),['cheeseburger','fishburger','beanburger','mushroomburger']);
+ for(const recipe of bonfireRecipes){
+  const s=engine.newGame();s.place='kitchen';s.minutes=420;s.money=1000;
+  for(const [id,n]of Object.entries(recipe.ingredients))s.inventory[id]=n;
+  const locked=engine.clone(s);assert.equal(engine.cook(s,recipe.id).ok,false);assert.deepEqual(s,locked);
+  s.flags.bonfire=true;
+  for(const id of Object.keys(recipe.ingredients).filter(id=>id!=='bread'))assert.ok(engine.supplyAvailability(s,id).available,recipe.id+'/'+id);
+  s.inventory={};
+  for(const id of Object.keys(recipe.ingredients)){
+   if(id==='bread')continue;
+   while((s.inventory[id]||0)<recipe.ingredients[id])assert.ok(engine.buySupply(s,id).ok,recipe.id+'/'+id);
+  }
+  for(const id of ['flour','yeast','salt'])assert.ok(engine.buySupply(s,id).ok);
+  assert.ok(engine.cook(s,'bread').ok,'Bread must be baked, not supplied as a free component');
+  assert.ok(engine.cook(s,recipe.id).ok);assert.equal(s.inventory[recipe.id],recipe.portions);
+  const loaded=engine.decodeSave(engine.encodeSave(s));assert.equal(loaded.inventory[recipe.id],recipe.portions);
+  s.place='lobby';assert.ok(engine.checkIn(s,'elias',0).ok);
+  const funds=s.money;assert.ok(engine.serve(s,recipe.id).ok);assert.equal(s.money,funds+recipe.price);assert.equal(s.inventory[recipe.id],recipe.portions-1);assert.equal(s.history.at(-1).recipe,recipe.id);
+ }
+});
+
+test('Each bonfire burger has its own registered, generated raster',async()=>{
+ for(const recipe of bonfireRecipes){const expected='assets/v3/icons/'+recipe.id+'.png';assert.equal(inventoryPath(recipe.id,itemDefs[recipe.id].icon),'/'+expected);assert.ok(artFiles.has(expected));await access(new URL('../'+expected,import.meta.url));}
 });
 
 test('Hot drinks and the formerly broken representative dishes use their actual food components',()=>{

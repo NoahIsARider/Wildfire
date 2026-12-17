@@ -2,11 +2,21 @@
 
 *A Hotel for Strangers*
 
-![The title screen: the hotel at dusk, the keeper and Sorrow on the path](documentation/screenshots/release-opening.png)
+![The title screen: the hotel at dusk, the keeper and Sorrow on the path](documentation/screenshots/opening-return.png)
 
 Some people come to stay. Some come to begin again.
 
 A literary hotel in a small New England town, October 1975. Six guest rooms, one kitchen, a bear asleep by the hearth and a dog who follows you out to the garden. Guests arrive wanting a view, a desk, quiet, warmth or a bed they can afford. You decide which room to give them and what to cook.
+
+## Bonfire
+
+![Bonfire entrance with Join the fire and Back to Wildfire](documentation/screenshots/bonfire-poster.png)
+
+Choose **Bonfire · DLC → Join the fire** from the title screen. The expansion is bundled with the game. It opens in your current season, or starts your first one. Visit the front desk or garden and select **Bonfire**. Each trace costs five minutes. After three traces, a fifteen-minute decision determines which letter you can read there the following day. A decision stays with that save.
+
+Seven original stories draw on Arthur C. Clarke’s *2001: A Space Odyssey*, Ted Chiang’s *Story of Your Life*, John Williams’s *Stoner*, Thomas Mann’s *The Magic Mountain*, Philip K. Dick’s *Do Androids Dream of Electric Sheep?*, Gabriel García Márquez’s *One Hundred Years of Solitude* and Joseph Heller’s *Catch-22*. The Williams and Mann stories revisit books already on the hotel shelves with new dilemmas about teaching and convalescence.
+
+[Browse the stories](documentation/screenshots/bonfire-stories.png) · [See the four burgers in the cookbook](documentation/screenshots/bonfire-kitchen.png)
 
 ## Play it
 
@@ -221,7 +231,7 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 ## Implemented scope
 
 - Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
-- 40 cookable recipes, 66 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
+- 40 base recipes and four optional Bonfire burgers, 66 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
 - 2,137 registered raster files, including 1,881 current crop-only AI assets and 256 retained legacy files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.

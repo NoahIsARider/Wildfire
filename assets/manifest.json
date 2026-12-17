@@ -64673,5 +64673,105 @@
       1586,
       992
     ]
+  },
+  {
+    "path": "assets/v3/arrival/bonfire.png",
+    "source": "art-source/v3/bonfire-poster-v1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "bonfire-poster-v1",
+    "extractionVersion": 3,
+    "sourceSha256": "7f270875d4d05233b8727ae610b37967493fb3645f61747f21d9f86581b0fef5",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/icons/cheeseburger.png",
+    "source": "art-source/v3/bonfire-burgers-v1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      476,
+      480
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "bonfire-burgers-v1",
+    "extractionVersion": 3,
+    "sourceSha256": "90368ba0bdc826246064aed3696303d55e10833232b83c6e21578aa73d1ba33f",
+    "sourceRect": [
+      86,
+      81,
+      562,
+      561
+    ]
+  },
+  {
+    "path": "assets/v3/icons/fishburger.png",
+    "source": "art-source/v3/bonfire-burgers-v1.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      497,
+      484
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "bonfire-burgers-v1",
+    "extractionVersion": 3,
+    "sourceSha256": "90368ba0bdc826246064aed3696303d55e10833232b83c6e21578aa73d1ba33f",
+    "sourceRect": [
+      674,
+      81,
+      1171,
+      565
+    ]
+  },
+  {
+    "path": "assets/v3/icons/beanburger.png",
+    "source": "art-source/v3/bonfire-burgers-v1.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      496,
+      502
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "bonfire-burgers-v1",
+    "extractionVersion": 3,
+    "sourceSha256": "90368ba0bdc826246064aed3696303d55e10833232b83c6e21578aa73d1ba33f",
+    "sourceRect": [
+      75,
+      679,
+      571,
+      1181
+    ]
+  },
+  {
+    "path": "assets/v3/icons/mushroomburger.png",
+    "source": "art-source/v3/bonfire-burgers-v1.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      491,
+      495
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "bonfire-burgers-v1",
+    "extractionVersion": 3,
+    "sourceSha256": "90368ba0bdc826246064aed3696303d55e10833232b83c6e21578aa73d1ba33f",
+    "sourceRect": [
+      679,
+      683,
+      1170,
+      1178
+    ]
   }
 ]

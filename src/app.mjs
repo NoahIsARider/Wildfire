@@ -39,7 +39,7 @@ let nativeSaveBlocked=false,nativeSavePending=Promise.resolve({ok:true});
 try{const raw=localStorage.getItem(storageKey);savedStory=!!raw;state=raw?engine.decodeSave(raw):engine.newGame();}
 catch{try{state=engine.decodeSave(localStorage.getItem(backupKey));saveWarning='Your last backup was recovered.';}catch{state=engine.newGame();saveWarning='The saved file could not be read. A new hotel is ready; the original save was left untouched.';}}
 if(window.desktopHotel){
- try{const stored=await window.desktopHotel.readSave();if(!stored.ok){nativeSaveBlocked=true;saveWarning=stored.error+' Import a saved copy or explicitly begin a new story in Settings.';}else{state=stored.raw?engine.decodeSave(stored.raw):engine.newGame();saveWarning=stored.recovered?'Your previous valid backup was recovered.':'';}}
+ try{const stored=await window.desktopHotel.readSave();if(!stored.ok){nativeSaveBlocked=true;saveWarning=stored.error+' Import a saved copy or explicitly begin a new story in Settings.';}else{savedStory=!!stored.raw;state=stored.raw?engine.decodeSave(stored.raw):engine.newGame();saveWarning=stored.recovered?'Your previous valid backup was recovered.':'';}}
  catch{nativeSaveBlocked=true;saveWarning='Saved progress could not be read. Existing files are preserved. Import a saved copy or explicitly begin a new story in Settings.';}
 }
 const placeNames={lobby:'The Front Desk',kitchen:'Mabel’s Kitchen',dining:'The Dining Hall',garden:'The Garden',mountains:'The White Mountains',railway:'The Forgotten Railway',library:'The Reading Library'};
@@ -68,6 +68,7 @@ function renderTime(){
 function renderHUD(){
  const gathering=engine.practiceActivityStatus(state),gatherLabel=gathering?`Gathering · until ${Math.floor(gathering.endMinute/60)%12||12}:${String(Math.floor(gathering.endMinute%60)).padStart(2,'0')}`:'House gatherings';
  const townButton=$('[data-action="open:town"]');
+ $('[data-action="open:bonfire"]').hidden=!state.flags.bonfire;
  townButton.hidden=!['lobby','garden'].includes(state.place);
  townButton.textContent='Town · '+state.season;
  renderedGathering=gathering?.id||'';
@@ -237,7 +238,7 @@ function show(type,keepTab=false){
  if(arrange)finishArrange();
  if(!panel)previousFocus=document.activeElement;
  panel=type;if(!keepTab)tab='';path=[];pendingInteraction=null;keys.clear();
- $('#modal-layer').hidden=false;renderPanel();renderHUD();
+ $('#modal-layer').hidden=false;renderPanel();$('#dialog-body').scrollTop=0;renderHUD();
  requestAnimationFrame(()=>$('#dialog .close')?.focus({preventScroll:true}));
 }
 function heading(title,kicker='THE MAPLEWOOD HOTEL',sub=''){
@@ -254,7 +255,10 @@ function roomCard(r,assign=false){
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
- if(panel==='town'){
+ if(panel==='bonfire'){
+  heading('Bonfire','BY THE GARDEN WALL',dateText());
+  html=['lobby','garden'].includes(state.place)?firePage():'<p>Return to the front desk or the garden to join the fire.</p>';
+ }else if(panel==='town'){
   heading('Maplewood',state.season,'Day '+state.day+' · '+dateText()+' · '+state.season+' · '+state.weather+' · $'+state.money.toFixed(2)+' · '+(state.inventory.timber||0)+' timber');
   html=townPage();
  }else if(['book','literary','literary-return'].includes(panel)){
@@ -286,9 +290,9 @@ function renderPanel(){
   html=`<div class="card-grid">${state.rooms.map(r=>roomCard(r,true)).join('')}</div>`;
  }else if(panel==='recipes'){
   heading('The family cookbook','FROM MABEL’S KITCHEN','Good food has a way of becoming a memory.');
-  html=recipes.map(r=>{
+  html=recipes.filter(r=>r.unlock!=='bonfire'||state.flags.bonfire).sort((a,b)=>Number(b.unlock==='bonfire')-Number(a.unlock==='bonfire')).map(r=>{
    const unlocked=!r.unlock||state.flags[r.unlock],enough=Object.entries(r.ingredients).every(([id,n])=>(state.inventory[id]||0)>=n);
-   return `<article class="row">${icon(r.id)}<div class="row-main"><h3>${r.name}${unlocked?'':' · not yet learned'}</h3><p>${r.origin}</p><p>${Object.entries(r.ingredients).map(([id,n])=>`${itemDefs[id].name} ${state.inventory[id]||0}/${n}`).join(' · ')}<br>${r.portions} portions · ${r.minutes} minutes</p></div>${btn(state.place==='kitchen'?'Cook a pot':'Go to kitchen',state.place==='kitchen'?`cook:${r.id}`:'goto:kitchen',!unlocked||state.place==='kitchen'&&!enough)}</article>`;
+   return `<article class="row">${icon(r.id)}<div class="row-main"><h3>${r.name}${unlocked?'':' · not yet learned'}</h3><p>${r.origin}</p><p>${Object.entries(r.ingredients).map(([id,n])=>`${itemDefs[id].name} ${state.inventory[id]||0}/${n}`).join(' · ')}<br>${r.portions} portions · ${r.minutes} minutes</p></div>${btn(state.place==='kitchen'?'Cook':'Go to kitchen',state.place==='kitchen'?`cook:${r.id}`:'goto:kitchen',!unlocked||state.place==='kitchen'&&!enough)}</article>`;
   }).join('');
   html+=`<div class="actions">${btn('Visit the pantry','open:shop')}${btn('Serve a meal','open:serve',false,true)}</div>`;
  }else if(panel==='serve'){
@@ -482,7 +486,10 @@ function openPerson(id){
 document.addEventListener('click',async event=>{
  if(!startupReady)return;
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
- if(!opened){
+ if(!opened&&!panel){
+  if(el.dataset.action==='opening-fire'){firePoster(true);return;}
+  if(el.dataset.action==='fire-back'){firePoster(false);return;}
+  if(el.dataset.action==='fire-enter'){state.flags.bonfire=true;beginStory();fireBook='';show('bonfire');return;}
   const idle=el.dataset.action;
   if(idle==='opening-begin'){beginStory();return;}
   if(idle==='opening-new'){show('newgame');return;}
@@ -491,7 +498,12 @@ document.addEventListener('click',async event=>{
   return;
  }
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='town-focus'){
+ if(action==='fire-book'){fireBook=arg;renderPanel();$('#dialog-body').scrollTop=0;}
+ else if(action==='fire-read'||action==='fire-choose'){
+  if(fireAction(state,fireBook,action.slice(5),Number(arg))){
+   engine.advance(state,action==='fire-read'?5:15);rerender();$('#dialog-body').scrollTop=$('#dialog-body').scrollHeight;
+  }
+ }else if(action==='town-focus'){
   townFocus=el.dataset.focus;townMessage='';if(el.dataset.focus.startsWith('local:'))townSection='neighbors';renderPanel();
  }else if(action==='town-tab'){
   townSection=el.dataset.townTab;townFocus='';townMessage='';renderPanel();
@@ -585,7 +597,7 @@ document.addEventListener('click',async event=>{
  else if(action==='export')exportSave();
  else if(action==='import')$('#import-file').click();
  else if(action==='sound'){toggleSound();renderHUD();}
- else if(action==='newgame'){nativeSaveBlocked=false;director.reset();state=engine.newGame();saveWarning='';paused=false;closePanel();rerender();toast('The key is under the flowerpot. Welcome home.');}
+ else if(action==='newgame'){nativeSaveBlocked=false;director.reset();state=engine.newGame();saveWarning='';paused=false;closePanel();if(!opened)beginStory();rerender();toast('The key is under the flowerpot. Welcome home.');}
  else if(action==='interact')nearestInteraction()?.fn();
 });
 document.addEventListener('change',event=>{
@@ -606,7 +618,11 @@ $('#import-file').addEventListener('change',async event=>{
 });
 const keyDirections={w:'north',ArrowUp:'north',s:'south',ArrowDown:'south',a:'west',ArrowLeft:'west',d:'east',ArrowRight:'east'};
 document.addEventListener('keydown',event=>{
- if(startupReady&&!opened&&['Enter',' '].includes(event.key)){event.preventDefault();beginStory();return;}
+ if(startupReady&&!opened&&!panel){
+  if(event.key==='Escape'){firePoster(false);return;}
+  if(event.key==='Enter'&&!event.target.closest('#fire-menu,[data-action="opening-fire"],[data-action="opening-guide"],[data-action="opening-settings"]')){event.preventDefault();beginStory();}
+  return;
+ }
  if(!startupReady){
   if(event.target.id==='startup-retry'&&['Enter',' '].includes(event.key))return;
   event.preventDefault();if(event.key==='Tab')$('#startup-retry')?.focus({preventScroll:true});return;
@@ -811,4 +827,28 @@ function festivalCard(today){
  const body=f?`<p class="kicker">${esc(f.kicker)}</p><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p><p class="festival-work">${esc(f.work.label)}${f.work.money?` · $${f.work.money}`:''}${f.needs.portions?` · ${f.needs.portions} cooked portions`:''}</p>`:`<h3>${esc(today.name)}</h3>`;
  const action=today.ran?`<p class="muted">This gathering has already been kept this year. It comes round again next year.</p>`:`<button class="small-button" data-action="festival" data-festival="${esc(today.id)}">Keep ${esc(today.name.toLowerCase())}</button>`;
  return `<article class="festival-card">${body}${action}</article>`;
+}
+import {fireAction,tales} from './bonfire.mjs';
+let fireBook='';
+function firePage(){
+ const t=tales.find(t=>t.id===fireBook);
+ if(!t)return '<p>Read three traces. Make a choice. Return tomorrow for a letter.<br>Four new burgers await in the kitchen.</p>'+tales.map(b=>{
+ const r=state.fire?.[b.id];
+ return `<article class="row"><div class="row-main"><h3>${esc(b.title)}</h3><p>${esc(b.book)} · ${esc(b.author)}</p></div>${btn(r?.choice!==undefined?(state.day>r.day?'Read letter':'Letter tomorrow'):r?'Resume':'Read','fire-book:'+b.id)}</article>`;
+ }).join('');
+ const r=state.fire?.[t.id]??{seen:[]},ending=t.choices[r.choice];
+ return btn('All seven stories','fire-book:')+`<h3>${esc(t.title)}</h3><p>${esc(t.book)} · ${esc(t.author)}</p><p>${esc(t.intro)}</p>`+
+ r.seen.map(i=>'<p>'+esc(t.clues[i])+'</p>').join('')+
+ (ending?`<h3>${esc(ending.label)}</h3><p>${esc(ending.result)}</p><h3>${state.day>r.day?'A letter by the ashes':'A letter will arrive tomorrow.'}</h3>${state.day>r.day?'<p>'+esc(ending.letter)+'</p>':''}`:
+ r.seen.length===3?'<p>'+esc(t.question)+'</p>'+t.choices.map((c,i)=>btn(esc(c.label),'fire-choose:'+i)).join(' '):
+ t.clues.map((_,i)=>r.seen.includes(i)?'':btn('Read trace '+(i+1),'fire-read:'+i)).join(' '));
+}
+function firePoster(on){
+ $('#opening').classList.toggle('fire-poster',on);
+ $('.opening-art').src=assetPath('arrival',on?'bonfire':'night');
+ $('.opening-title').textContent=on?'Bonfire':'Wildfire';
+ $('.opening-sub').textContent=on?'Seven stories by the fire':'A Hotel for Strangers';
+ $('#opening .opening-menu').hidden=on;
+ $('#fire-menu').hidden=!on;
+ (on?$('#fire-menu button'):$('[data-action="opening-fire"]')).focus();
 }
