@@ -37,6 +37,16 @@ After the sixth letter, **Pair the leaves** lets you match manuscripts by place.
 
 </details>
 
+### What the travelers leave behind
+
+Open **Travelers** and choose **Winter furniture** or **Winter recipes**. Earlier saves with a winter register unlock both collections on load.
+
+| The workshop | The cookbook |
+|---|---|
+| ![The six winter furnishings in the shop](documentation/screenshots/winter-furniture.png) | ![Winter recipes and pantry quantities](documentation/screenshots/winter-recipes.png) |
+
+Bring home a station clock, a printer’s type chest, a brass telescope, a ferry bench, a lemon tree or a walnut writing desk. Serve apple rolls and dark rye at breakfast, star-crouton soup and fish pie after the crossing, or honey cake and warm spiced milk for the night shift.
+
 ## Bonfire
 
 ![Bonfire entrance with Join the fire and Back to Wildfire](documentation/screenshots/bonfire-poster.png)
@@ -315,9 +325,9 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 ## Implemented scope
 
 - Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
-- 40 base recipes and ten optional Bonfire dishes, 75 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
+- 40 base recipes, ten Bonfire dishes and six Travelers dishes, 81 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
-- 2,216 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
+- 2,228 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
 - Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 

@@ -21,7 +21,13 @@ try{
  await page.locator('#opening').waitFor({timeout:20000});
  page.setDefaultTimeout(5000);
  const click=a=>page.locator('[data-action="'+a+'"]:visible').last().click();
- await snap('opening-buttons');
+ const checkColumns=async count=>{
+  const columns=await page.locator('.opening-menu .menu-line').evaluateAll(nodes=>nodes.map(n=>[...n.children].filter(b=>b.offsetWidth).map(b=>b.getBoundingClientRect().toJSON())));
+  assert.deepEqual(columns.map(c=>c.length),[count,3]);
+  assert.ok(columns[0][0].right<columns[1][0].left);
+  for(const col of columns)for(let i=1;i<col.length;i++)assert.ok(col[i].top>col[i-1].bottom&&col[i].bottom<=1000);
+ };
+ await checkColumns(2);await snap('opening-buttons');
  await click('opening-fire'); await snap('bonfire-poster');await click('fire-back');
  await page.locator('[data-action="opening-settings"]').click();
  await snap('settings-now');
@@ -32,7 +38,7 @@ try{
  await page.locator('[data-action="open:town"]').click({timeout:4000});await snap('town');
  await page.keyboard.press('Escape');
  await page.locator('[data-action="nav:kitchen"]').click({timeout:4000});await snap('kitchen');
- await page.reload();await page.locator('#opening').waitFor({timeout:25000});await snap('opening-return');
+ await page.reload();await page.locator('#opening').waitFor({timeout:25000});await checkColumns(3);await snap('opening-return');
  await click('opening-fire');await click('fire-enter');
  await page.keyboard.press('Escape');await click('nav:lobby');await click('open:bonfire');
  await snap('bonfire-stories');

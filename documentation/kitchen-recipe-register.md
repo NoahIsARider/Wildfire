@@ -1,6 +1,6 @@
 # Hotel recipe register
 
-50 original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility. Ten Bonfire dishes unlock after the bonfire gathering; their suppliers provide raw ingredients and bread is baked separately.
+56 original game recipes. These are authored hospitality gameplay records, not quotations from source books or literal kitchen instructions. Water and ordinary pans are implicit; every listed ingredient is a real inventory input. Recipe and regional ingredient ids retain save compatibility. Bonfire unlocks ten dishes. Travelers unlocks six winter recipes and access to their regional suppliers. Bake the bread separately for burgers and star croutons.
 
 ## Prepared dishes
 
@@ -24,6 +24,12 @@
 | Crisp fish burger | main / griddle | 2 × Warm bread; 2 × White fish fillets; 1 × Bread flour; 1 × Cooking oil; 1 × Garden herbs | 2 | 22 |
 | Garden bean burger | main / griddle | 3 × Warm bread; 2 × White beans; 1 × Carrots; 1 × Yellow onions; 1 × Cooking oil | 3 | 30 |
 | Mushroom and herb burger | main / griddle | 2 × Warm bread; 2 × Forest mushrooms; 1 × Farm eggs; 1 × Garden herbs; 1 × Cooking oil | 2 | 28 |
+| Cinnamon apple roll | baking / oven | 2 × Orchard apple; 1 × Cinnamon; 2 × Bread flour; 1 × Baker’s yeast; 1 × Fresh milk; 1 × Unsalted butter; 1 × Granulated sugar | 6 | 90 |
+| Dark seeded rye | bread / oven | 2 × Rye flour; 1 × Bread flour; 1 × Molasses; 1 × Caraway seed; 1 × Baker’s yeast; 1 × Pantry salt | 8 | 110 |
+| Creamy soup with star croutons | soup / range | 2 × Potatoes; 1 × Leeks; 2 × Fresh milk; 1 × Unsalted butter; 1 × Warm bread | 4 | 38 |
+| Midnight ferry fish pie | main / oven | 2 × White fish fillets; 3 × Potatoes; 1 × Fresh milk; 1 × Unsalted butter; 1 × Bread flour; 1 × Garden herbs | 4 | 58 |
+| Glazed honey cake | baking / oven | 2 × Orchard honey; 2 × Bread flour; 1 × Unsalted butter; 2 × Farm eggs; 1 × Baking powder; 1 × Granulated sugar | 6 | 52 |
+| Spiced warm milk | hot-drink / range | 2 × Fresh milk; 1 × Fresh ginger; 1 × Cinnamon; 1 × Orchard honey | 2 | 9 |
 | Apricot strudel | baking / oven | 1 × Apricot preserves; 1 × Bread flour; 1 × Unsalted butter; 1 × Granulated sugar | 4 | 50 |
 | Clam chowder | soup / range | 1 × Clams; 1 × Potatoes; 1 × Yellow onions; 1 × Fresh milk; 1 × Unsalted butter | 4 | 40 |
 | Cinnamon rolls | baking / oven | 1 × Cinnamon; 2 × Bread flour; 1 × Baker’s yeast; 1 × Unsalted butter; 1 × Granulated sugar; 1 × Fresh milk | 6 | 85 |
@@ -184,6 +190,48 @@ Maplewood bonfire supper.
 
 1. Chop and cook identified mushrooms until their moisture has steamed away.
 2. Bind with egg and herbs, shape and cook two patties; serve between slices of toast.
+
+### Cinnamon apple roll
+
+Station breakfast counter.
+
+1. Raise a soft milk dough while the diced apples soften in butter.
+2. Dust with cinnamon and sugar, roll up the filling and bake six spirals.
+
+### Dark seeded rye
+
+The printers’ night shift.
+
+1. Knead the rye and bread flours with yeast, salt and dark molasses.
+2. Leave the loaf to rise, press caraway seeds into the crust and bake before slicing.
+
+### Creamy soup with star croutons
+
+Observatory supper.
+
+1. Sweat the leek in butter, simmer with potatoes and mash with warm milk.
+2. Cut stars from a slice of bread, toast in the pan and float them on the soup.
+
+### Midnight ferry fish pie
+
+The crossing galley.
+
+1. Fold white fish and chopped herbs into a sauce of butter, flour and milk.
+2. Cover with mashed potatoes and bake until the fish is cooked and the ridges turn gold.
+
+### Glazed honey cake
+
+Winter garden tea table.
+
+1. Beat butter, eggs and half the honey together, fold in flour and baking powder and bake.
+2. Warm the remaining honey with sugar and a little water to glaze the cake.
+
+### Spiced warm milk
+
+A last cup for the night reader.
+
+1. Steep ginger and cinnamon in gently heated milk.
+2. Strain into two cups and stir in orchard honey.
 
 ### Apricot strudel
 
@@ -433,9 +481,9 @@ Common staples can be ordered from the pantry. Regional and identified wild ingr
 | Alpine thyme | 2 | $5 | mountainRecipe | 2 |
 | Apricot preserves | 3 | $6 | completed_vienna | 2 |
 | Clams | 3 | $9 | completed_maine | 2 |
-| Cinnamon | 3 | $4 | completed_writers, completed_lisbon | 2 |
-| Orchard honey | 3 | $5 | completed_cider | 2 |
-| Molasses | 3 | $5 | completed_bells | 2 |
+| Cinnamon | 3 | $4 | completed_writers, completed_lisbon, travelers | 2 |
+| Orchard honey | 3 | $5 | completed_cider, travelers | 2 |
+| Molasses | 3 | $5 | completed_bells, travelers | 2 |
 | Cornmeal | 3 | $5 | completed_west | 2 |
 | Peaches | 3 | $6 | completed_eden | 2 |
 | White beans | 3 | $5 | completed_ranch, completed_west, bonfire | 2 |
@@ -450,7 +498,7 @@ Common staples can be ordered from the pantry. Regional and identified wild ingr
 | Okra | 3 | $5 | completed_milltown | 2 |
 | Onions | 3 | $3 | completed_paris | 2 |
 | Garden peas | 3 | $5 | completed_country | 2 |
-| Caraway seed | 3 | $4 | completed_manor | 2 |
+| Caraway seed | 3 | $4 | completed_manor, travelers | 2 |
 | Chestnuts | 3 | $7 | completed_sanatorium | 2 |
 | Polenta | 3 | $5 | completed_venice | 2 |
 | Island oats | 3 | $4 | completed_island | 2 |
@@ -460,7 +508,7 @@ Common staples can be ordered from the pantry. Regional and identified wild ingr
 | Salt cod | 3 | $8 | completed_newfoundland | 2 |
 | Buttermilk | 3 | $5 | completed_wyoming | 2 |
 | Lentils | 3 | $4 | completed_ashenroad | 2 |
-| Rye flour | 3 | $4 | completed_prague | 2 |
+| Rye flour | 3 | $4 | completed_prague, travelers | 2 |
 | Roasted coffee | 3 | $7 | completed_lisbon | 2 |
 | Pearl barley | 3 | $4 | completed_suffolk | 2 |
 

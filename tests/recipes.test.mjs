@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {access} from 'node:fs/promises';
 import * as engine from '../src/engine.mjs';
-import {recipes,itemDefs,stock,kitchenStaples,bonfireRecipes,furnitureDefs} from '../src/content.mjs';
+import {recipes,itemDefs,stock,kitchenStaples,bonfireRecipes,winterRecipes,furnitureDefs} from '../src/content.mjs';
 import {literaryRegions} from '../src/literary-world.mjs';
 import {inventoryPath,artFiles,assetPath} from '../src/art.mjs';
 
-test('All fifty authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
- assert.equal(recipes.length,50);assert.equal(new Set(recipes.map(r=>r.id)).size,50);
+test('All fifty-six authored recipes remain obtainable items with real ingredients, preparation and varied batch sizes',()=>{
+ assert.equal(recipes.length,56);assert.equal(new Set(recipes.map(r=>r.id)).size,56);
  const categories=new Set(),yields=new Set(),times=new Set();
  for(const recipe of recipes){
   assert.ok(itemDefs[recipe.id],recipe.id);assert.ok(recipe.category&&recipe.station);
@@ -147,5 +147,31 @@ test('Every new kitchen staple uses its own real generated raster, never an unre
  for(const id of Object.keys(kitchenStaples)){
   const image=inventoryPath(id,itemDefs[id].icon),expected='assets/v3/icons/'+id+'.png';
   assert.equal(image,'/'+expected,id);assert.ok(artFiles.has(expected),id+' registered icon');await access(new URL('../'+expected,import.meta.url));
+ }
+});
+
+test('Travelers unlocks six kitchen orders independently of Bonfire and regional visits',()=>{
+ assert.deepEqual(winterRecipes.map(r=>r.id),['railroll','inkloaf','starsoup','ferrypie','glasscake','nightmilk']);
+ for(const r of winterRecipes){
+  assert.equal(r.unlock,'travelers');
+  assert.equal(itemDefs[r.id].icon,r.id);
+  const s=engine.newGame();s.place='kitchen';s.minutes=420;s.money=1000;s.inventory={};
+  s.flags.travelers=true;
+  for(const [id,n] of Object.entries(r.ingredients)){
+   if(id==='bread'){
+    for(const staple of ['flour','yeast','salt'])assert.ok(engine.buySupply(s,staple).ok);
+    assert.ok(engine.cook(s,'bread').ok);
+   }else while((s.inventory[id]||0)<n)assert.ok(engine.buySupply(s,id).ok,r.id+'/'+id);
+  }
+  s.flags.travelers=false;s.flags.bonfire=true;
+  const locked=engine.clone(s);assert.equal(engine.cook(s,r.id).ok,false);assert.deepEqual(s,locked);
+  s.flags.travelers=true;s.flags.bonfire=false;
+  assert.ok(engine.cook(s,r.id).ok);
+  const restored=engine.decodeSave(engine.encodeSave(s));
+  assert.equal(restored.inventory[r.id],r.portions);
+  restored.place='lobby';assert.ok(engine.checkIn(restored,'elias',0).ok);
+  const funds=restored.money;
+  assert.ok(engine.serve(restored,r.id).ok);assert.equal(restored.money,funds+r.price);
+  assert.equal(restored.inventory[r.id],r.portions-1);
  }
 });

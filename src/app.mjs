@@ -255,6 +255,9 @@ function roomCard(r,assign=false){
  const status=r.guest?`${esc(r.guest.name)} · ${r.guest.nights} night${r.guest.nights>1?'s':''}`:r.repair?'Window latch needs mending':r.dirty?'Waiting for fresh linen':'Ready for a stranger';
  return `<article class="card"><div class="number">ROOM ${r.number} ${matching&&assign?'· A GOOD FIT':''}</div>${img('furniture','bed','card-art')}<h3>${esc(r.name)}</h3><div class="room-status ${r.repair||r.dirty?'warn':'good'}">${status}</div><p>${({view:'Forest view',quiet:'Quiet corner',garden:'Garden view',affordable:'A simple, affordable room'})[r.trait]} · $${r.rate}/night<br>Comfort ${props.comfort} · Warmth ${props.warmth}${props.writing?' · Writing desk':''}</p>${assign?btn(`Offer room · $${Math.min(r.rate,g?.budget||r.rate)}`,`assign:${r.id}`,!!(r.guest||r.dirty||r.repair)):r.repair?btn('Mend · $12 + 2 timber',`repair:${r.id}`):r.dirty?btn('Prepare room · 20 min',`clean:${r.id}`):btn('Visit & arrange',`visitroom:${r.id}`,!!r.guest)}${!assign&&r.guest?'<p class="muted">Privacy, please. Visit after checkout.</p>':''}</article>`;
 }
+function editionOrder(d){
+ return d.unlock==='travelers'&&state.flags.travelers?2:d.unlock==='bonfire'&&state.flags.bonfire?1:0;
+}
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
@@ -305,7 +308,7 @@ function renderPanel(){
   html=`<div class="card-grid">${state.rooms.map(r=>roomCard(r,true)).join('')}</div>`;
  }else if(panel==='recipes'){
   heading('The family cookbook','FROM MABEL’S KITCHEN','Good food has a way of becoming a memory.');
-  html=recipes.filter(r=>r.unlock!=='bonfire'||state.flags.bonfire).sort((a,b)=>Number(b.unlock==='bonfire')-Number(a.unlock==='bonfire')).map(r=>{
+  html=recipes.filter(r=>!['bonfire','travelers'].includes(r.unlock)||state.flags[r.unlock]).sort((a,b)=>editionOrder(b)-editionOrder(a)).map(r=>{
    const unlocked=!r.unlock||state.flags[r.unlock],enough=Object.entries(r.ingredients).every(([id,n])=>(state.inventory[id]||0)>=n);
    return `<article class="row">${icon(r.id)}<div class="row-main"><h3>${r.name}${unlocked?'':' · not yet learned'}</h3><p>${r.origin}</p><p>${Object.entries(r.ingredients).map(([id,n])=>`${itemDefs[id].name} ${state.inventory[id]||0}/${n}`).join(' · ')}<br>${r.portions} portions · ${r.minutes} minutes</p></div>${btn(state.place==='kitchen'?'Cook':'Go to kitchen',state.place==='kitchen'?`cook:${r.id}`:'goto:kitchen',!unlocked||state.place==='kitchen'&&!enough)}</article>`;
   }).join('');
@@ -333,7 +336,7 @@ function renderPanel(){
   }
  }else if(panel==='catalog'){
   heading('Furniture with a little history','THE MAPLEWOOD WORKSHOP','A room is made by the things you choose to keep.');
-  html=`<div class="card-grid">${Object.entries(furnitureDefs).filter(([id,d])=>!d.unique&&!d.wall&&!['counter','fireplace'].includes(id)).map(([id,d])=>`<article class="card">${img(d.group,d.sprite,'card-art')}<h3>${d.name}</h3><p>${d.story}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · '+d.function:''}</p>${btn(d.unlock&&!state.flags[d.unlock]?(d.unlock==='bonfire'?'Join Bonfire':'Discover at the railway'):`Buy · $${d.price}`,`furniturebuy:${id}`,state.money<d.price||d.unlock&&!state.flags[d.unlock])}</article>`).join('')}</div>`;
+  html=`<div class="card-grid">${Object.entries(furnitureDefs).filter(([id,d])=>!d.unique&&!d.wall&&!['counter','fireplace'].includes(id)).sort((a,b)=>editionOrder(b[1])-editionOrder(a[1])).map(([id,d])=>`<article class="card">${img(d.group,d.sprite,'card-art')}<h3>${d.name}</h3><p>${d.story}</p><p>Comfort ${d.comfort||0} · Warmth ${d.warmth||0}${d.function?' · '+d.function:''}</p>${btn(d.unlock&&!state.flags[d.unlock]?(d.unlock==='travelers'?'Open Travelers':d.unlock==='bonfire'?'Join Bonfire':'Discover at the railway'):`Buy · $${d.price}`,`furniturebuy:${id}`,state.money<d.price||d.unlock&&!state.flags[d.unlock])}</article>`).join('')}</div>`;
  }else if(panel==='people'){
   heading('Lives beyond the hotel','PEOPLE & MEMORIES','Knowing someone takes more than knowing their name.');
   html=`<div class="card-grid">${characters.map(c=>`<article class="card">${portrait(c,'card-art')}<h3>${c.name}</h3><p>${c.role}<br>${(state.relationships[c.id]||0)>0?'You have shared a little time.':'There is still a story to discover.'}</p>${btn('Their story',`personstory:${c.id}`)}</article>`).join('')}</div>`;
@@ -507,7 +510,7 @@ document.addEventListener('click',async event=>{
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
  if(!opened&&!panel){
   if(el.dataset.action==='opening-winter'){firePoster(true,true);return;}
-  if(el.dataset.action==='winter-enter'){winterAction(state,'start');beginStory();winterView='desk';show('winter');return;}
+  if(el.dataset.action==='winter-enter'){winterAction(state,'start');state.flags.travelers=true;beginStory();winterView='desk';show('winter');return;}
   if(el.dataset.action==='opening-fire'){firePoster(true);return;}
   if(el.dataset.action==='fire-back'){firePoster(false);return;}
   if(el.dataset.action==='fire-enter'){state.flags.bonfire=true;beginStory();fireBook='';show('bonfire');return;}
@@ -1003,6 +1006,7 @@ function winterPage(){
     (rooms.map(r=>btn('Room '+r.number,'winter:host:'+r.id)).join(' ')||'<p>Prepare a vacant room first.</p>');
   }
   return '<p>A train has stopped somewhere in the snow. Each day a stranger brings you the beginning of a different book. All ten have been borrowed by the same missing reader.</p>'+next+
+   '<div>'+btn('Winter furniture','open:catalog')+' '+btn('Winter recipes','open:recipes')+'</div>'+
    (cs[5]?.replyDay<=state.day?btn('Pair the leaves · '+(w.pairs?.length||0)+' / 5','winter:pairs'):'')+'<h3>Night mail · '+cs.filter(c=>c.replyDay<=state.day).length+' / 10</h3>'+
    cs.map((c,i)=>'<article class="row"><div class="row-main">'+esc(winterTales[i].title)+'<br>'+esc(winterTales[i].name)+' · Room '+state.rooms[c.room].number+'</div>'+btn(c.replyDay<=state.day?'Letter':'Read','winter:read:'+i)+'</article>').reverse().join('');
  }

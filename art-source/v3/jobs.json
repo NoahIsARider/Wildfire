@@ -3720,7 +3720,7 @@
     "transparent": false,
     "status": "generated",
     "source": "art-source/v3/winter-0.png",
-    "prompt": "Cover art, dark blue empty negative space on LEFT 52% for lettering to be added later. RIGHT half only shows two adult travelers in long ochre coats seen from behind carrying books and suitcases up to a welcoming clapboard hotel on a snowy hillside under moon and birch.",
+    "prompt": "Hand-lettered golden winter title in the style of the Bonfire cover",
     "cropped": true,
     "extractionStatus": "cropped"
   },
@@ -3796,6 +3796,46 @@
     "status": "generated",
     "source": "art-source/v3/winter-5.png",
     "prompt": "Winter glasshouse botanical garden, lemon tree left, empty chair center, frosted glass door right, golden light",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-set-0",
+    "names": [
+      "clockcase",
+      "typecase",
+      "skyscope",
+      "ferryseat",
+      "lemonpot",
+      "readingdesk"
+    ],
+    "group": "winter-furniture",
+    "cols": 3,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/winter-set-0.png",
+    "prompt": "tall walnut grandfather station clock, squat brass-handled printers type drawer chest, brass telescope on three leg tripod, navy upholstered bench, potted lemon tree with yellow fruits, walnut writing desk with ink bottle and papers",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-set-1",
+    "names": [
+      "railroll",
+      "inkloaf",
+      "starsoup",
+      "ferrypie",
+      "glasscake",
+      "nightmilk"
+    ],
+    "group": "icons",
+    "cols": 3,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/winter-set-1.png",
+    "prompt": "apple swirl pastry roll, dark brown seeded loaf, creamy soup with star shaped croutons, fish pie in small baking dish, glazed golden honey cake, mug of warm milk with spice",
     "cropped": true,
     "extractionStatus": "cropped"
   }

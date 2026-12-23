@@ -88,8 +88,22 @@ export const bonfireRecipes=[
  {id:'beanburger',name:'Garden bean burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:3,litfood_ranch:2,carrot:1,onion:1,oil:1},portions:3,price:8,minutes:30,steps:['Mash white beans with grated carrot and finely chopped onion.','Shape three patties, brown them in oil and serve in toasted bread.']},
  {id:'mushroomburger',name:'Mushroom and herb burger',origin:'Maplewood bonfire supper',category:'main',station:'griddle',ingredients:{bread:2,mushroom:2,egg:1,herbs:1,oil:1},portions:2,price:9,minutes:28,steps:['Chop and cook identified mushrooms until their moisture has steamed away.','Bind with egg and herbs, shape and cook two patties; serve between slices of toast.']}
 ].map(recipe=>({...recipe,unlock:'bonfire'}));
-for(const recipe of bonfireRecipes){recipes.push(recipe);itemDefs[recipe.id]={name:recipe.name,icon:recipe.id,description:recipe.steps.join(' ')};}
+export const winterRecipes=[
+ {id:'railroll',name:'Cinnamon apple roll',origin:'Station breakfast counter',category:'baking',station:'oven',ingredients:{apple:2,litfood_writers:1,flour:2,yeast:1,milk:1,butter:1,sugar:1},portions:6,price:6,minutes:90,steps:['Raise a soft milk dough while the diced apples soften in butter.','Dust with cinnamon and sugar, roll up the filling and bake six spirals.']},
+ {id:'inkloaf',name:'Dark seeded rye',origin:'The printers’ night shift',category:'bread',station:'oven',ingredients:{litfood_prague:2,flour:1,litfood_bells:1,litfood_manor:1,yeast:1,salt:1},portions:8,price:4,minutes:110,steps:['Knead the rye and bread flours with yeast, salt and dark molasses.','Leave the loaf to rise, press caraway seeds into the crust and bake before slicing.']},
+ {id:'starsoup',name:'Creamy soup with star croutons',origin:'Observatory supper',category:'soup',station:'range',ingredients:{potato:2,leek:1,milk:2,butter:1,bread:1},portions:4,price:7,minutes:38,steps:['Sweat the leek in butter, simmer with potatoes and mash with warm milk.','Cut stars from a slice of bread, toast in the pan and float them on the soup.']},
+ {id:'ferrypie',name:'Midnight ferry fish pie',origin:'The crossing galley',category:'main',station:'oven',ingredients:{fish:2,potato:3,milk:1,butter:1,flour:1,herbs:1},portions:4,price:10,minutes:58,steps:['Fold white fish and chopped herbs into a sauce of butter, flour and milk.','Cover with mashed potatoes and bake until the fish is cooked and the ridges turn gold.']},
+ {id:'glasscake',name:'Glazed honey cake',origin:'Winter garden tea table',category:'baking',station:'oven',ingredients:{litfood_cider:2,flour:2,butter:1,egg:2,bakingpowder:1,sugar:1},portions:6,price:6,minutes:52,steps:['Beat butter, eggs and half the honey together, fold in flour and baking powder and bake.','Warm the remaining honey with sugar and a little water to glaze the cake.']},
+ {id:'nightmilk',name:'Spiced warm milk',origin:'A last cup for the night reader',category:'hot-drink',station:'range',ingredients:{milk:2,ginger:1,litfood_writers:1,litfood_cider:1},portions:2,price:5,minutes:9,steps:['Steep ginger and cinnamon in gently heated milk.','Strain into two cups and stir in orchard honey.']}
+].map(recipe=>({...recipe,unlock:'travelers'}));
+for(const recipe of [...bonfireRecipes,...winterRecipes]){recipes.push(recipe);itemDefs[recipe.id]={name:recipe.name,icon:recipe.id,description:recipe.steps.join(' ')};}
 export const furnitureDefs = {
+ clockcase:{name:'Station clock case',group:'winter-furniture',sprite:'clockcase',w:1.25,h:3.5,depth:.55,price:42,comfort:1,warmth:0,unlock:'travelers',story:'The station changed its timetable. Someone wound the old clock before bringing it here.'},
+ typecase:{name:'Printer’s type drawers',group:'winter-furniture',sprite:'typecase',w:2.1,h:2.25,depth:.65,price:36,comfort:1,warmth:0,unlock:'travelers',story:'Most compartments are empty. A few hold the letters nobody needed for the final line.'},
+ skyscope:{name:'Brass sky telescope',group:'winter-furniture',sprite:'skyscope',w:1.7,h:2.45,depth:.65,price:54,comfort:2,warmth:0,unlock:'travelers',story:'Three wooden legs, a brass tube, and a notebook for what the clouds allowed you to see.'},
+ ferryseat:{name:'Blue ferry bench',group:'winter-furniture',sprite:'ferryseat',w:2.9,h:1.6,depth:.8,price:30,comfort:3,warmth:0,unlock:'travelers',story:'The blue paint has worn thin where passengers waited with their bags between their feet.'},
+ lemonpot:{name:'Potted lemon tree',group:'winter-furniture',sprite:'lemonpot',w:1.55,h:2.6,depth:.5,price:28,comfort:2,warmth:0,unlock:'travelers',story:'Turn the pot a little each week. The branch nearest the window has already begun to lean.'},
+ readingdesk:{name:'Walnut writing desk',group:'winter-furniture',sprite:'readingdesk',w:2.5,h:2.15,depth:.8,price:46,comfort:1,warmth:0,function:'writing',unlock:'travelers',story:'A shallow drawer keeps unfinished pages flat. The key stays on the writer’s side of the desk.'},
  readingchaise:{name:'Orchard reading chaise',group:'bonfire-furniture',sprite:'readingchaise',w:3.4,h:2.1,depth:1,price:48,comfort:4,warmth:1,function:'reading',unlock:'bonfire',story:'Wide enough to put your feet up. The book may stay open when you fall asleep.'},
  emberlantern:{name:'Brass ember lantern',group:'bonfire-furniture',sprite:'emberlantern',w:.8,h:1.6,depth:.3,price:18,comfort:0,warmth:2,unlock:'bonfire',story:'Its glass remembers a thumbprint from the walk back from the fire.'},
  quiltbench:{name:'Patchwork quilt bench',group:'bonfire-furniture',sprite:'quiltbench',w:2.8,h:1.7,depth:.75,price:32,comfort:3,warmth:2,unlock:'bonfire',story:'The quilt is folded at one end so there is always room for someone else.'},
@@ -224,6 +238,9 @@ for(const [i,r] of literaryRegions.entries()){
 // The bonfire supplier brings the same counted white beans used on the ranch.
 // Keep the regional item id so existing pantry stock remains useful.
 stock.find(offer=>offer.id==='litfood_ranch').unlockAny.push('bonfire');
+for(const id of new Set(winterRecipes.flatMap(recipe=>Object.keys(recipe.ingredients).filter(id=>id.startsWith('litfood_'))))){
+ stock.find(offer=>offer.id===id).unlockAny.push('travelers');
+}
 for(const r of allLiteraryRegions){
  const legacy=['mountains','railway'].includes(r.id),characterId=legacy?r.id==='mountains'?'agnes':'ben':`reader_${r.id}`;
  r.characterId=characterId;

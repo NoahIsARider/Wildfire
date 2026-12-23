@@ -65286,7 +65286,7 @@
     "direction": "approved-ink-pixel-v3",
     "job": "winter-0",
     "extractionVersion": 3,
-    "sourceSha256": "0229d9e1f812b54255280e0446832f64a6ecc05497c00396672b86bc20663624",
+    "sourceSha256": "a605acfba09de230f29822f8feba4b93ffebc86a5eb5c2e2fbca6bece79a7b17",
     "sourceRect": [
       0,
       0,
@@ -65392,6 +65392,246 @@
       0,
       1586,
       992
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/clockcase.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      167,
+      480
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      172,
+      15,
+      339,
+      495
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/typecase.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      382,
+      361
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      577,
+      97,
+      959,
+      458
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/skyscope.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      321,
+      464
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      1124,
+      31,
+      1445,
+      495
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/ferryseat.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      449,
+      290
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      30,
+      667,
+      479,
+      957
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/lemonpot.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      369,
+      480
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      573,
+      528,
+      942,
+      1008
+    ]
+  },
+  {
+    "path": "assets/v3/winter-furniture/readingdesk.png",
+    "source": "art-source/v3/winter-set-0.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      465,
+      407
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-0",
+    "extractionVersion": 3,
+    "sourceSha256": "8be37c8aa1012f91a4f33e7bd412c2a8c582e1e6bebc870f1a964bbd4ca516d5",
+    "sourceRect": [
+      1043,
+      582,
+      1508,
+      989
+    ]
+  },
+  {
+    "path": "assets/v3/icons/railroll.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      399,
+      338
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      63,
+      100,
+      462,
+      438
+    ]
+  },
+  {
+    "path": "assets/v3/icons/inkloaf.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      428,
+      318
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      551,
+      107,
+      979,
+      425
+    ]
+  },
+  {
+    "path": "assets/v3/icons/starsoup.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      454,
+      353
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      1047,
+      97,
+      1501,
+      450
+    ]
+  },
+  {
+    "path": "assets/v3/icons/ferrypie.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      474,
+      346
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      24,
+      606,
+      498,
+      952
+    ]
+  },
+  {
+    "path": "assets/v3/icons/glasscake.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 4,
+    "operation": "crop-only",
+    "size": [
+      380,
+      341
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      572,
+      602,
+      952,
+      943
+    ]
+  },
+  {
+    "path": "assets/v3/icons/nightmilk.png",
+    "source": "art-source/v3/winter-set-1.png",
+    "cell": 5,
+    "operation": "crop-only",
+    "size": [
+      392,
+      404
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-set-1",
+    "extractionVersion": 3,
+    "sourceSha256": "fbb088e1c120d5a6a8c7d26797d95dd2e7aaf2178f96d35581fde03989479852",
+    "sourceRect": [
+      1104,
+      565,
+      1496,
+      969
     ]
   }
 ]

@@ -255,12 +255,11 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 .field-nav{top:3%}
 #dialog[data-panel=outing] .small-button{font-size:22px;padding-inline:36px}
 #dialog .row .plate-thumb{width:152px;height:95px;object-fit:cover;flex:none}
-#opening .menu-line{display:flex;gap:.65cqw;justify-content:center;width:100%}
-#opening .menu-line .opening-button{width:12.6cqw;height:6.3cqh;padding:0 .5cqw;font-size:min(2.55cqh,1.75cqw)}
-#opening .menu-line:first-child:has([hidden]) .opening-button{width:19.2cqw}
-#opening .opening-menu{margin-top:2cqh;gap:1cqh}
-#opening.winter-poster .opening-plate{top:21%;left:3%;width:46%}
-#opening.winter-poster .opening-title{display:block;font-size:min(8cqh,5cqw);line-height:1.24;text-wrap:balance}
+#opening .opening-menu{flex-direction:row;align-items:flex-start;justify-content:center;margin-top:1.6cqh;gap:1cqw}
+#opening .menu-line{display:flex;flex-direction:column;align-items:center;gap:.85cqh}
+#opening .menu-line .opening-button{width:17.6cqw;height:6.2cqh;padding:0 1cqw;font-size:min(2.55cqh,1.75cqw)}
+#opening.winter-poster .opening-plate{top:62%;left:3%;width:46%}
+
 #winter-menu:not([hidden]){display:grid;justify-content:center;gap:1cqh;margin-top:4cqh}
 #dialog[data-panel=winter] .small-button{max-width:100%;height:auto;white-space:normal;padding:13px 32px;margin:5px 0}
 #dialog[data-panel=winter] p{white-space:pre-line;line-height:1.48}

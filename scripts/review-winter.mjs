@@ -24,6 +24,9 @@ try{
  await click('opening-winter');await snap('winter-poster');await click('winter-enter');
  const escape=()=>page.keyboard.press('Escape');
  const sleep=async()=>{await escape();await click('open:settings');await click('open:sleep');await click('sleep');await escape();await click('open:winter')};
+ await click('open:catalog');await snap('winter-furniture');
+ await escape();await click('open:winter');await click('open:recipes');await snap('winter-recipes');
+ await escape();await click('open:winter');
  for(let i=0;i<10;i++){
   console.log('Chapter',i+1);
   const host=page.locator('[data-action^="winter:host:"]').first();

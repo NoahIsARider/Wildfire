@@ -496,7 +496,7 @@ export function validateSave(value){
  validateLiteraryState(s.literary);
  s.season=seasonFor(s.day);
  validateTown(s);
- validateWinter(s);validateFire(s);validateOutings(s);
+ validateWinter(s);if(s.winter)s.flags.travelers=true;validateFire(s);validateOutings(s);
  s.festivals=validateFestivalRecord(s.festivals,s.day);
  if(!s.garden||typeof s.garden!=='object'||Array.isArray(s.garden))s.garden={};
  for(const [bedId,bed] of Object.entries(s.garden)){
