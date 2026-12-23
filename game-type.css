@@ -217,7 +217,7 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #opening .opening-sub{margin:0;font-size:3.1cqh;line-height:1.2}
 #opening .opening-menu{margin:1.1cqh 0 0;align-items:center;gap:.65cqh}
 #opening .opening-button{width:23cqw;min-width:0;height:5.8cqh;padding:0 2cqw;font-size:min(2.6cqh,1.8cqw);text-align:center}
-#opening .opening-button:focus-visible{outline-offset:3px}
+#opening .opening-button:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;transform:none}
 #loading .loading-plate{bottom:6%;left:10%;width:490px}
 #loading .loading-art{animation:none}
 #opening .opening-plate{top:66.5%}
@@ -251,7 +251,18 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #dialog[data-panel=outing] #dialog-header{display:none}
 #dialog[data-panel=outing] #dialog-body{position:relative;max-height:none;height:100%;padding:0;overflow:hidden}
 .field-art{display:block;width:100%;height:100%}
-.field-nav,.field-stops,.field-end{position:absolute;left:2%;right:2%;display:flex;align-items:center;justify-content:space-between}
-.field-nav{top:3%}.field-stops{bottom:5%;justify-content:space-around}.field-end{bottom:15%;justify-content:center}
+.field-nav{position:absolute;left:2%;right:2%;display:flex;align-items:center;justify-content:space-between}
+.field-nav{top:3%}
 #dialog[data-panel=outing] .small-button{font-size:22px;padding-inline:36px}
 #dialog .row .plate-thumb{width:152px;height:95px;object-fit:cover;flex:none}
+#opening .menu-line{display:flex;gap:.65cqw;justify-content:center;width:100%}
+#opening .menu-line .opening-button{width:12.6cqw;height:6.3cqh;padding:0 .5cqw;font-size:min(2.55cqh,1.75cqw)}
+#opening .menu-line:first-child:has([hidden]) .opening-button{width:19.2cqw}
+#opening .opening-menu{margin-top:2cqh;gap:1cqh}
+#opening.winter-poster .opening-plate{top:21%;left:3%;width:46%}
+#opening.winter-poster .opening-title{display:block;font-size:min(8cqh,5cqw);line-height:1.24;text-wrap:balance}
+#winter-menu:not([hidden]){display:grid;justify-content:center;gap:1cqh;margin-top:4cqh}
+#dialog[data-panel=winter] .small-button{max-width:100%;height:auto;white-space:normal;padding:13px 32px;margin:5px 0}
+#dialog[data-panel=winter] p{white-space:pre-line;line-height:1.48}
+#dialog[data-panel=outing] .field-word{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:#ffefd0;font:700 29px/1.26 WildfireHand,serif;cursor:pointer;padding:12px;max-width:30%;text-wrap:balance;text-shadow:-1px -1px 1px #211707,1px -1px 1px #211707,-1px 1px 1px #211707,1px 1px 1px #211707,0 2px 2px #1c1209,0 0 4px #180e08,0 0 7px #180e08,0 0 12px #180e08}
+#dialog[data-panel=outing] .field-word:is(:hover,:focus-visible){color:#ffda74;text-decoration:underline;text-underline-offset:5px}

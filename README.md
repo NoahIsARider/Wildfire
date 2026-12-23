@@ -8,11 +8,40 @@ Some people come to stay. Some come to begin again.
 
 A literary hotel in a small New England town, October 1975. Six guest rooms, one kitchen, a bear asleep by the hearth and a dog who follows you out to the garden. Guests arrive wanting a view, a desk, quiet, warmth or a bed they can afford. You decide which room to give them and what to cook.
 
+## If on a Winter’s Night, the Travelers
+
+![Two travelers walk toward a lit hotel in the snow](documentation/screenshots/winter-poster.png)
+
+A porter has two keys. The station has been closed for eleven winters. Before you can ask which door still opens, the novel stops.
+
+Choose **Travelers → Open the register** in the [current source build](#run). The published 0.4.0 downloads predate this expansion. You can begin in any season, with or without Bonfire. Your hotel keeps its calendar and your existing guests.
+
+These ten original beginnings take their cue from Italo Calvino’s *If on a winter’s night a traveler*. The reader in this hotel has left a trace in every manuscript. Two visitors remember each place differently.
+
+| The station | The printshop |
+|---|---|
+| ![A stopped clock and a train in the snow](documentation/screenshots/winter-1.png) | ![A lamp over the printing press](documentation/screenshots/winter-2.png) |
+| **The observatory** | **The ferry** |
+| ![The telescope above the town](documentation/screenshots/winter-3.png) | ![An empty wheelhouse on the frozen river](documentation/screenshots/winter-4.png) |
+
+![The last manuscript in the winter garden](documentation/screenshots/winter-5.png)
+
+At the front desk or in the garden, offer a clean day room to one traveler each day. The visit earns no rent and leaves the room to be prepared again. Follow the handwritten clues in the picture, choose a continuation and return for the morning letter. You can pause between clues.
+
+After the sixth letter, **Pair the leaves** lets you match manuscripts by place. Five pairs uncover a short extra beginning. The bookbinder offers three ways to finish the collection once all ten replies arrive.
+
+<details>
+<summary>Inside the register · contains story spoilers</summary>
+
+![Paired pages and the eleventh beginning](documentation/screenshots/winter-pairs.png)
+
+</details>
+
 ## Bonfire
 
 ![Bonfire entrance with Join the fire and Back to Wildfire](documentation/screenshots/bonfire-poster.png)
 
-Choose **Bonfire · DLC → Join the fire** from the title screen. The expansion is bundled with the game. It opens in your current season, or starts your first one. Visit the front desk or garden and select **Bonfire**. Each trace costs five minutes. After three traces, a fifteen-minute decision determines which letter you can read there the following day. A decision stays with that save.
+Choose **Bonfire → Join the fire** from the title screen. The expansion is bundled with the game. It opens in your current season, or starts your first one. Visit the front desk or garden and select **Bonfire**. Each trace costs five minutes. After three traces, a fifteen-minute decision determines which letter you can read there the following day. A decision stays with that save.
 
 The next morning, follow the letter to the front desk, garden, kitchen or dining hall. The person who comes back remembers your decision. Choose a vacant room for a free 45-minute visit. You can host one visitor each day, and the room needs cleaning before it can earn its keep again. Each visitor leaves a second letter the following morning.
 
@@ -288,7 +317,7 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 - Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
 - 40 base recipes and ten optional Bonfire dishes, 75 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
-- 2,210 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
+- 2,216 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
 - Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 

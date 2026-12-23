@@ -3708,5 +3708,95 @@
     "prompt": "Four isolated hand inked Bonfire objects in a two by two grid",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-0",
+    "names": [
+      "winter-0"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-0.png",
+    "prompt": "Cover art, dark blue empty negative space on LEFT 52% for lettering to be added later. RIGHT half only shows two adult travelers in long ochre coats seen from behind carrying books and suitcases up to a welcoming clapboard hotel on a snowy hillside under moon and birch.",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-1",
+    "names": [
+      "winter-1"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-1.png",
+    "prompt": "Deserted snowbound railway station, antique clock left, bench and lost suitcase middle, glowing red train in distance right",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-2",
+    "names": [
+      "winter-2"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-2.png",
+    "prompt": "Warm old letterpress printshop, drawers of lead type left, massive vintage printing press center, scattered blank pages on right, frosted windows",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-3",
+    "names": [
+      "winter-3"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-3.png",
+    "prompt": "Hilltop observatory interior, star chart left, huge brass telescope center, snowy city through dome right",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-4",
+    "names": [
+      "winter-4"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-4.png",
+    "prompt": "River ferry deck at twilight, coiled rope left, cabin with lantern center, dark river and ice right",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "winter-5",
+    "names": [
+      "winter-5"
+    ],
+    "group": "arrival",
+    "cols": 1,
+    "rows": 1,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/winter-5.png",
+    "prompt": "Winter glasshouse botanical garden, lemon tree left, empty chair center, frosted glass door right, golden light",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

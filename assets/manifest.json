@@ -65273,5 +65273,125 @@
       1212,
       1174
     ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-0.png",
+    "source": "art-source/v3/winter-0.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-0",
+    "extractionVersion": 3,
+    "sourceSha256": "0229d9e1f812b54255280e0446832f64a6ecc05497c00396672b86bc20663624",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-1.png",
+    "source": "art-source/v3/winter-1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-1",
+    "extractionVersion": 3,
+    "sourceSha256": "ece6410972c8071963e730bc71469e52485205b885a11daca35867fb5dc49543",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-2.png",
+    "source": "art-source/v3/winter-2.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-2",
+    "extractionVersion": 3,
+    "sourceSha256": "478763b5cff4a6e52a17991c773011532deb723f5bd04c9ebba28dbfda67bb8e",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-3.png",
+    "source": "art-source/v3/winter-3.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-3",
+    "extractionVersion": 3,
+    "sourceSha256": "a4ec8fa824535dbddad632124090de0a51ab9f88c9f8c85dce7af3c4f606f39a",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-4.png",
+    "source": "art-source/v3/winter-4.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-4",
+    "extractionVersion": 3,
+    "sourceSha256": "e23f63f8384589e4c10e208a42d472b1eae95aff37f5baff9c3cacbbc17265d8",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
+  },
+  {
+    "path": "assets/v3/arrival/winter-5.png",
+    "source": "art-source/v3/winter-5.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      1586,
+      992
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "winter-5",
+    "extractionVersion": 3,
+    "sourceSha256": "02c90cffa038a51f057f1c9eb0ee3e7e8699ac0152806064c0b6791bfb01711b",
+    "sourceRect": [
+      0,
+      0,
+      1586,
+      992
+    ]
   }
 ]

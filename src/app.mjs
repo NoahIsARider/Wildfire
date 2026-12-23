@@ -68,6 +68,7 @@ function renderTime(){
 function renderHUD(){
  const gathering=engine.practiceActivityStatus(state),gatherLabel=gathering?`Gathering · until ${Math.floor(gathering.endMinute/60)%12||12}:${String(Math.floor(gathering.endMinute%60)).padStart(2,'0')}`:'House gatherings';
  const townButton=$('[data-action="open:town"]');
+ $('[data-action="open:winter"]').hidden=!state.winter;
  const localPlate=outings[state.place]?.base;
  $('[data-action="open:plates"]').hidden=!(localPlate||(!state.flags.bonfire&&['garden','lobby'].includes(state.place)));
  $('[data-action="open:bonfire"]').hidden=!state.flags.bonfire||!!localPlate;
@@ -257,7 +258,10 @@ function roomCard(r,assign=false){
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
- if(panel==='plates'){
+ if(panel==='winter'){
+  heading('The Travelers','WINTER',winterTitle);
+  html=winterPage();
+ }else if(panel==='plates'){
   heading('Illustrated journeys','THE HOTEL REGISTER','Follow three details. Leave a decision in the register.');
   html=Object.entries(outings).filter(([id,o])=>canVisit(id)).map(([id,o])=>{
    const record=state.outings?.[id];
@@ -502,6 +506,8 @@ document.addEventListener('click',async event=>{
  if(!startupReady)return;
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;
  if(!opened&&!panel){
+  if(el.dataset.action==='opening-winter'){firePoster(true,true);return;}
+  if(el.dataset.action==='winter-enter'){winterAction(state,'start');beginStory();winterView='desk';show('winter');return;}
   if(el.dataset.action==='opening-fire'){firePoster(true);return;}
   if(el.dataset.action==='fire-back'){firePoster(false);return;}
   if(el.dataset.action==='fire-enter'){state.flags.bonfire=true;beginStory();fireBook='';show('bonfire');return;}
@@ -513,7 +519,24 @@ document.addEventListener('click',async event=>{
   return;
  }
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='paper'){
+ if(action==='winter'){
+  const i=Number(arg2),w=state.winter;
+  if(arg==='match'){
+   wrongPair=!pairLeaves(state,leaf,i);
+   if(!wrongPair){winterView='pairs';save();}
+  }else if(['host','inspect','choose','end'].includes(arg)){
+   const changed=arg==='inspect'&&leaf!==w.chapters.length-1?false:winterAction(state,arg,i);
+   if(!changed&&!(arg==='inspect'&&w.chapters[leaf]?.seen.includes(i)))return;
+   if(arg==='host')leaf=w.chapters.length-1;
+   if(changed)engine.advance(state,{host:20,inspect:5,choose:15,end:45}[arg]);
+   winterView=arg==='end'?'bind':arg==='inspect'?'note':'read';
+   clue=i;rerender();
+  }else{
+   if(arg2!==undefined)leaf=i;
+   winterView=arg;wrongPair=false;
+  }
+  show('winter');
+ }else if(action==='paper'){
   const d=$('#dialog');d.dataset.pad=d.dataset.pad==='board'?'book':'board';
   el.textContent=d.dataset.pad==='board'?'Daybook':'Clipboard';
  }else if(action==='excursion'){
@@ -588,7 +611,7 @@ document.addEventListener('click',async event=>{
  else if(action==='lit-order'){alterDraft(readingRegion,arg,Number(arg2));renderPanel();}
  else if(action==='lit-bridge')apply(engine.repairBridge(state));
  else if(action==='close')closePanel();
- else if(action==='open')show(arg);
+ else if(action==='open'){if(arg==='winter')winterView='desk';show(arg);}
  else if(action==='nav'||action==='goto')navigate(arg);
  else if(action==='tab'){tab=arg;renderPanel();}
  else if(action==='guest'){selectedGuest=arg;show('checkin');}
@@ -653,7 +676,7 @@ const keyDirections={w:'north',ArrowUp:'north',s:'south',ArrowDown:'south',a:'we
 document.addEventListener('keydown',event=>{
  if(startupReady&&!opened&&!panel){
   if(event.key==='Escape'){firePoster(false);return;}
-  if(event.key==='Enter'&&!event.target.closest('#fire-menu,[data-action="opening-fire"],[data-action="opening-guide"],[data-action="opening-settings"]')){event.preventDefault();beginStory();}
+  if(event.key==='Enter'&&!event.target.closest('#winter-menu,[data-action="opening-winter"],#fire-menu,[data-action="opening-fire"],[data-action="opening-guide"],[data-action="opening-settings"]')){event.preventDefault();beginStory();}
   return;
  }
  if(!startupReady){
@@ -897,14 +920,16 @@ function firePage(){
  r.seen.length===3?'<p>'+esc(t.question)+'</p>'+t.choices.map((c,i)=>btn(esc(c.label),'fire-choose:'+i)).join(' '):
  t.clues.map((_,i)=>r.seen.includes(i)?'':btn('Read trace '+(i+1),'fire-read:'+i)).join(' '));
 }
-function firePoster(on){
+function firePoster(on,winter=false){
+ $('#opening').classList.toggle('winter-poster',winter);
+ $('#winter-menu').hidden=!winter;
  $('#opening').classList.toggle('fire-poster',on);
- $('.opening-art').src=assetPath('arrival',on?'bonfire':'night');
- $('.opening-title').textContent=on?'Bonfire':'Wildfire';
- $('.opening-sub').textContent=on?'Seven stories by the fire':'A Hotel for Strangers';
+ $('.opening-art').src=assetPath('arrival',winter?'winter-0':on?'bonfire':'night');
+ $('.opening-title').textContent=winter?winterTitle:on?'Bonfire':'Wildfire';
+ $('.opening-sub').textContent=winter?'Ten unfinished novels':on?'Seven stories by the fire':'A Hotel for Strangers';
  $('#opening .opening-menu').hidden=on;
- $('#fire-menu').hidden=!on;
- (on?$('#fire-menu button'):$('[data-action="opening-fire"]')).focus();
+ $('#fire-menu').hidden=!on||winter;
+ (winter?$('#winter-menu button'):on?$('#fire-menu button'):$('[data-action="opening-fire"]')).focus();
 }
 
 function outcome(o,day){
@@ -925,8 +950,8 @@ function outingPage(){
   const order=trip==='odyssey'?[2,0,1]:[0,1,2];
   return '<img class="field-art" alt="'+esc(o.title)+'" src="'+plateArt(trip)+'">'+
    '<div class="field-nav">'+btn('Scenes','open:plates')+btn(o.title,'field:intro')+btn('Close','close')+'</div>'+
-   '<div class="field-stops">'+order.map(i=>btn((r.seen.includes(i)?'✓ ':'')+esc(o.stops[i].label),'field:'+i)).join('')+'</div>'+
-   (r.seen.length===3?'<div class="field-end">'+btn(done?(o.item?'Keepsake':'Record'):'Decide','field:decision')+'</div>':'');
+   order.map(i=>fieldWord(trip,i,o.stops[i].label,'field:'+i,r.seen.includes(i))).join('')+
+   (r.seen.length===3?fieldWord(trip,3,done?(o.item?'Keepsake':'Record'):'Decide','field:decision'):'');
  }
  const stop=o.stops[Number(note)];
  return '<p>'+esc(stop?stop.text:note==='intro'?o.intro:'The visit is coming to an end.')+'</p>'+
@@ -934,4 +959,84 @@ function outingPage(){
    r.seen.length===3?'<p>Choose a parting gesture · 15 min</p>'+o.choices.map((c,i)=>btn(esc(c.label),'field-end:'+i)).join(' '):
    '<p>'+r.seen.length+' / 3 observations · 5 min each</p>')+
   '<div>'+btn('Back to the scene','open:outing')+' '+btn('Scenes','open:plates')+'</div>';
+}
+import {winterAction,pairLeaves} from './winter-engine.mjs';
+import {winterTales} from './winter-tales.mjs';
+import {binding,interludes} from './winter-binding.mjs';
+
+const winterTitle='If on a Winter’s Night, the Travelers';
+let winterView='desk',leaf=0,clue=0,wrongPair=false;
+const fieldAnchors={
+ solitude:[[16,45],[39,67],[73,80]],odyssey:[[43,48],[81,53],[15,58]],
+ life:[[27,55],[44,27],[81,48]],stoner:[[21,36],[55,62],[76,45]],
+ mountain:[[21,65],[52,40],[77,68]],androids:[[24,63],[51,50],[78,53]],
+ catch22:[[23,54],[48,35],[76,26]],island:[[24,60],[49,72],[82,42]],
+ railway:[[18,41],[48,60],[78,68]],venice:[[21,38],[46,61],[79,30]],maine:[[24,53],[47,70],[80,47]],
+ station:[[18,42],[46,70],[78,50]],press:[[16,48],[49,42],[81,56]],
+ film:[[44,67],[22,45],[77,41]],proof:[[47,40],[76,55],[17,47]],alibi:[[45,44],[82,61],[19,48]],choir:[[22,60],[48,43],[81,52]],reader:[[44,63],[79,31],[20,52]],
+ dome:[[20,50],[51,37],[80,54]],boat:[[18,67],[50,46],[80,38]],glass:[[19,52],[49,65],[78,42]]
+};
+function fieldWord(id,i,text,action,seen=false){
+ const [x,y]=fieldAnchors[id][i]||[50,19];
+ return '<button class="field-word" style="left:'+x+'%;top:'+y+'%" data-action="'+action+'">'+(seen?'✓ ':'')+esc(text)+'</button>';
+}
+const winterWords=[
+ ['Read the clock','Open the locker','Try the second key'],['Lift the type','Count the lines','Search the case'],
+ ['Watch the transit','Check the figures','Focus the lens'],['Read the stain','Catch the coin','Ask Sol'],
+ ['Inspect the bulb','Follow the vine','Open the catalogue'],['Unwind the film','Listen for the cue','Hold the last frame'],
+ ['Feel the impression','Read the proof','Sort the scraps'],['Dust the print','Check the bill','Warm the leaf'],
+ ['Hum the low note','Open the programme','Unfold the boat'],['Lift the scarf','Look through the glass','Turn the cover']
+];
+function winterPage(){
+ const w=state.winter,cs=w.chapters,n=cs.length,last=cs.at(-1),back=btn('Register','winter:desk');
+ const home=['garden','lobby'].includes(state.place);
+ if(winterView==='pairs'||winterView==='pair')return pairingDesk(w,back);
+ if(winterView==='desk'){
+  let next='';
+  if(!home)next='<p>Return to the front desk or garden to admit a traveler.</p>';
+  else if(last&&last.choice===undefined)next=btn('Resume · '+esc(winterTales[n-1].name),'winter:read:'+(n-1));
+  else if(last&&last.replyDay>state.day)next='<p>The night mail arrives tomorrow. Turn in from Settings.</p>';
+  else if(n===10)next=btn(w.ending===undefined?'The bookbinder':state.day>w.day?'Final letter · Read':'Final letter tomorrow','winter:bind');
+  else{
+   const rooms=state.rooms.filter(vacant);
+   next='<h3>'+esc(winterTales[n].name)+' is waiting</h3><p>Offer a free reading room · 20 min. Clean it afterward.</p>'+
+    (rooms.map(r=>btn('Room '+r.number,'winter:host:'+r.id)).join(' ')||'<p>Prepare a vacant room first.</p>');
+  }
+  return '<p>A train has stopped somewhere in the snow. Each day a stranger brings you the beginning of a different book. All ten have been borrowed by the same missing reader.</p>'+next+
+   (cs[5]?.replyDay<=state.day?btn('Pair the leaves · '+(w.pairs?.length||0)+' / 5','winter:pairs'):'')+'<h3>Night mail · '+cs.filter(c=>c.replyDay<=state.day).length+' / 10</h3>'+
+   cs.map((c,i)=>'<article class="row"><div class="row-main">'+esc(winterTales[i].title)+'<br>'+esc(winterTales[i].name)+' · Room '+state.rooms[c.room].number+'</div>'+btn(c.replyDay<=state.day?'Letter':'Read','winter:read:'+i)+'</article>').reverse().join('');
+ }
+ if(winterView==='bind'){
+  const f=binding(state),o=f.options[w.ending];
+  return back+(o?outcome(o,w.day)+'<details><summary>Bound index</summary><p>'+esc(f.intro)+'</p></details>':'<p>'+esc(f.intro)+'</p>'+f.options.map((a,i)=>btn(esc(a.label),'winter:end:'+i)).join(' '));
+ }
+ const t=winterTales[leaf],c=cs[leaf],site=leaf%5,location=['station','press','dome','boat','glass','film','proof','alibi','choir','reader'][leaf];
+ if(winterView==='scene'){
+  $('#dialog').dataset.panel='outing';
+  return '<img class="field-art" alt="'+location+'" src="'+assetPath('arrival','winter-'+(site+1))+'"><div class="field-nav">'+back+btn(esc(t.title),'winter:read')+btn('Close','close')+'</div>'+
+   winterWords[leaf].map((label,i)=>fieldWord(location,i,label,'winter:inspect:'+i,c.seen.includes(i))).join('')+
+   (c.seen.length===3?fieldWord(location,3,'Read the pages','winter:read'):'');
+ }
+ const decision=c.choice===undefined&&c.seen.length===3?'<p>'+esc(t.question)+'</p>'+t.choices.map((a,i)=>btn(esc(a.label),'winter:choose:'+i)).join(' '):'';
+ const explore=btn('Visit the scene · '+c.seen.length+' / 3','winter:scene');
+ if(winterView==='note')return back+'<h3>'+esc(winterWords[leaf][clue])+'</h3><p>'+esc(t.clues[clue])+'</p>'+explore+decision;
+ const o=t.choices[c.choice],arrived=c.replyDay<=state.day;
+ const archive='<h3>'+esc(t.title)+'</h3><p>'+esc(t.opening)+'</p>'+c.seen.map(i=>'<p>'+esc(t.clues[i])+'</p>').join('');
+ return back+(o?'<h3>'+esc(o.label)+'</h3><p>'+esc(o.result)+'</p>'+(arrived?'<h3>Night mail</h3><p>'+esc(o.letter)+'</p>'+(leaf%2?'<h3>The missing reader · '+((leaf+1)/2)+'</h3><p>'+esc(interludes[(leaf-1)/2])+'</p>':''):'<p>A letter will arrive tomorrow.</p>')+explore+'<details><summary>Reread the manuscript</summary>'+archive+'</details>':archive+explore+decision);
+}
+const marginalia=[
+ 'The brass key catches in a sprocket hole. Hold the strip against the clock and the porter walks six minutes into the past, carrying your case.',
+ 'Both proofs have a nick where the comma should be. Through it you see the bride taking a breath long enough to change her mind.',
+ 'The fingerprint is a spiral galaxy until you smell the flour. You have been standing at a kitchen window with your eye to a telescope.',
+ 'When the river reaches the stain, the folded programme floats. There is a seat on the boat for every voice in the chorus, including the one that broke.',
+ 'A root has gone clean through the catalogue. Between two pages of names the gardener has pencilled a single instruction. Leave room.'
+];
+function pairingDesk(w,back){
+ const pairs=w.pairs||[];
+ if(winterView==='pair')return btn('All pairs','winter:pairs')+'<h3>'+esc(winterTales[leaf].title)+'</h3><p>'+esc(winterTales[leaf].opening)+'</p><p>Which later manuscript returns to this place?</p>'+
+ (wrongPair?'<p>The edges do not meet. Try another leaf.</p>':'')+
+ [8,5,9,7,6].filter(i=>w.chapters[i]?.replyDay<=state.day&&!pairs.includes(i-5)).map(i=>btn(esc(winterTales[i].title),'winter:match:'+i)).join(' ');
+ return back+'<p>Pair two manuscripts set in the same place. More pages arrive with the night mail.</p>'+
+ (pairs.length===5?'<h3>The eleventh beginning</h3><p>You borrow the hotel register. There is a wet ring where the reader set down her tea. You put your cup in it. Outside, the last bus reverses slowly through the snow, its red lamps making two small corrections to the dark. You write the date. For once the next sentence waits for you.</p>':'')+
+ [0,1,2,3,4].map(i=>pairs.includes(i)?'<h3>'+esc(winterTales[i].name)+' &amp; '+esc(winterTales[i+5].name)+'</h3><p>'+marginalia[i]+'</p>':btn(esc(winterTales[i].title),'winter:pair:'+i)).join(' ');
 }
