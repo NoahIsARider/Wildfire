@@ -172,3 +172,27 @@ test('Construction repairs an invalid source area and removing it restores the a
  const restored=director.get(character.id);assert.deepEqual(restored.anchor,{x:12,y:8});assert.equal(restored.x,before.x);assert.equal(restored.y,before.y);
  run(director,35,{},view=>legal(view,layouts));assert.ok(gap(director.get(character.id),character)<2.8,'The existing NPC walks back toward the restored work area');
 });
+import {venuePeople,venueLine} from '../src/actors.mjs';
+import {characters} from '../src/content.mjs';
+import {newGame,talk,isGuestResting} from '../src/engine.mjs';
+for(const [place,id] of Object.entries({lounge:'leo',conservatory:'june',bookshop:'arthur',quay:'nora'})){
+ test(place+' resident walks safely, shares relationships and changes conversation each day',()=>{
+  const s=newGame();s.place=place;s.player={x:18,y:15.5,direction:'north'};
+  const people=venuePeople(s,characters,new Map(),isGuestResting);
+  assert.deepEqual(people.map(p=>p.id),[id]);
+  assert.deepEqual(venuePeople(s,characters,new Map([[id,{place:'library'}]])),[]);
+  assert.deepEqual(venuePeople(s,characters,new Map(),()=>true),[]);
+  const {director}=fixture({place,characters:people,player:s.player,layouts:s.layouts});
+  const start=director.get(id);
+  let walked=false;
+  run(director,10,{},view=>{legal(view,s.layouts);const a=director.get(id);walked||=a.moving&&a.frame>0&&gap(start,a)>.25;});
+  assert.ok(walked);
+  const before=s.relationships[id]||0;
+  assert.ok(talk(s,id,0).ok);assert.ok(talk(s,id,1).ok);
+  assert.equal(s.relationships[id],before+1);
+  const lines=new Set();
+  for(s.day=1;s.day<=3;s.day++)for(const choice of [undefined,0,1])lines.add(venueLine(s,id,choice));
+  assert.equal(lines.size,9);
+  s.place='lobby';assert.equal(venuePeople(s,characters),null);assert.equal(venueLine(s,id),'');
+ });
+}

@@ -18,11 +18,11 @@ const materials={
 };
 const pointFor=obj=>obj.approach||{x:obj.x+objectDef(obj.type).w/2,y:obj.y+.3};
 export function groundProfile(place,season){
- const ground=place==='mountains'||place==='garden'&&season==='Winter'?'lavendersnow':place==='railway'?'forest':regionById[place]?.ground||'meadow';
+ const ground=place==='quay'?'cobble':place==='mountains'||place==='garden'&&season==='Winter'?'lavendersnow':place==='railway'?'forest':regionById[place]?.ground||'meadow';
  const [material,repeat,trail]=ground==='forest'?['forest-loam',350,'packed-dirt']:materials[ground]||materials.meadow;
- const coastal=!!regionById[place]?.coast;
- const shore=coastal?(regionById[place]?.urban?'quay':'surf'):place==='mountains'?'snow-bank':'stream-bank';
- return {material,repeat,trail,shore,coastal,winter:ground==='lavendersnow',urban:!!regionById[place]?.urban,paved:['old-cobble','terracotta-paving','worn-asphalt'].includes(material),courtyard:['university','estate','manor'].includes(place),art:assetPath('ground-v4',material)};
+ const coastal=place==='quay'||!!regionById[place]?.coast;
+ const shore=coastal?(place==='quay'||regionById[place]?.urban?'quay':'surf'):place==='mountains'?'snow-bank':'stream-bank';
+ return {material,repeat,trail,shore,coastal,winter:ground==='lavendersnow',urban:place==='quay'||!!regionById[place]?.urban,paved:['old-cobble','terracotta-paving','worn-asphalt'].includes(material),courtyard:['university','estate','manor'].includes(place),art:assetPath('ground-v4',material)};
 }
 function nearestFloor(place,layouts,target,reachable){
  let best=null,distance=Infinity;

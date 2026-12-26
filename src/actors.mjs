@@ -195,11 +195,11 @@ export class ActorDirector{
   for(const actor of this.active.values()){
    if(!this._repairPosition(actor)){this.active.delete(actor.id);continue;}
    if(actor.reserved){actor.moving=false;actor.frame=0;continue;}
-   actor.wait-=elapsed;actor.repath-=elapsed;
+   if(this.place!=='garden'||actor.path.length===0)actor.wait-=elapsed;actor.repath-=elapsed;
    if(actor.kind==='dog'&&this.dogFollowing){
     if(actor.repath<=0){this._follow(actor);actor.repath=.25;}
    }else if(motionOff){actor.path=[];actor.goal=null;}
-   else if(!actor.path.length&&actor.wait<=0){this._wander(actor);actor.wait=1.5+this._rand()*3;}
+   else if(!actor.path.length&&actor.wait<=0){this._wander(actor);actor.wait=this.place==='garden'?5+this._rand()*8:1.5+this._rand()*3;}
    let remaining=elapsed,moved=false;
    while(remaining>0){const step=Math.min(remaining,1/60);this._move(actor,step);moved||=actor.moving;remaining-=step;}
    actor.moving=moved;actor.frame=motionOff||!moved?0:Math.floor(actor.walkTime/.14)%4;
@@ -219,3 +219,40 @@ export class ActorDirector{
 }
 
 export const createActorDirector=options=>new ActorDirector(options);
+
+// Public rooms borrow existing residents. Keep their original identities so
+// the hotel and the town share one relationship and one daily conversation.
+const venues = {
+ lounge:{id:'leo',x:18,lines:[
+  ['Do you hear the note that keeps going when I lift my hands?', 'The cupboard in the dining room has a loose pane. Every time I play a low D it sings along. I’ve asked Clara to leave the putty in its tin until after the concert.', 'Leo lifts both hands. The pane carries the note almost to the end of the bar.'],
+  ['I have a commission from the woman who clears the tables.', 'She wants a waltz she can finish in the time it takes to carry a tray to the kitchen. I walked the route with an empty tray. We shall need a very slow middle eight.', 'Leo marks time with his shoe until the kitchen door swings shut.'],
+  ['There’s a pencil mark here that follows me from piano to piano.', 'My first teacher wrote Breathe across the difficult passage. The first time I played it well I heard her take a breath too. I copy it onto every new score.', 'You turn the page for Leo. He takes a long breath before the next chord.']
+ ]},
+ conservatory:{id:'june',x:18,lines:[
+  ['May I borrow the warmth of your hand for a minute?', 'Hold it just above this leaf. There. The scent rises before you even touch it. I used to put a sprig in every letter until my sister told me her postman could tell when we’d made up.', 'June holds a leaf near your wrist. For a moment your sleeve smells of lemons.'],
+  ['I’m keeping a diary for a plant that has done nothing since April.', 'Every morning I write the date and draw the same two leaves. Yesterday I turned the pages very quickly. The poor thing has been leaning towards the window for months.', 'June turns the pot a quarter turn. A little ring of clean stone comes into view.'],
+  ['Will you look away while I count the seedlings?', 'I promised Amos six. There are seven here. If you hadn’t seen the last one I was going to pretend it had come up by itself in a teacup on my windowsill.', 'June finds a chipped cup for the smallest seedling. You hold the saucer.']
+ ]},
+ bookshop:{id:'arthur',x:18,lines:[
+  ['Someone keeps returning a book I’ve never sold.', 'Each time there’s a different bus ticket inside, a stop farther along the coast. When it gets to the end of the line I shall buy a ticket myself and see who’s waiting.', 'Arthur slides a ticket between two pages and lets the book fall shut.'],
+  ['The lowest shelf is arranged by the colour of the sky.', 'Children ask for the blue book about a horse. Parents remember a grey book about a war. On a wet afternoon I put it between the two and everybody finds it.', 'You help Arthur shift a row of blue spines one place towards the rain.'],
+  ['I’ve finally sold the dictionary that held the door open.', 'The buyer brought it back to show me the word for a wedge. She’s making me one out of walnut. Until then I’m using the collected speeches of the town council.', 'Arthur props the door with a heavy volume. A page flutters in the draught.']
+ ]},
+ quay:{id:'nora',x:19,lines:[
+  ['Can you read an address written in the rain?', 'All I can make out is the house with the blue step. There are three on this side of the water. Luckily the sender drew a little dog. I know exactly who bites the mail.', 'Nora shelters the envelope under her coat. Across the water a dog barks twice.'],
+  ['The ferry brings me an empty sack every Thursday.', 'A boy on the other side is learning to tie knots. I send the sack back with the knot I remember from school. Last week he enclosed a drawing of a better one.', 'Nora unpicks the knot slowly enough for you to follow each turn.'],
+  ['I used to think the tide took letters out to sea.', 'As a girl I dropped invitations through the cracks between these boards. Years later the men repairing the quay gave me a bundle. My father had replied to every one.', 'Nora taps twice on the boards. A small wave answers underneath.']
+ ]}
+};
+export function venuePeople(state,people,attending=new Map(),resting=()=>false){
+ if(!Object.hasOwn(venues,state.place))return null;
+ const {id,x}=venues[state.place];
+ const person=people.find(p=>p.id===id);
+ if(!person||resting(state,id)||(attending.has(id)&&attending.get(id).place!==state.place))return [];
+ return [{...person,place:state.place,x,y:11.5}];
+}
+export function venueLine(state,id,choice){
+ const venue=venues[state.place];
+ if(!venue||venue.id!==id)return '';
+ return venue.lines[(state.day-1)%venue.lines.length][choice===1?2:choice===0?1:0];
+}

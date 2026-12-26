@@ -1,3 +1,4 @@
+import {validateDecor} from './decor.mjs';
 import {validateWinter} from './winter-engine.mjs';
 import {characters,recipes,itemDefs,furnitureDefs,guestPool,destinations,letters,stock,pantryStarter} from './content.mjs';
 import {baseLayouts,libraryLayout,repairUntouchedInteriorDefaults,objectDef,canStand,walkableTerrain,blockedByObject} from './maps.mjs';
@@ -400,11 +401,11 @@ export function canPlace(s,place,type,x,y,ignore){
    if(blockedByObject({type,x,y},p.x,p.y,.45))return fail('Leave a little room for people to walk.');
   }
  }
- if(!walkableTerrain(place,x+.3,Math.min(y,17.5))&&!d.wall)return fail('Furniture needs solid ground.');
+ if(!walkableTerrain(place,x+.3,Math.min(y,17.5),s.layouts)&&!d.wall)return fail('Furniture needs solid ground.');
  return ok('');
 }
 export function placeFurniture(s,type,x,y,movingId){
- const place=s.place;if(isJourney(place)||place==='garden')return fail('Arrange furniture inside your hotel.');
+ const place=s.place;if(isJourney(place)||place==='garden'||place==='quay')return fail('Arrange furniture inside your hotel.');
  x=Math.round(x*2)/2;y=Math.round(y*2)/2;
  const existing=movingId?s.layouts[place].find(o=>o.id===movingId):null;
  if(movingId&&(!existing||existing.fixed))return fail('That fixture needs to stay in place.');
@@ -496,7 +497,7 @@ export function validateSave(value){
  validateLiteraryState(s.literary);
  s.season=seasonFor(s.day);
  validateTown(s);
- validateWinter(s);if(s.winter)s.flags.travelers=true;validateFire(s);validateOutings(s);
+ validateDecor(s);validateWinter(s);if(s.winter)s.flags.travelers=true;validateFire(s);validateOutings(s);
  s.festivals=validateFestivalRecord(s.festivals,s.day);
  if(!s.garden||typeof s.garden!=='object'||Array.isArray(s.garden))s.garden={};
  for(const [bedId,bed] of Object.entries(s.garden)){

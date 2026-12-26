@@ -65633,5 +65633,485 @@
       1496,
       969
     ]
+  },
+  {
+    "path": "assets/v3/decor/floor1.png",
+    "source": "art-source/v3/decor-0.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-0",
+    "extractionVersion": 3,
+    "sourceSha256": "9c42273642e436d8d67835d442f96afc33d8e638917c2d9bb151890e7d1d1e00",
+    "sourceRect": [
+      0,
+      0,
+      627,
+      627
+    ]
+  },
+  {
+    "path": "assets/v3/decor/floor2.png",
+    "source": "art-source/v3/decor-0.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-0",
+    "extractionVersion": 3,
+    "sourceSha256": "9c42273642e436d8d67835d442f96afc33d8e638917c2d9bb151890e7d1d1e00",
+    "sourceRect": [
+      627,
+      0,
+      1254,
+      627
+    ]
+  },
+  {
+    "path": "assets/v3/decor/floor3.png",
+    "source": "art-source/v3/decor-0.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-0",
+    "extractionVersion": 3,
+    "sourceSha256": "9c42273642e436d8d67835d442f96afc33d8e638917c2d9bb151890e7d1d1e00",
+    "sourceRect": [
+      0,
+      627,
+      627,
+      1254
+    ]
+  },
+  {
+    "path": "assets/v3/decor/floor4.png",
+    "source": "art-source/v3/decor-0.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-0",
+    "extractionVersion": 3,
+    "sourceSha256": "9c42273642e436d8d67835d442f96afc33d8e638917c2d9bb151890e7d1d1e00",
+    "sourceRect": [
+      627,
+      627,
+      1254,
+      1254
+    ]
+  },
+  {
+    "path": "assets/v3/decor/wall1.png",
+    "source": "art-source/v3/decor-1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-1",
+    "extractionVersion": 3,
+    "sourceSha256": "3b6216f499382da9c7f10094438890dcdc39e08452524f5869fe02246afed409",
+    "sourceRect": [
+      0,
+      0,
+      627,
+      627
+    ]
+  },
+  {
+    "path": "assets/v3/decor/wall2.png",
+    "source": "art-source/v3/decor-1.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-1",
+    "extractionVersion": 3,
+    "sourceSha256": "3b6216f499382da9c7f10094438890dcdc39e08452524f5869fe02246afed409",
+    "sourceRect": [
+      627,
+      0,
+      1254,
+      627
+    ]
+  },
+  {
+    "path": "assets/v3/decor/wall3.png",
+    "source": "art-source/v3/decor-1.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-1",
+    "extractionVersion": 3,
+    "sourceSha256": "3b6216f499382da9c7f10094438890dcdc39e08452524f5869fe02246afed409",
+    "sourceRect": [
+      0,
+      627,
+      627,
+      1254
+    ]
+  },
+  {
+    "path": "assets/v3/decor/wall4.png",
+    "source": "art-source/v3/decor-1.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      627,
+      627
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-1",
+    "extractionVersion": 3,
+    "sourceSha256": "3b6216f499382da9c7f10094438890dcdc39e08452524f5869fe02246afed409",
+    "sourceRect": [
+      627,
+      627,
+      1254,
+      1254
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting1.png",
+    "source": "art-source/v3/decor-2.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      599,
+      419
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-2",
+    "extractionVersion": 3,
+    "sourceSha256": "0dde0b962f690b521daaaf1cc7503974d0ee52c111943d437cd5eba37ef12178",
+    "sourceRect": [
+      25,
+      176,
+      624,
+      595
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting2.png",
+    "source": "art-source/v3/decor-2.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      599,
+      420
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-2",
+    "extractionVersion": 3,
+    "sourceSha256": "0dde0b962f690b521daaaf1cc7503974d0ee52c111943d437cd5eba37ef12178",
+    "sourceRect": [
+      654,
+      175,
+      1253,
+      595
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting3.png",
+    "source": "art-source/v3/decor-2.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      599,
+      421
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-2",
+    "extractionVersion": 3,
+    "sourceSha256": "0dde0b962f690b521daaaf1cc7503974d0ee52c111943d437cd5eba37ef12178",
+    "sourceRect": [
+      25,
+      650,
+      624,
+      1071
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting4.png",
+    "source": "art-source/v3/decor-2.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      599,
+      421
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-2",
+    "extractionVersion": 3,
+    "sourceSha256": "0dde0b962f690b521daaaf1cc7503974d0ee52c111943d437cd5eba37ef12178",
+    "sourceRect": [
+      654,
+      650,
+      1253,
+      1071
+    ]
+  },
+  {
+    "path": "assets/v3/decor/carpet1.png",
+    "source": "art-source/v3/decor-3.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      607,
+      412
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-3",
+    "extractionVersion": 3,
+    "sourceSha256": "601e35954048458c89d2ae90846fce2d7d9d940f24330811769b44ca4d6c5875",
+    "sourceRect": [
+      11,
+      155,
+      618,
+      567
+    ]
+  },
+  {
+    "path": "assets/v3/decor/carpet2.png",
+    "source": "art-source/v3/decor-3.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      603,
+      406
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-3",
+    "extractionVersion": 3,
+    "sourceSha256": "601e35954048458c89d2ae90846fce2d7d9d940f24330811769b44ca4d6c5875",
+    "sourceRect": [
+      638,
+      160,
+      1241,
+      566
+    ]
+  },
+  {
+    "path": "assets/v3/decor/carpet3.png",
+    "source": "art-source/v3/decor-3.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      602,
+      420
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-3",
+    "extractionVersion": 3,
+    "sourceSha256": "601e35954048458c89d2ae90846fce2d7d9d940f24330811769b44ca4d6c5875",
+    "sourceRect": [
+      13,
+      715,
+      615,
+      1135
+    ]
+  },
+  {
+    "path": "assets/v3/decor/carpet4.png",
+    "source": "art-source/v3/decor-3.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      607,
+      414
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "decor-3",
+    "extractionVersion": 3,
+    "sourceSha256": "601e35954048458c89d2ae90846fce2d7d9d940f24330811769b44ca4d6c5875",
+    "sourceRect": [
+      635,
+      715,
+      1242,
+      1129
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting5.png",
+    "source": "art-source/v3/artworks-0.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      697,
+      442
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-0",
+    "extractionVersion": 3,
+    "sourceSha256": "747273c2af4fcceef9d1d5c519eadcf8b042e6ee5221deb2420abe862201d2f6",
+    "sourceRect": [
+      46,
+      48,
+      743,
+      490
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting6.png",
+    "source": "art-source/v3/artworks-0.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      697,
+      442
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-0",
+    "extractionVersion": 3,
+    "sourceSha256": "747273c2af4fcceef9d1d5c519eadcf8b042e6ee5221deb2420abe862201d2f6",
+    "sourceRect": [
+      793,
+      48,
+      1490,
+      490
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting7.png",
+    "source": "art-source/v3/artworks-0.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      697,
+      444
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-0",
+    "extractionVersion": 3,
+    "sourceSha256": "747273c2af4fcceef9d1d5c519eadcf8b042e6ee5221deb2420abe862201d2f6",
+    "sourceRect": [
+      46,
+      532,
+      743,
+      976
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting8.png",
+    "source": "art-source/v3/artworks-0.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      697,
+      444
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-0",
+    "extractionVersion": 3,
+    "sourceSha256": "747273c2af4fcceef9d1d5c519eadcf8b042e6ee5221deb2420abe862201d2f6",
+    "sourceRect": [
+      793,
+      532,
+      1490,
+      976
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting9.png",
+    "source": "art-source/v3/artworks-1.png",
+    "cell": 0,
+    "operation": "crop-only",
+    "size": [
+      717,
+      468
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-1",
+    "extractionVersion": 3,
+    "sourceSha256": "8c1306c80e7b7388dd7f2c8dcc1213a53ec49d86d8885a061c7f5d3e613f3946",
+    "sourceRect": [
+      26,
+      26,
+      743,
+      494
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting10.png",
+    "source": "art-source/v3/artworks-1.png",
+    "cell": 1,
+    "operation": "crop-only",
+    "size": [
+      717,
+      468
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-1",
+    "extractionVersion": 3,
+    "sourceSha256": "8c1306c80e7b7388dd7f2c8dcc1213a53ec49d86d8885a061c7f5d3e613f3946",
+    "sourceRect": [
+      794,
+      26,
+      1511,
+      494
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting11.png",
+    "source": "art-source/v3/artworks-1.png",
+    "cell": 2,
+    "operation": "crop-only",
+    "size": [
+      717,
+      466
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-1",
+    "extractionVersion": 3,
+    "sourceSha256": "8c1306c80e7b7388dd7f2c8dcc1213a53ec49d86d8885a061c7f5d3e613f3946",
+    "sourceRect": [
+      26,
+      537,
+      743,
+      1003
+    ]
+  },
+  {
+    "path": "assets/v3/decor/painting12.png",
+    "source": "art-source/v3/artworks-1.png",
+    "cell": 3,
+    "operation": "crop-only",
+    "size": [
+      717,
+      467
+    ],
+    "direction": "approved-ink-pixel-v3",
+    "job": "artworks-1",
+    "extractionVersion": 3,
+    "sourceSha256": "8c1306c80e7b7388dd7f2c8dcc1213a53ec49d86d8885a061c7f5d3e613f3946",
+    "sourceRect": [
+      794,
+      537,
+      1511,
+      1004
+    ]
   }
 ]

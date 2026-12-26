@@ -4,7 +4,8 @@ import * as engine from './engine.mjs';
 import {allLiteraryRegions,regionById,isJourney} from './literary-world.mjs';
 import {literaryStories} from './literary-stories.mjs';
 import {literaryAtlas,literaturePanel,alterDraft,workPayload} from './literary-ui.mjs';
-import {ActorDirector} from './actors.mjs';
+import {applyFinish,finishes} from './decor.mjs';
+import {ActorDirector,venuePeople,venueLine} from './actors.mjs';
 import {assetPath,inventoryPath,actorPath,bearPath,frameLayout,dogIdlePath} from './art.mjs';
 import {supportingPresent,supportingQuote,routeEvidenceProps} from './region-voices.mjs';
 import {returningVoice} from './returning-voices.mjs';
@@ -42,7 +43,7 @@ if(window.desktopHotel){
  try{const stored=await window.desktopHotel.readSave();if(!stored.ok){nativeSaveBlocked=true;saveWarning=stored.error+' Import a saved copy or explicitly begin a new story in Settings.';}else{savedStory=!!stored.raw;state=stored.raw?engine.decodeSave(stored.raw):engine.newGame();saveWarning=stored.recovered?'Your previous valid backup was recovered.':'';}}
  catch{nativeSaveBlocked=true;saveWarning='Saved progress could not be read. Existing files are preserved. Import a saved copy or explicitly begin a new story in Settings.';}
 }
-const placeNames={lobby:'The Front Desk',kitchen:'Mabel’s Kitchen',dining:'The Dining Hall',garden:'The Garden',mountains:'The White Mountains',railway:'The Forgotten Railway',library:'The Reading Library'};
+const placeNames={lounge:'Music Hall',conservatory:'The Conservatory',bookshop:'The Bookshop',quay:'Maplewood Quay',lobby:'The Front Desk',kitchen:'Mabel’s Kitchen',dining:'The Dining Hall',garden:'The Garden',mountains:'The White Mountains',railway:'The Forgotten Railway',library:'The Reading Library'};
 const nav=[['Front Desk','key','lobby'],['Rooms','suitcase','rooms'],['Kitchen','soup','kitchen'],['Dining Hall','tea','dining'],['Garden','herbs','garden'],['Journal','journal','journal'],['People','chair','people'],['Atlas','photo','atlas']];
 function save(){
  const raw=engine.encodeSave(state);let browserSaved=false;
@@ -57,8 +58,7 @@ function save(){
  return browserSaved;
 }
 function toast(message,error=false){if(!message||panel&&!error)return;$('#toast').textContent=message;$('#toast').classList.toggle('error',error);$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,5500);}
-function resize(){const scale=Math.min(innerWidth/1600,innerHeight/1000);$('#game').style.transform=`scale(${scale})`;$('#game').style.left=(innerWidth-1600*scale)/2+'px';$('#game').style.top=(innerHeight-1000*scale)/2+'px';}
-resize();addEventListener('resize',resize);
+
 function placeName(){return regionById[state.place]?.zh||(state.place.startsWith('room')?state.rooms[Number(state.place.slice(4))]?.name||'Guest Room':placeNames[state.place]||'The Hotel');}
 function timeText(){const h=Math.floor(state.minutes/60)%24,m=Math.floor(state.minutes%60);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;}
 function dateText(){const date=new Date(Date.UTC(1975,9,13+state.day));return date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});}
@@ -77,6 +77,11 @@ function renderHUD(){
  renderedGathering=gathering?.id||'';
  const actions={lobby:[['Arrivals','frontdesk'],['Post','letters'],['Sorrow & Bram','animals'],[gatherLabel,'gatherings']],kitchen:[['Cookbook','recipes'],['Pantry supplies','shop']],dining:[['Serve a meal','serve'],[gatherLabel,'gatherings']],library:[[gatherLabel,'gatherings']]};
  if(['garden','dining'].includes(state.place)&&state.dogFollowing)(actions[state.place]??=[]).push([engine.walkScene(state).title,'animals']);
+ if(!isJourney(state.place)){
+  const list=actions[state.place]??=[];
+  list.push(['Places','venues']);
+  if(!isOutdoor(state.place)&&state.place!=='bookshop')list.push(['Decorate','decor']);
+ }
  $('#scene-actions').innerHTML=(actions[state.place]||[]).map(([name,dest])=>`<button data-action="open:${dest}">${name}</button>`).join('');
  $('#navigation').innerHTML=nav.map(([label,ic,action])=>`<button data-action="nav:${action}" aria-label="${label}" title="${label}" class="${(state.place===action||panel===action||action==='rooms'&&state.place.startsWith('room'))?'active':''}" ${state.place===action?'aria-current="page"':''}>${icon(ic)}<span>${label}</span></button>`).join('');
  renderTime();
@@ -103,7 +108,7 @@ function renderHUD(){
  $('#game').classList.toggle('motion-off',!state.settings.motion);
 }
 function objectHTML(obj){
- if(obj.type==='sleepingbear')return '';
+ if(obj.type==='sleepingbear'||obj.type==='painting'&&state.decor?.rooms[state.place]?.painting)return '';
  let d=objectDef(obj.type);if(!d)return '';
  if(state.place==='garden'&&state.season==='Winter'){
   const ratio={bench:460/565,berries:543/558,herbbed:532/583}[obj.type];
@@ -111,7 +116,7 @@ function objectHTML(obj){
  }
  const cls=`object${d.floor?' floor-object':''}${obj.scenery?' scenery':''}${obj.type==='fireplace'?' hearth':''}${arrange?.movingId===obj.id?' selected':''}`;
  const label=obj.label||d.name;
- const layer=d.floor?1:d.wall&&obj.y<=7?65:Math.round(obj.y*10)+10;
+ const layer=d.floor?1:d.wall&&obj.y<=7.5?65:Math.round(obj.y*10)+10;
  return `<button class="${cls}" data-object="${esc(obj.id)}" data-label="${esc(label)}" aria-label="${esc(label)}${arrange?' — move furniture':''}" style="left:${obj.x*TILE}px;top:${(obj.y-d.h)*TILE}px;width:${d.w*TILE}px;height:${d.h*TILE}px;z-index:${layer}">${img(d.group,d.sprite)}${Number.isInteger(obj.room)?`<span class="room-label">${state.rooms[obj.room]?.number||101+obj.room}</span>`:''}</button>`;
 }
 let actorPositions=new Map();
@@ -123,6 +128,7 @@ function characterSignature(people=currentCharacters()){
 function currentCharacters(){
  const arriving=new Set(engine.todaysGuests(state).map(g=>g.id)),staying=new Set(state.rooms.filter(r=>r.guest).map(r=>r.guest.id));
  const attending=new Map(engine.practiceParticipants(state).map(person=>[person.id,person]));
+ const locals=venuePeople(state,characters,attending,engine.isGuestResting);if(locals)return locals;
  return characters.filter(c=>{
   if(attending.has(c.id))return attending.get(c.id).place===state.place;
   if(engine.isGuestResting(state,c.id))return false;
@@ -140,14 +146,19 @@ function renderWorld(){
  if(director.place&&director.place!==state.place)cancelInteraction();
  ghost=null;
  actorPositions.clear();
- let html='';const place=state.place;camera=isOutdoor(place)?regionComposition(place)?.camera||cameras.outdoor:cameras.indoor;
+ let html='';const place=state.place;
+ camera=isOutdoor(place)?regionComposition(place)?.camera||cameras.outdoor:cameras.indoor;
  $('#world').style.transform=`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
  if(!isOutdoor(place)){
-  html+=`<div class="surface" style="inset:0;background-image:url('${assetPath('tiles','stonefloor')}');background-size:180px 180px"></div>`;
-  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:800px;background-image:url('${assetPath('tiles','stonefloor')}');background-size:220px 220px"></div>`;
-  html+=`<div class="surface" style="left:250px;top:100px;width:1250px;height:250px;background-image:url('${assetPath('tiles',place==='kitchen'?'creamwall':'sagewall')}');background-size:400px 250px;z-index:60"></div>`;
-  for(const x of [250,1475])html+=`<div class="surface" style="left:${x}px;top:250px;width:25px;height:675px;background-image:url('${assetPath('tiles','stonewall')}');background-size:100px 100px;z-index:195"></div>`;
-  html+=`<div class="surface" style="left:250px;top:900px;width:1250px;height:50px;background-image:url('${assetPath('tiles','woodwall')}');background-size:100px 70px;z-index:196"></div>`;
+  const design=state.decor?.rooms[place]||{};
+  const floor=design.floor?assetPath('decor',design.floor):assetPath('tiles',['lounge','bookshop'].includes(place)?'oak':'stonefloor');
+  const wall=design.wall?assetPath('decor',design.wall):assetPath('tiles',['kitchen','conservatory'].includes(place)?'creamwall':'sagewall');
+  html+=`<div class="surface" style="left:-1950px;top:100px;width:5650px;height:2800px;background-image:url('${floor}');background-size:220px 220px"></div>`;
+  html+=`<div class="surface" style="left:-2000px;top:-900px;width:5750px;height:1250px;background-image:url('${wall}');background-size:250px 250px;z-index:60"></div>`;
+  if(design.painting){
+   const x={lobby:550,kitchen:660,dining:790,lounge:1140,conservatory:600,library:830}[place]??1000;
+   html+='<img alt="" src="'+assetPath('decor',design.painting)+'" style="position:absolute;pointer-events:none;left:'+x+'px;top:132px;width:154px;height:105px;object-fit:contain;z-index:68">';
+  }
  }else{
   html+=groundHTML(place,state.layouts,interfaceRasters,state.season);
  }
@@ -261,7 +272,13 @@ function editionOrder(d){
 function renderPanel(){
  if(!$('#toast').classList.contains('error'))$('#toast').hidden=true;
  const body=$('#dialog-body');let html='';
- if(panel==='winter'){
+ if(panel==='venues'){
+  heading('Around Maplewood','MAPLEWOOD','Choose a destination or open a new wing.');
+  html=venueMenu();
+ }else if(panel==='decor'){
+  heading('Decorate · '+placeName(),'THE WORKSHOP','Buy a finish once and use it in any hotel room.');
+  html=decorMenu();
+ }else if(panel==='winter'){
   heading('The Travelers','WINTER',winterTitle);
   html=winterPage();
  }else if(panel==='plates'){
@@ -344,7 +361,7 @@ function renderPanel(){
   const c=characters.find(c=>c.id===selectedPerson);if(!c)return closePanel();
   heading(c.name,c.role.toUpperCase());
   const present=currentCharacters().some(p=>p.id===c.id);
-  const region=allLiteraryRegions.find(r=>r.characterId===c.id),spoken=c.supporting?supportingQuote(state,c):region&&!isJourney(state.place)?returningVoice(state,region.id)||c.quote:engine.neighborVoice(state,c.id)||c.quote;
+  const region=allLiteraryRegions.find(r=>r.characterId===c.id),spoken=c.supporting?supportingQuote(state,c):region&&!isJourney(state.place)?returningVoice(state,region.id)||c.quote:venueLine(state,c.id)||engine.neighborVoice(state,c.id)||c.quote;
   html=`<div class="guest-layout">${portrait(c,'guest-portrait')}<div><p class="quote">${String(panel==='conversation'&&conversation?conversation:spoken).split('\n\n').map(p=>`“${esc(p)}”`).join('<br><br>')}</p><p>${c.story}</p><p class="muted">Appreciates: ${c.preference}</p></div></div>`;
   html+=`<div class="actions">${present?btn('Take a moment to listen',`talk:${c.id}:0`):''}${present?btn('Share a comfortable silence',`talk:${c.id}:1`,false,true):''}${c.id==='elias'&&engine.todaysGuests(state).some(g=>g.id==='elias')?btn('Offer a room','guest:elias'):''}${c.id==='theo'&&state.flags.metTheo&&!state.flags.railwayOpen?btn('Repair the platform · $12 + 2 timber','platform'):''}</div>`;
   const memories=state.memories[c.id]||[];if(memories.length)html+=`<p class="note">What stays with them: ${memories.map(esc).join(' ')}</p>`;
@@ -427,7 +444,10 @@ function renderArrangeBar(){
  const d=arrange.type?objectDef(arrange.type):null;
  $('#arrange-bar').innerHTML=`<div><strong>${d?d.name:'Make this room your own'}</strong><small>${d?'Click a clear spot to place. Furniture snaps to half-tiles. Esc cancels.':'Click any piece to move it. Every object is independent.'}</small></div><div class="actions" style="margin:0">${arrange.movingId?btn('Store piece','arrange-store',false,true):''}${btn('Storage','storage')}${btn('Done','arrange-done')}</div>`;
 }
-function worldPoint(event){const r=$('#game').getBoundingClientRect();return {x:((event.clientX-r.left)/r.width*1600-camera.x)/camera.scale/TILE,y:((event.clientY-r.top)/r.height*1000-camera.y)/camera.scale/TILE};}
+function worldPoint(event){
+ const r=$('#world').getBoundingClientRect();
+ return {x:(event.clientX-r.left)*1600/r.width/TILE,y:(event.clientY-r.top)*1000/r.height/TILE};
+}
 function approach(x,y,callback){
  const place=state.place,complete=()=>{if(state.place!==place||Math.hypot(state.player.x-x,state.player.y-y)>=3.4){releasePerson();return;}callback();};
  if(Math.hypot(state.player.x-x,state.player.y-y)<3.3){complete();return;}
@@ -492,7 +512,7 @@ $('#world').addEventListener('pointermove',event=>{
  ghost.classList.toggle('valid',engine.canPlace(state,state.place,arrange.type,x,y,arrange.movingId).ok);ghost.classList.toggle('invalid',!engine.canPlace(state,state.place,arrange.type,x,y,arrange.movingId).ok);
 });
 function navigate(dest){
- if(['lobby','kitchen','dining','garden'].includes(dest)){
+ if(['lobby','kitchen','dining','garden','lounge','conservatory','quay','bookshop'].includes(dest)){
   if(dest==='lobby'&&state.place==='lobby'){show('frontdesk');return;}
   const r=engine.setPlace(state,dest);if(!r.ok)return toast(r.message,true);if(panel)closePanel();if(arrange)finishArrange();rerender();
   if(dest==='kitchen')toast('Mabel’s range is ready. Click the stove or open the cookbook in your satchel.');
@@ -522,7 +542,9 @@ document.addEventListener('click',async event=>{
   return;
  }
  const [action,arg,arg2]=el.dataset.action.split(':');
- if(action==='winter'){
+ if(action==='finish'){apply(applyFinish(state,arg,arg2));}
+ else if(action==='wing'){apply(openWing(state,arg));}
+ else if(action==='winter'){
   const i=Number(arg2),w=state.winter;
   if(arg==='match'){
    wrongPair=!pairLeaves(state,leaf,i);
@@ -629,7 +651,7 @@ document.addEventListener('click',async event=>{
  else if(action==='personstory'){selectedPerson=arg;show('person');}
  else if(action==='talk'){
   const c=characters.find(c=>c.id===arg);if(!currentCharacters().some(p=>p.id===arg))return toast('Find them in the world to share a conversation.');
-  const res=engine.talk(state,arg,Number(arg2));conversation=res.message;if(res.ok){selectedPerson=arg;panel='conversation';rerender();if(state.chapterComplete)show('ending');}
+  const local=venueLine(state,arg,Number(arg2));const res=engine.talk(state,arg,Number(arg2));conversation=res.ok&&local?local:res.message;if(res.ok){selectedPerson=arg;panel='conversation';rerender();if(state.chapterComplete)show('ending');}
  }
  else if(action==='letter'){letterId=arg;if(!state.readLetters.includes(arg))state.readLetters.push(arg);save();show('letter');}
  else if(action==='walk-story')apply(engine.chooseWalk(state,Number(arg)));
@@ -1043,4 +1065,27 @@ function pairingDesk(w,back){
  return back+'<p>Pair two manuscripts set in the same place. More pages arrive with the night mail.</p>'+
  (pairs.length===5?'<h3>The eleventh beginning</h3><p>You borrow the hotel register. There is a wet ring where the reader set down her tea. You put your cup in it. Outside, the last bus reverses slowly through the snow, its red lamps making two small corrections to the dark. You write the date. For once the next sentence waits for you.</p>':'')+
  [0,1,2,3,4].map(i=>pairs.includes(i)?'<h3>'+esc(winterTales[i].name)+' &amp; '+esc(winterTales[i+5].name)+'</h3><p>'+marginalia[i]+'</p>':btn(esc(winterTales[i].title),'winter:pair:'+i)).join(' ');
+}
+const wings={lounge:45,conservatory:55};
+function openWing(s,id){
+ const price=wings[id];
+ if(!Object.hasOwn(wings,id)||s.flags[id]||s.money<price)return {ok:false,message:'The work cannot begin yet.'};
+ s.money-=price;s.flags[id]=true;engine.advance(s,60);
+ return {ok:true,message:placeNames[id]+' is open.'};
+}
+function venueMenu(){
+ return ['lobby','lounge','conservatory','bookshop','quay'].map(id=>{
+ const cost=wings[id]&&!state.flags[id]?wings[id]:0;
+ const detail={lobby:'Arrivals and keys',lounge:'Piano and fireside seating',conservatory:'Glass, greenery and a quiet table',bookshop:'Arthur’s reading corner',quay:'Nora and the ferry timetable'}[id];
+ return '<article class="row"><div class="row-main"><h3>'+placeNames[id]+'</h3><p>'+detail+'</p></div>'+btn(cost?'Open · $'+cost+' · 1 h':'Enter',cost?'wing:'+id:'goto:'+id,state.place===id||state.money<cost)+'</article>';
+ }).join('')+'<h3>Guest rooms</h3>'+state.rooms.map(r=>btn(String(r.number)+(r.guest?' · occupied':''),'visitroom:'+r.id,!!r.guest)).join(' ');
+}
+function decorMenu(){
+ const d=state.decor,place=state.place;
+ return btn('Furniture','open:catalog')+' '+btn('Arrange','arrange')+
+ Object.entries({floor:'Floors',wall:'Wallpaper',painting:'Paintings'}).map(([kind,label])=>
+ '<h3>'+label+' '+btn('Restore','finish:'+kind+':original')+'</h3><div class="card-grid">'+finishes[kind].map(f=>{
+ const active=d?.rooms[place]?.[kind]===f.id,owned=d?.owned.includes(f.id);
+ return '<article class="card">'+img('decor',f.id,'card-art')+'<h3>'+f.name+'</h3>'+btn(active?'In use':owned?'Use':'Buy · $'+f.price,'finish:'+kind+':'+f.id,active||!owned&&state.money<f.price)+'</article>';
+ }).join('')+'</div>').join('')+'<h3>Rugs · buy and place from Furniture</h3>'+btn('Furniture','open:catalog');
 }

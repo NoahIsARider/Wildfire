@@ -1,10 +1,10 @@
 {
-  "executable": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\verified-040\\Wildfire.exe",
-  "executableSha256": "61734bd2a00f8dfd5f4aacf5b2aacd7d09c60f648c91ddfcbbda5259ac6c01aa",
+  "executable": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\Wildfire.exe",
+  "executableSha256": "3656206a391a5ea6cb48dd0d266bba003c90802a1d97f693ab2b2e96029259dc",
   "platform": "win32",
   "windows": "10.0.26300",
-  "started": "2026-12-17T15:07:43.515Z",
-  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-eFm5cX",
+  "started": "2026-12-26T08:30:41.693Z",
+  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-N2JmKp",
   "checks": [
     "Packaged app loads from its fixed secure local origin",
     "Native renderer keeps sandbox, context isolation and Node/webview denial enabled",
@@ -34,11 +34,11 @@
     "External browser and native error dialogs are intercepted in the main process solely to observe requests without opening OS windows.",
     "This is automated smoke coverage on this Windows host, not clean-machine, hardware, Steam-client, accessibility or human quality certification."
   ],
-  "bundleSha256": "97355d5b7ad315c35582dcf7ba868960bbd891a24ff6b8cc7028d59efe66bf1b",
+  "bundleSha256": "1375e28202fe7a44e2216833d77d9aa459074c2ecfeac39297d31e2dbb55423e",
   "runtime": {
     "packaged": true,
-    "appPath": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\verified-040\\resources\\app.asar",
-    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-eFm5cX\\blocked-write",
+    "appPath": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\resources\\app.asar",
+    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-N2JmKp\\blocked-write",
     "electron": "45.7.0",
     "chromium": "156.0.8078.129"
   },
@@ -58,11 +58,11 @@
     "ok": true
   },
   "rasters": {
-    "total": 2210,
-    "decoded": 2210,
+    "total": 2252,
+    "decoded": 2252,
     "failures": []
   },
   "passed": 21,
-  "completed": "2026-12-17T15:08:21.588Z",
+  "completed": "2026-12-26T08:30:59.220Z",
   "success": true
 }

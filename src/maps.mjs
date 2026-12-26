@@ -7,6 +7,10 @@ import {facadeScaleHints} from './visual-scale.mjs';
 const o=(id,type,x,y,extra={})=>({id,type,x,y,...extra});
 const facadeApproach=(id,c)=>({x:c.facade.x+(facadeScaleHints[id].door.x+facadeScaleHints[id].door.w/2)*c.facade.w/facadeScaleHints[id].sourceSize.w,y:c.facade.y+.8});
 export const baseLayouts = {
+ lounge:[o('lounge-piano','piano',7,9.5),o('lounge-window','window',16,5.8),o('lounge-painting','painting',23,4.9),o('lounge-hearth','fireplace',24,8.7),o('lounge-rug','rug',7,15),o('lounge-sofa','sofa',7.5,12),o('lounge-chair','armchair',12,14.8),o('lounge-tea','coffeetable',8,14.7),o('lounge-lamp','lamp',12,11),o('lounge-plant','fern',26,15.5),o('lounge-exit','door',18,19.5,{fixed:true,action:'lobby',label:'Return to the hotel'})],
+ conservatory:[o('glass-left','window',8,5.8),o('glass-middle','window',16,5.8),o('glass-right','window',24,5.8),o('green-pot1','fern',7,9),o('green-pot2','fern',11,8),o('green-pot3','plantstand',24,9),o('green-pot4','fern',27,12),o('green-pot5','fern',7,16),o('green-bench','windowbench',10,13),o('green-table','sidetable',24,14),o('green-chair','armchair',24,16.7),o('green-flowers','flowers',24.3,13.8),o('green-exit','door',18,19.5,{fixed:true,action:'lobby',label:'Return to the hotel'})],
+ bookshop:[o('shop-books1','bookcase',7,7.5),o('shop-books2','bookcase',11,7.5),o('shop-books3','bookcase',23,7.5),o('shop-books4','bookcase',27,7.5),o('shop-desk','desk',23,11),o('shop-lamp','lamp',26,11),o('shop-rug','braidedrug',8,15.5),o('shop-chair','armchair',8,12.5),o('shop-table','sidetable',11,13.5),o('shop-seat','windowbench',23,16.5),o('shop-window','window',17,5.8),o('shop-exit','door',18,19.5,{fixed:true,action:'lobby',label:'Return to the hotel'})],
+ quay:[o('quay-bench','bench',9,10),o('quay-bench2','bench',22,15),o('quay-signal','signal',24,8,{fixed:true,action:'atlas',label:'Village timetable'}),o('quay-bags','luggage',10,15),o('quay-plant','fern',7,16),o('quay-return','arch',17,19.2,{fixed:true,action:'lobby',label:'Return to the hotel'})],
  lobby:[o('hearth','fireplace',5.8,9),o('rug1','rug',7,13),o('reader','armchair',9.4,10.7),o('sofa1','sofa',12,8),o('window1','window',8.5,5.7),o('window2','window',13,5.7),o('window3','window',19,5.7),o('books1','bookcase',16.2,6.3),o('books2','bookcase',25,6.3),o('desk','counter',21.1,9.1),o('plant1','fern',20,7.1),o('plant2','fern',28,10.3),o('table1','diningtable',7,16.9),o('table2','diningtable',12,17.2),o('readinglamp','lamp',11.7,10.7),o('frontdoor','door',17,19.5,{fixed:true,action:'atlas'}),o('roomdoor','door',28.2,6.7,{fixed:true,action:'rooms'}),o('stairs','stairs',27.6,15,{fixed:true,action:'rooms'}),o('plant3','fern',5.3,17.5)],
  kitchen:[o('range','stove',6.6,8.5,{action:'recipes'}),o('pantry1','pantry',11.2,6.9,{action:'shop'}),o('pantry2','pantry',24,6.9,{action:'inventory'}),o('kwindow','window',17,5.8),o('worktable','counter',15,11.4,{action:'recipes'}),o('mat','braidedrug',15,14.6),o('dining','diningtable',24,15.3,{action:'serve'}),o('kdoor','door',18,19.5,{action:'lobby',fixed:true}),o('kfern','fern',27.5,7)],
  dining:[o('dwindow1','window',9,5.8),o('dwindow2','window',16,5.8),o('dwindow3','window',23,5.8),o('dhearth','fireplace',6,9),o('dtable1','diningtable',11,11,{action:'serve'}),o('dtable2','diningtable',17,11,{action:'serve'}),o('dtable3','diningtable',11,16,{action:'serve'}),o('dtable4','diningtable',17,16,{action:'serve'}),o('musicdesk','desk',24,11),o('dplant','fern',27,16),o('ddoor','door',20,19.5,{fixed:true,action:'lobby'})],
@@ -40,6 +44,7 @@ for(let i=0;i<6;i++){
 // act as a conservative migration signature; personal arrangements stay put.
 export const interiorLayoutRepairs={
  lobby:[
+  {id:'stairs',from:{type:'stairs',x:28,y:12.4},to:{x:26.8}},
   {id:'plant1',from:{type:'fern',x:19.2,y:6.6},to:{x:18.35,y:8.2}},
   {id:'plant2',from:{type:'fern',x:28.2,y:7.3},to:{x:25.6,y:11.2}},
   {id:'plant3',from:{type:'fern',x:6,y:18},to:{x:13.4,y:15.8}},
@@ -116,7 +121,7 @@ export const outdoorDefs = {
  arch:{group:'outdoors',sprite:'arch',w:2.5,h:3.1,depth:0,name:'Path home'},
  station:{group:'outdoors',sprite:'station',w:13,h:12,depth:14,name:'Old railway station'},
  lodge:{group:'outdoors',sprite:'lodge',w:13,h:12,depth:14,name:'Agnes’s winter lodge'},
- stairs:{group:'furniture',sprite:'stairs',w:2.5,h:3.5,depth:1.5,name:'Guest wing'}
+ stairs:{group:'furniture',sprite:'stairs',w:2.5,h:3.5,depth:3.5,name:'Guest wing'}
 };
 export const objectDef=type=>furnitureDefs[type]||outdoorDefs[type];
 // Scale architecture from the painted doorway; collision covers its entire roof.
@@ -143,16 +148,17 @@ for(const r of literaryRegions){
   ...c.extras.map(obj=>({...obj,...(r.id==='country'&&obj.id==='country-birch'?{type:'fern'}:{})}))
  ];
 }
-export const isOutdoor=place=>place==='garden'||isJourney(place);
+export const isOutdoor=place=>place==='garden'||place==='quay'||isJourney(place);
 import {shoreX} from './tide.mjs';
 export const tileAt=(place,x,y)=>{
  const outdoor=isOutdoor(place);
  if(!outdoor){
   if(x<5||x>=30||y<2||y>=19)return 'grass';
-  if(y<5)return place==='kitchen'?'creamwall':'sagewall';
+  if(y<5)return ['kitchen','conservatory'].includes(place)?'creamwall':'sagewall';
   if(x===5||x===29||y===18)return 'woodwall';
-  return place==='kitchen'?'stonefloor':'oak';
+  return ['kitchen','conservatory'].includes(place)?'stonefloor':'oak';
  }
+ if(place==='quay')return x>=27?'water':x===26?'edge-grassleft':'literary-terrain/cobble';
  const region=regionById[place];
  if(region?.ground){
   if(region.coast){
@@ -189,6 +195,7 @@ export const tileAt=(place,x,y)=>{
  return 'grass';
 };
 export function scenery(place,season='Autumn'){
+ if(place==='quay')return []; // An open working waterfront, with no trees over the sea.
  if(!isOutdoor(place))return [];
  if(place==='garden'&&season!=='Autumn'){
   const kinds={Winter:['snowpine','snowpine_young'],Spring:['blossom','linden'],Summer:['oak','pear']}[season];
@@ -214,7 +221,8 @@ export function scenery(place,season='Autumn'){
 }
 export function walkableTerrain(place,x,y,layouts){
  if(x<5.9||x>28.8||y<5.9||y>17.8)return false;
- if(!isOutdoor(place))return true;
+ if(!isOutdoor(place)&&layouts?.[place]?.some(d=>d.type==='door'&&x>=d.x-.22&&x<=d.x+2.32&&(d.y>18?y>=d.y-3.84:y<d.y+.18)))return false;
+ if(!isOutdoor(place))return y>=7;
  if(regionById[place]?.coast&&!regionById[place].urban)return x<shoreX(y)-.12;
  const tile=tileAt(place,Math.floor(x),Math.floor(y));
  if(tile==='water'){
@@ -270,3 +278,8 @@ for(const prop of routeEvidenceProps){
  const [x,y]=regionComposition(prop.route).evidence[prop.index];
  baseLayouts[prop.route].push(o(prop.id,type,x,y,{fixed:true,action:'literary-evidence',label:prop.name}));
 }
+outdoorDefs.quayhouse={...outdoorDefs.facade_harbor,name:'Ferry house',w:9,h:8,depth:5.5};
+baseLayouts.quay.push(o('ferry-house','quayhouse',6,9,{fixed:true}),o('quay-maple','maple',13,8,{fixed:true}),o('quay-cedar','cedar',3,11,{fixed:true}),o('moor','skiff',26.9,12,{fixed:true}),o('quay-crate','luggage',12,11),o('quay-berries','berries',14,9));
+baseLayouts.conservatory.push(o('glass-lemon','lemonpot',13,9),o('glass-lemon2','lemonpot',20,8),o('glass-fern','fern',22,9),o('glass-rug','carpet2',13,16),o('glass-chair2','armchair',20.5,15),o('glass-shelf','bookcase',6,7),o('glass-rug2','braidedrug',21,16));
+baseLayouts.lounge.push(o('hall-desk','readingdesk',19.5,8.4),o('hall-case','bookcase',12,7),o('hall-seat','armchair',24,13),o('hall-lamp','lamp',22,12),o('hall-rug','carpet4',20,14),o('hall-clock','clock',26.5,8));
+baseLayouts.bookshop.push(o('shop-sofa','sofa',12,13),o('shop-rug2','carpet1',12,15),o('shop-fern','fern',20,8),o('shop-clock','clock',6,12),o('shop-stack','bookcase',19.5,7.5));

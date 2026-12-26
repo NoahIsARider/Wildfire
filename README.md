@@ -14,7 +14,7 @@ A literary hotel in a small New England town, October 1975. Six guest rooms, one
 
 A porter has two keys. The station has been closed for eleven winters. Before you can ask which door still opens, the novel stops.
 
-Choose **Travelers → Open the register** in the [current source build](#run). The published 0.4.0 downloads predate this expansion. You can begin in any season, with or without Bonfire. Your hotel keeps its calendar and your existing guests.
+Choose **Travelers → Open the register** in the [current source build](#run). You can begin in any season, with or without Bonfire. Your hotel keeps its calendar and your existing guests.
 
 These ten original beginnings take their cue from Italo Calvino’s *If on a winter’s night a traveler*. The reader in this hotel has left a trace in every manuscript. Two visitors remember each place differently.
 
@@ -46,6 +46,24 @@ Open **Travelers** and choose **Winter furniture** or **Winter recipes**. Earlie
 | ![The six winter furnishings in the shop](documentation/screenshots/winter-furniture.png) | ![Winter recipes and pantry quantities](documentation/screenshots/winter-recipes.png) |
 
 Bring home a station clock, a printer’s type chest, a brass telescope, a ferry bench, a lemon tree or a walnut writing desk. Serve apple rolls and dark rye at breakfast, star-crouton soup and fish pie after the crossing, or honey cake and warm spiced milk for the night shift.
+
+## A room of your own
+
+Open **Places** to restore the Music Hall ($45) and the Conservatory ($55). Each takes an hour. Stop by the bookshop or walk along Maplewood Quay and talk to the people there. All six guest rooms can be entered between stays.
+
+| Music Hall | Conservatory |
+| --- | --- |
+| ![Music Hall](documentation/screenshots/venue-lounge.png) | ![Conservatory](documentation/screenshots/venue-conservatory.png) |
+| **Bookshop** | **Maplewood Quay** |
+| ![Bookshop](documentation/screenshots/venue-bookshop.png) | ![Maplewood Quay](documentation/screenshots/venue-quay.png) |
+
+Choose **Decorate** to try a different room palette. A purchase unlocks a finish for the whole hotel. Each room remembers its own floor, wallpaper and painting. Place rugs like chairs, then walk over them.
+
+![Red Moon above honey oak and blue stripes](documentation/screenshots/guest-suite.png)
+
+The twelve framed works include eight original studies. Hang the fierce red sky of *Red Moon* in a quiet bedroom, or give the Music Hall the fractured rhythm of *Broken Sonata*. The collection ranges from classical still life through Impressionism, Post-Impressionism, Fauvism, Expressionism, Cubism and Dada to Pop Art.
+
+![Choosing paintings in the hotel catalogue](documentation/screenshots/designs.png)
 
 ## Bonfire
 
@@ -103,9 +121,9 @@ Select **Scenes** in the lobby or garden for the four base journeys. With Bonfir
 
 ## Play it
 
-Download **Wildfire-0.4.0-win64.zip** from the [releases page](https://github.com/NoahIsARider/Wildfire/releases/tag/v0.4.0), extract it, and run `Wildfire.exe`. Windows 10 and 11, 64-bit, no installer and no runtime. The window sizes itself to your display.
+Download **Wildfire-0.5.0-win64.zip** from the [releases page](https://github.com/NoahIsARider/Wildfire/releases/tag/v0.5.0), extract it, and run `Wildfire.exe`. Windows 10 and 11, 64-bit, no installer and no runtime. The window sizes itself to your display.
 
-To run the web build instead, extract **Wildfire-0.4.0.zip** and serve the folder over HTTP:
+To run the web build instead, extract **Wildfire-0.5.0.zip** and serve the folder over HTTP:
 
     python -m http.server 8080
 
@@ -135,8 +153,8 @@ then open http://localhost:8080/ . Opening `index.html` straight from disk will 
 This release is the hotel and the town as they stand. The following are planned as later content and are not playable here. They are listed so nobody buys this expecting them.
 
 - Fishing, photography and a natural-history collection
-- The twelve building expansions, including the guest wing rooms 107 to 110, the restaurant, the café, the ballroom, the workshop and the mountain annex
-- A walkable town plan. Maplewood is currently an illustrated map and a conversation, not a street you walk down
+- Further building expansions, including the guest wing rooms 107 to 110, the restaurant, the café, the ballroom, the workshop and the mountain annex
+- A continuous street map connecting Maplewood’s walkable bookshop and quay
 - An authored soundtrack. Ambient sound is generated in the browser
 - The broader cast schedules and long relationship arcs
 
@@ -325,9 +343,9 @@ Reading, management and arrangement pause the clock. Reading panels retain norma
 ## Implemented scope
 
 - Ten basic hotel maps, a restorable library and 34 compact travel maps; 88 independently animated NPC identities, including additional local participants, and 40 guest entries.
-- 40 base recipes, ten Bonfire dishes and six Travelers dishes, 81 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
+- 40 base recipes, ten Bonfire dishes and six Travelers dishes, 85 furniture definitions, room preferences, cleaning, repairs, gathering, purchasing, meals, delegated management, nightly settlement and community assistance.
 - 68 literary branches and 68 later letters, visitors, object provenance and hospitality notes. Shared purchasing reduces costs; quiet hours affect new guests; privacy is recorded; gatherings consume food and create memories. Other notes preserve narrative provenance rather than claiming unimplemented upgrades.
-- 2,228 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
+- 2,252 registered raster files. Furniture positions, footprints and functions persist. No Canvas, SVG, CSS illustration or frontend icon library creates game artwork; UI frames also come from images.
 - Four-direction keeper, NPC and dog animation; independent wandering and pathfinding; sixteen bear breathing frames; optional ambient music, automatic save and backup, deep import validation, older-save migration and offline caching.
 - Bold locally bundled handwritten menus, compact in-world controls, individually door-calibrated architecture and furniture, and independently replaceable outdoor materials, tracks, banks and ground details. [Ground study](documentation/ground-study.md) and [interface study](documentation/interface-study.md) distinguish research, implementation and review.
 

@@ -3838,5 +3838,113 @@
     "prompt": "apple swirl pastry roll, dark brown seeded loaf, creamy soup with star shaped croutons, fish pie in small baking dish, glazed golden honey cake, mug of warm milk with spice",
     "cropped": true,
     "extractionStatus": "cropped"
+  },
+  {
+    "id": "decor-0",
+    "group": "decor",
+    "names": [
+      "floor1",
+      "floor2",
+      "floor3",
+      "floor4"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/decor-0.png",
+    "prompt": "four square floor surfaces edge-to-edge: golden horizontal oak planks, muted black and ivory checkerboard stone, rusty terracotta square tiles, dusty blue patterned porcelain floor tiles",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "decor-1",
+    "group": "decor",
+    "names": [
+      "wall1",
+      "wall2",
+      "wall3",
+      "wall4"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": false,
+    "status": "generated",
+    "source": "art-source/v3/decor-1.png",
+    "prompt": "four square wallpaper patterns edge-to-edge: olive tiny wildflowers, faded blue vertical stripes, antique muted gold damask, cream with trailing rose vines",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "decor-2",
+    "group": "decor",
+    "names": [
+      "painting1",
+      "painting2",
+      "painting3",
+      "painting4"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/decor-2.png",
+    "prompt": "four framed horizontal oil paintings in thin rectangular walnut frames surrounded by clear transparent gaps: snowy steam train, lighthouse on sea, lemon tree in sunlight, violet mountains",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "decor-3",
+    "group": "decor",
+    "names": [
+      "carpet1",
+      "carpet2",
+      "carpet3",
+      "carpet4"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/decor-3.png",
+    "prompt": "four flat woven rugs perfectly top down, wide rectangular with clear transparent gaps: faded red Persian floral carpet, teal art deco rug, honey woven kilim, plum violet star pattern rug",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "artworks-0",
+    "group": "decor",
+    "names": [
+      "painting5",
+      "painting6",
+      "painting7",
+      "painting8"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/artworks-0.png",
+    "prompt": "expressionism turbulent violet city under red moon; fauvism vermilion tree and turquoise bay; impressionism sunlit lavender river and boat; postimpressionism swirling yellow wheat and blue sky",
+    "cropped": true,
+    "extractionStatus": "cropped"
+  },
+  {
+    "id": "artworks-1",
+    "group": "decor",
+    "names": [
+      "painting9",
+      "painting10",
+      "painting11",
+      "painting12"
+    ],
+    "cols": 2,
+    "rows": 2,
+    "transparent": true,
+    "status": "generated",
+    "source": "art-source/v3/artworks-1.png",
+    "prompt": "Dada collage of newspaper eyes and antique bicycle wheel; Pop art bold pink telephone yellow dots; classical chiaroscuro still life of grapes and silver goblet; cubism fractured ochre violin and blue cube",
+    "cropped": true,
+    "extractionStatus": "cropped"
   }
 ]

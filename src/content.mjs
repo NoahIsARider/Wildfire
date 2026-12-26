@@ -98,6 +98,11 @@ export const winterRecipes=[
 ].map(recipe=>({...recipe,unlock:'travelers'}));
 for(const recipe of [...bonfireRecipes,...winterRecipes]){recipes.push(recipe);itemDefs[recipe.id]={name:recipe.name,icon:recipe.id,description:recipe.steps.join(' ')};}
 export const furnitureDefs = {
+ carpet1:{name:'Rose medallion rug',group:'decor',sprite:'carpet1',w:4.5,h:3,depth:0,price:18,floor:true,comfort:1,warmth:1,story:'Woven for the hotel. Footsteps go quiet here.'},
+ carpet2:{name:'Teal fan rug',group:'decor',sprite:'carpet2',w:4.5,h:3,depth:0,price:18,floor:true,comfort:1,warmth:1,story:'Woven for the hotel. Footsteps go quiet here.'},
+ carpet3:{name:'Harvest kilim',group:'decor',sprite:'carpet3',w:4.5,h:3,depth:0,price:18,floor:true,comfort:1,warmth:1,story:'Woven for the hotel. Footsteps go quiet here.'},
+ carpet4:{name:'Midnight stars rug',group:'decor',sprite:'carpet4',w:4.5,h:3,depth:0,price:18,floor:true,comfort:1,warmth:1,story:'Woven for the hotel. Footsteps go quiet here.'},
+
  clockcase:{name:'Station clock case',group:'winter-furniture',sprite:'clockcase',w:1.25,h:3.5,depth:.55,price:42,comfort:1,warmth:0,unlock:'travelers',story:'The station changed its timetable. Someone wound the old clock before bringing it here.'},
  typecase:{name:'Printer’s type drawers',group:'winter-furniture',sprite:'typecase',w:2.1,h:2.25,depth:.65,price:36,comfort:1,warmth:0,unlock:'travelers',story:'Most compartments are empty. A few hold the letters nobody needed for the final line.'},
  skyscope:{name:'Brass sky telescope',group:'winter-furniture',sprite:'skyscope',w:1.7,h:2.45,depth:.65,price:54,comfort:2,warmth:0,unlock:'travelers',story:'Three wooden legs, a brass tube, and a notebook for what the clouds allowed you to see.'},
