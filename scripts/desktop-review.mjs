@@ -73,6 +73,8 @@ try{
   return {faces,mime:response.headers.get('content-type'),bytes:(await response.arrayBuffer()).byteLength,ok:response.ok};
  });
  report.fonts=fonts;
+ const client=await page.evaluate(()=>[innerWidth,innerHeight]);
+ console.log(client,await running.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].getContentBounds())); record(Math.abs(client[0]-1.6*client[1])<2,'Native client opens at the authored 16:10 ratio');
  record(['400','700'].every(weight=>fonts.faces.some(face=>face.weight===weight&&face.status==='loaded'))&&fonts.ok&&fonts.bytes>0&&fonts.mime?.includes('font/ttf'),'Native protocol serves the real local font and both handwriting weights are loaded before the opening scene is ready');
  const rasters=await page.evaluate(async()=>{
   const manifest=await fetch('/assets/manifest.json').then(r=>r.json()),failures=[];let next=0,decoded=0;

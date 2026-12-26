@@ -1,15 +1,16 @@
 {
   "executable": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\Wildfire.exe",
-  "executableSha256": "3656206a391a5ea6cb48dd0d266bba003c90802a1d97f693ab2b2e96029259dc",
+  "executableSha256": "df11e173801b1128dee28bde50f9a5519b51317ac7445f102963b43fd5bb7589",
   "platform": "win32",
   "windows": "10.0.26300",
-  "started": "2026-12-26T08:30:41.693Z",
-  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-N2JmKp",
+  "started": "2026-12-26T08:48:10.286Z",
+  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-cdKV7D",
   "checks": [
     "Packaged app loads from its fixed secure local origin",
     "Native renderer keeps sandbox, context isolation and Node/webview denial enabled",
     "Renderer exposes exactly the two save methods and no Node globals",
     "Packaged initial interface and stylesheet load are English",
+    "Native client opens at the authored 16:10 ratio",
     "Native protocol serves the real local font and both handwriting weights are loaded before the opening scene is ready",
     "Every manifest raster decodes from the actual executable bundle",
     "Actual scene actors independently move in the packaged renderer",
@@ -34,11 +35,11 @@
     "External browser and native error dialogs are intercepted in the main process solely to observe requests without opening OS windows.",
     "This is automated smoke coverage on this Windows host, not clean-machine, hardware, Steam-client, accessibility or human quality certification."
   ],
-  "bundleSha256": "1375e28202fe7a44e2216833d77d9aa459074c2ecfeac39297d31e2dbb55423e",
+  "bundleSha256": "9a3202c60ccb1d6da44a03c4af12fd873f9fc45de5b31b9215e15dc642fd5e6e",
   "runtime": {
     "packaged": true,
     "appPath": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\resources\\app.asar",
-    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-N2JmKp\\blocked-write",
+    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-cdKV7D\\blocked-write",
     "electron": "45.7.0",
     "chromium": "156.0.8078.129"
   },
@@ -62,7 +63,7 @@
     "decoded": 2252,
     "failures": []
   },
-  "passed": 21,
-  "completed": "2026-12-26T08:30:59.220Z",
+  "passed": 22,
+  "completed": "2026-12-26T08:49:06.292Z",
   "success": true
 }

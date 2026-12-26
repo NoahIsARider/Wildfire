@@ -12,7 +12,7 @@ const errors=[];page.on('pageerror',e=>errors.push(console.error(e)||e.message))
 try{
  await page.goto('http://127.0.0.1:5265/');
  await page.locator('#opening').waitFor();
- const sizes=[[1280,720],[1280,800],[1280,960],[1680,720]];
+ const sizes=[[1600,1000],[1280,720],[1280,800],[1280,960],[1680,720]];
  for(const mode of ['menu','hotel']){
   if(mode==='hotel'){await page.keyboard.press('Enter');await page.locator('[data-action="nav:lobby"]').waitFor()}
   for(const [width,height] of sizes){
@@ -22,7 +22,12 @@ try{
    assert.ok(mode==='menu'?await page.locator('.opening-art').evaluate(i=>getComputedStyle(i).objectFit==='cover'):Math.abs(art.width/art.height-1.6)<.001);
    const box=await page.locator('#game').boundingBox();
    console.log(mode,width,height,box);
-   assert.ok(Math.abs(box.width-width)<1&&Math.abs(box.height-height)<1);
+   const fit=Math.min(width/1600,height/1000);
+   for(const selector of ['#game',mode==='menu'?'#opening':'#game']){
+    const b=await page.locator(selector).boundingBox();
+    assert.ok(Math.abs(b.width-1600*fit)<1&&Math.abs(b.height-1000*fit)<1);
+    assert.ok(Math.abs(b.x*2+b.width-width)<1&&Math.abs(b.y*2+b.height-height)<1);
+   }
    await page.screenshot({path:'.tmp/'+mode+width+'x'+height+'.png'});
   }
  }

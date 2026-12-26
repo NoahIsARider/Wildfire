@@ -269,13 +269,12 @@ body.opening-open #walk-hint,body.opening-open #arrange-bar,body.opening-open #t
 #dialog[data-panel=decor] .card-art{height:104px;width:158px;object-fit:contain}
 #dialog[data-panel=venues] .small-button{padding-inline:26px}
 
-/* Fit the playable area from first paint. Extra space reveals scenery. */
-#game{
+/* Use the same 1600 by 1000 composition before and after startup. */
+body{background:#202e28}
+#game,#opening{
  --fit:tan(atan2(min(100vw,160dvh),1600px));
- width:calc(100vw / var(--fit));height:calc(100dvh / var(--fit));
- top:0;left:0;transform:scale(var(--fit))
+ width:1600px;height:1000px;inset:50% auto auto 50%;
+ transform-origin:0 0;transform:scale(var(--fit)) translate(-50%,-50%)
 }
-#world{width:1600px;height:1000px;inset:calc(50% - 500px) auto auto calc(50% - 800px)}
-#opening .opening-art,#loading .loading-art{object-fit:cover;object-position:left center}
-@media(min-aspect-ratio:2/1){#opening .opening-art,#loading .loading-art{object-position:left 60%}}
-@media(min-aspect-ratio:19/10){#opening:not(.winter-poster) .opening-plate{top:71%}#opening .opening-menu{margin-top:.7cqh}}
+#world{width:1600px;height:1000px;inset:0}
+#opening .opening-art,#loading .loading-art{object-fit:cover;object-position:center}
