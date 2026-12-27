@@ -1,9 +1,7 @@
-# Wildfire
+# Wildfire：*A Hotel for Strangers*
 <p align="center">
 <img width="256" height="256" alt="wildfire-256" src="https://github.com/user-attachments/assets/2712f821-58ae-4ebb-a16e-5d11bb3ddd0b" />
 </p>
-
-*A Hotel for Strangers*
 
 ![The title screen: the hotel at dusk, the keeper and Sorrow on the path](documentation/screenshots/opening-return.png)
 
