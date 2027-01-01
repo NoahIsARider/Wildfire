@@ -58,13 +58,6 @@ Open **Places** to restore the Music Hall ($45) and the Conservatory ($55). Each
 | **Bookshop** | **Maplewood Quay** |
 | ![Bookshop](documentation/screenshots/venue-bookshop.png) | ![Maplewood Quay](documentation/screenshots/venue-quay.png) |
 
-Choose **Decorate** to try a different room palette. A purchase unlocks a finish for the whole hotel. Each room remembers its own floor, wallpaper and painting. Place rugs like chairs, then walk over them.
-
-![Red Moon above honey oak and blue stripes](documentation/screenshots/guest-suite.png)
-
-The twelve framed works include eight original studies. Hang the fierce red sky of *Red Moon* in a quiet bedroom, or give the Music Hall the fractured rhythm of *Broken Sonata*. The collection ranges from classical still life through Impressionism, Post-Impressionism, Fauvism, Expressionism, Cubism and Dada to Pop Art.
-
-![Choosing paintings in the hotel catalogue](documentation/screenshots/designs.png)
 
 ## Bonfire
 
