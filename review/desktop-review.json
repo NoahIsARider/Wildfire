@@ -1,10 +1,10 @@
 {
   "executable": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\Wildfire.exe",
-  "executableSha256": "df11e173801b1128dee28bde50f9a5519b51317ac7445f102963b43fd5bb7589",
+  "executableSha256": "9773711415b2e76e297886a7967b253e079490339b46edaa3523022223fa1dca",
   "platform": "win32",
   "windows": "10.0.26300",
-  "started": "2026-12-26T08:48:10.286Z",
-  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-cdKV7D",
+  "started": "2027-01-01T13:48:53.176Z",
+  "isolatedUserData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-4ZIp6j",
   "checks": [
     "Packaged app loads from its fixed secure local origin",
     "Native renderer keeps sandbox, context isolation and Node/webview denial enabled",
@@ -35,11 +35,11 @@
     "External browser and native error dialogs are intercepted in the main process solely to observe requests without opening OS windows.",
     "This is automated smoke coverage on this Windows host, not clean-machine, hardware, Steam-client, accessibility or human quality certification."
   ],
-  "bundleSha256": "9a3202c60ccb1d6da44a03c4af12fd873f9fc45de5b31b9215e15dc642fd5e6e",
+  "bundleSha256": "37990c4e5bda58cebc50e82df0587f268aefa3963557252027c053adf1790122",
   "runtime": {
     "packaged": true,
     "appPath": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\release\\desktop\\Wildfire-win32-x64\\resources\\app.asar",
-    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-cdKV7D\\blocked-write",
+    "userData": "D:\\Projects\\其他项目\\创作空间\\CodexWorkspace\\Wildfire\\.tmp\\desktop-review-4ZIp6j\\blocked-write",
     "electron": "45.7.0",
     "chromium": "156.0.8078.129"
   },
@@ -64,6 +64,6 @@
     "failures": []
   },
   "passed": 22,
-  "completed": "2026-12-26T08:49:06.292Z",
+  "completed": "2027-01-01T13:49:18.896Z",
   "success": true
 }

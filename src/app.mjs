@@ -108,7 +108,7 @@ function renderHUD(){
  $('#game').classList.toggle('motion-off',!state.settings.motion);
 }
 function objectHTML(obj){
- if(obj.type==='sleepingbear'||obj.type==='painting'&&state.decor?.rooms[state.place]?.painting)return '';
+ if(obj.type==='sleepingbear')return '';
  let d=objectDef(obj.type);if(!d)return '';
  if(state.place==='garden'&&state.season==='Winter'){
   const ratio={bench:460/565,berries:543/558,herbbed:532/583}[obj.type];
@@ -152,13 +152,9 @@ function renderWorld(){
  if(!isOutdoor(place)){
   const design=state.decor?.rooms[place]||{};
   const floor=design.floor?assetPath('decor',design.floor):assetPath('tiles',['lounge','bookshop'].includes(place)?'oak':'stonefloor');
-  const wall=design.wall?assetPath('decor',design.wall):assetPath('tiles',['kitchen','conservatory'].includes(place)?'creamwall':'sagewall');
+  const wall=assetPath('tiles',['kitchen','conservatory'].includes(place)?'creamwall':'sagewall');
   html+=`<div class="surface" style="left:-1950px;top:100px;width:5650px;height:2800px;background-image:url('${floor}');background-size:220px 220px"></div>`;
   html+=`<div class="surface" style="left:-2000px;top:-900px;width:5750px;height:1250px;background-image:url('${wall}');background-size:250px 250px;z-index:60"></div>`;
-  if(design.painting){
-   const x={lobby:550,kitchen:660,dining:790,lounge:1140,conservatory:600,library:830}[place]??1000;
-   html+='<img alt="" src="'+assetPath('decor',design.painting)+'" style="position:absolute;pointer-events:none;left:'+x+'px;top:132px;width:154px;height:105px;object-fit:contain;z-index:68">';
-  }
  }else{
   html+=groundHTML(place,state.layouts,interfaceRasters,state.season);
  }
@@ -276,7 +272,7 @@ function renderPanel(){
   heading('Around Maplewood','MAPLEWOOD','Choose a destination or open a new wing.');
   html=venueMenu();
  }else if(panel==='decor'){
-  heading('Decorate · '+placeName(),'THE WORKSHOP','Buy a finish once and use it in any hotel room.');
+  heading('Decorate · '+placeName(),'THE WORKSHOP','Buy a floor once and use it in any hotel room.');
   html=decorMenu();
  }else if(panel==='winter'){
   heading('The Travelers','WINTER',winterTitle);
@@ -1083,7 +1079,7 @@ function venueMenu(){
 function decorMenu(){
  const d=state.decor,place=state.place;
  return btn('Furniture','open:catalog')+' '+btn('Arrange','arrange')+
- Object.entries({floor:'Floors',wall:'Wallpaper',painting:'Paintings'}).map(([kind,label])=>
+ Object.entries({floor:'Floors'}).map(([kind,label])=>
  '<h3>'+label+' '+btn('Restore','finish:'+kind+':original')+'</h3><div class="card-grid">'+finishes[kind].map(f=>{
  const active=d?.rooms[place]?.[kind]===f.id,owned=d?.owned.includes(f.id);
  return '<article class="card">'+img('decor',f.id,'card-art')+'<h3>'+f.name+'</h3>'+btn(active?'In use':owned?'Use':'Buy · $'+f.price,'finish:'+kind+':'+f.id,active||!owned&&state.money<f.price)+'</article>';

@@ -4,27 +4,6 @@ export const finishes = {
   {id:'floor2',name:'Black and white checkerboard',price:40},
   {id:'floor3',name:'Terracotta tiles',price:36},
   {id:'floor4',name:'Blue glazed tiles',price:44}
- ],
- wall: [
-  {id:'wall1',name:'Olive blossoms',price:22},
-  {id:'wall2',name:'Blue pinstripes',price:18},
-  {id:'wall3',name:'Golden damask',price:30},
-  {id:'wall4',name:'Climbing roses',price:26}
- ],
- painting: [
-  {id:'painting5',name:'Red Moon · Expressionism',price:24},
-  {id:'painting6',name:'Vermilion Bay · Fauvism',price:24},
-  {id:'painting7',name:'Daybreak · Impressionism',price:24},
-  {id:'painting8',name:'Turning Wheat · Post-Impressionism',price:24},
-  {id:'painting9',name:'A Wheel Sees · Dada',price:24},
-  {id:'painting10',name:'Please Hold · Pop Art',price:24},
-  {id:'painting11',name:'Silver at Supper · Classical',price:24},
-  {id:'painting12',name:'Broken Sonata · Cubism',price:24},
-
-  {id:'painting1',name:'The train in the snow',price:16},
-  {id:'painting2',name:'Lighthouse by the sea',price:18},
-  {id:'painting3',name:'The lemon tree',price:14},
-  {id:'painting4',name:'Beyond the mountains',price:20}
  ]
 };
 
@@ -33,16 +12,27 @@ const designs=new Set(Object.values(finishes).flat().map(f=>f.id));
 const record=v=>v!==null&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype;
 const find=(kind,id)=>Object.hasOwn(finishes,kind)&&finishes[kind].find(f=>f.id===id);
 
+// Accept the retired v0.5.0 designs only while reading old saves.
+const retired=id=>typeof id==='string'&&/^(wall[1-4]|painting([1-9]|1[0-2]))$/.test(id);
 export function validateDecor(s){
  const d=s.decor;
  if(d===undefined)return;
  if(!record(d)||Object.keys(d).some(k=>k!=='owned'&&k!=='rooms')||
-    !Array.isArray(d.owned)||!record(d.rooms)||d.owned.length>designs.size||
-    new Set(d.owned).size!==d.owned.length||[...d.owned].some(id=>!designs.has(id)))
+    !Array.isArray(d.owned)||!record(d.rooms)||d.owned.length>designs.size+16||
+    new Set(d.owned).size!==d.owned.length||[...d.owned].some(id=>!designs.has(id)&&!retired(id)))
   throw Error('Invalid decoration collection');
  for(const [place,selected] of Object.entries(d.rooms)){
-  if(!rooms.has(place)||!record(selected)||Object.entries(selected).some(([kind,id])=>!find(kind,id)||!d.owned.includes(id)))
+  if(!rooms.has(place)||!record(selected)||Object.entries(selected).some(([kind,id])=>!d.owned.includes(id)||!(find(kind,id)||retired(id)&&kind===id.replace(/\d+$/,''))))
    throw Error('Invalid room decoration');
+ }
+ if(d.owned.some(retired)){
+  d.owned=d.owned.filter(id=>designs.has(id));
+  for(const [place,selection] of Object.entries(d.rooms)){
+   delete selection.wall;
+   delete selection.painting;
+   if(!selection.floor)delete d.rooms[place];
+  }
+  if(!d.owned.length)delete s.decor;
  }
 }
 

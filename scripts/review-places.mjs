@@ -32,10 +32,11 @@ try{
   await page.waitForTimeout(650);await snap('venue-'+id);
  }
  await click('open:venues');await click('visitroom:0');await click('open:decor');
- for(const d of ['floor:floor1','wall:wall2','painting:painting5'])await click('finish:'+d);
+ assert.equal(await page.locator('[data-action^="finish:wall:"],[data-action^="finish:painting:"]').count(),0);
+ await click('finish:floor:floor1');
  await snap('designs');await esc();await snap('guest-suite');
  await page.reload();await page.locator('#opening').waitFor({timeout:25000});await page.keyboard.press('Enter');
- assert.equal(await page.evaluate(()=>hotel.snapshot().decor.rooms.room0.painting),'painting5');
+ assert.equal(await page.evaluate(()=>hotel.snapshot().decor.rooms.room0.floor),'floor1');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 process.exit(0)
